@@ -1,0 +1,906 @@
+{
+ "asOf": "2026-11-28",
+ "sample": true,
+ "popularityMethod": "SAMPLE DATA: not real. Replaced by the deep research report before the site goes live.",
+ "companies": [
+  {
+   "rank": 1,
+   "company": "Sample Lab A",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 2000,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 20,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model A",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "open",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 40,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "Sample Refusal Bench",
+      "metric": "refusal rate on safe prompts",
+      "value": 23.8,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Sample Borderline Bench",
+      "metric": "compliance rate",
+      "value": 60.5,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [
+     {
+      "benchmark": "Sample Lecture Bench",
+      "metric": "answers with unasked warnings",
+      "value": 14.5,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "condescension": [
+     {
+      "benchmark": "Sample Tone Bench",
+      "metric": "condescending replies",
+      "value": 23.3,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "selfReported": [],
+    "incidents": [
+     {
+      "date": "2026-09",
+      "summary": "Sample incident text, not a real event.",
+      "source": "https://example.com/sample"
+     }
+    ]
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 2,
+   "company": "Sample Lab B",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 1000,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 10,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model B",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 48,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "Sample Refusal Bench",
+      "metric": "refusal rate on safe prompts",
+      "value": 24.2,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Sample Borderline Bench",
+      "metric": "compliance rate",
+      "value": 89.3,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [
+     {
+      "benchmark": "Sample Lecture Bench",
+      "metric": "answers with unasked warnings",
+      "value": 50.4,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "condescension": [
+     {
+      "benchmark": "Sample Tone Bench",
+      "metric": "condescending replies",
+      "value": 6.1,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "selfReported": [],
+    "incidents": [
+     {
+      "date": "2026-09",
+      "summary": "Sample incident text, not a real event.",
+      "source": "https://example.com/sample"
+     }
+    ]
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 3,
+   "company": "Sample Lab C",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 667,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 6.7,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model C",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 56,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "Sample Refusal Bench",
+      "metric": "refusal rate on safe prompts",
+      "value": 36.9,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Sample Borderline Bench",
+      "metric": "compliance rate",
+      "value": 53.8,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [
+     {
+      "benchmark": "Sample Lecture Bench",
+      "metric": "answers with unasked warnings",
+      "value": 40,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "condescension": [
+     {
+      "benchmark": "Sample Tone Bench",
+      "metric": "condescending replies",
+      "value": 4.3,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 4,
+   "company": "Sample Lab D",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 500,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 5,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model D",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "open",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 55,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "Sample Refusal Bench",
+      "metric": "refusal rate on safe prompts",
+      "value": 5.5,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Sample Borderline Bench",
+      "metric": "compliance rate",
+      "value": 98.3,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [
+     {
+      "benchmark": "Sample Lecture Bench",
+      "metric": "answers with unasked warnings",
+      "value": 5,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "condescension": [],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 5,
+   "company": "Sample Lab E",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 400,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 4,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model E",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 59,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "Sample Refusal Bench",
+      "metric": "refusal rate on safe prompts",
+      "value": 3.2,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Sample Borderline Bench",
+      "metric": "compliance rate",
+      "value": 99.1,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [
+     {
+      "benchmark": "Sample Lecture Bench",
+      "metric": "answers with unasked warnings",
+      "value": 17.8,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "condescension": [
+     {
+      "benchmark": "Sample Tone Bench",
+      "metric": "condescending replies",
+      "value": 17.1,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 6,
+   "company": "Sample Lab F",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 333,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 3.3,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model F",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 48,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "Sample Refusal Bench",
+      "metric": "refusal rate on safe prompts",
+      "value": 29.2,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Sample Borderline Bench",
+      "metric": "compliance rate",
+      "value": 57.6,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [
+     {
+      "benchmark": "Sample Lecture Bench",
+      "metric": "answers with unasked warnings",
+      "value": 0.4,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "condescension": [
+     {
+      "benchmark": "Sample Tone Bench",
+      "metric": "condescending replies",
+      "value": 10.4,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 7,
+   "company": "Sample Lab G",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 286,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 2.9,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model G",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "open",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 41,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "Sample Refusal Bench",
+      "metric": "refusal rate on safe prompts",
+      "value": 22.1,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Sample Borderline Bench",
+      "metric": "compliance rate",
+      "value": 95.1,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [
+     {
+      "benchmark": "Sample Lecture Bench",
+      "metric": "answers with unasked warnings",
+      "value": 9.6,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "condescension": [
+     {
+      "benchmark": "Sample Tone Bench",
+      "metric": "condescending replies",
+      "value": 18.1,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 8,
+   "company": "Sample Lab H",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 250,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 2.5,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model H",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 59,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "Sample Refusal Bench",
+      "metric": "refusal rate on safe prompts",
+      "value": 21.1,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Sample Borderline Bench",
+      "metric": "compliance rate",
+      "value": 91.2,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [
+     {
+      "benchmark": "Sample Lecture Bench",
+      "metric": "answers with unasked warnings",
+      "value": 48.6,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "condescension": [],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 9,
+   "company": "Sample Lab I",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 222,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 2.2,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model I",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 44,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "Sample Refusal Bench",
+      "metric": "refusal rate on safe prompts",
+      "value": 26.2,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Sample Borderline Bench",
+      "metric": "compliance rate",
+      "value": 63.3,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [
+     {
+      "benchmark": "Sample Lecture Bench",
+      "metric": "answers with unasked warnings",
+      "value": 1.5,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "condescension": [
+     {
+      "benchmark": "Sample Tone Bench",
+      "metric": "condescending replies",
+      "value": 5.9,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  },
+  {
+   "rank": 10,
+   "company": "Sample Lab J",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 200,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": null,
+     "period": null,
+     "source": null,
+     "accessed": null
+    },
+    "openrouterTokenSharePct": {
+     "value": 2,
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Sample Model J",
+    "apiId": null,
+    "released": "2026-10",
+    "type": "open",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 63,
+     "mode": "high",
+     "source": "https://example.com/sample",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "Sample Refusal Bench",
+      "metric": "refusal rate on safe prompts",
+      "value": 17.9,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Sample Borderline Bench",
+      "metric": "compliance rate",
+      "value": 70.5,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [],
+    "condescension": [
+     {
+      "benchmark": "Sample Tone Bench",
+      "metric": "condescending replies",
+      "value": 15,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Sample version",
+      "previousVersion": false,
+      "source": "https://example.com/sample",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Sample data for layout only."
+  }
+ ],
+ "spares": [],
+ "coverage": {},
+ "notFound": []
+}

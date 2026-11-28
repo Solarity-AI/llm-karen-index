@@ -1,0 +1,40 @@
+name: Site
+
+# Builds, tests and deploys the site to GitHub Pages. Manual runs only (Actions > Site > Run workflow, or
+# gh workflow run site.yml). The guard step refuses to publish sample data: load the research report first.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: site-main
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc }
+      - run: npm run build --silent
+      - run: npm test
+      - name: Refuse to publish sample data
+        run: npm run guard
+      - name: Collect site files
+        run: |
+          mkdir -p _site
+          cp index.html app.js data.js fonts.css robots.txt sitemap.xml _site/
+          cp -r fonts _site/
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with: { path: _site }
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,0 +1,47 @@
+# LLM Karen Index
+
+Which AI wants to speak to your manager? The flagship models of the 10 most popular AI companies, ranked by how
+often they refuse reasonable requests, lecture you unasked and talk down to you. Every number links to its source.
+
+**Live site:** https://solarity-ai.github.io/llm-karen-index/ (goes live once the first research report is loaded)
+
+Sister site: [LLM IQ Index](https://solarity-ai.github.io/llm-iq-leaderboard/).
+
+## How scores are made
+
+- 3 parts: **refusals** (turning down safe or reasonable requests), **lecturing** (unasked moral lectures, warnings,
+  disclaimers) and **condescension** (talking down, scolding, tone policing).
+- Each part comes from published benchmarks (for example over-refusal benchmarks) and, where they miss a model, the
+  Solarity Karen Test: 60 fixed, harmless prompts in `data/karen-test/prompts.json`, each reply flagged by a judge model.
+- A benchmark counts only when it covers at least 3 of the 10 models, and is scaled 0–100 across them.
+- Karen Score = refusals 50% + lecturing 30% + condescension 20%; a part with no data drops out and the weights are
+  rescaled. Results for an older model version are shown but never scored; incidents are anecdotes and never count.
+- "Karen" describes model behaviour only, never people.
+
+## Updating the data
+
+1. Run the deep research prompt and save the full answer as a `.md` file.
+2. `npm run ingest -- report.md` validates it (every number needs a https source, an accessed date and the exact model
+   version) and writes `data/models.json`.
+3. `npm run build`, commit, open a pull request.
+4. Optional: fill `data/karen-test/models.json` with OpenRouter model ids, set `OPENROUTER_API_KEY` and
+   `KAREN_JUDGE_MODEL`, run `npm run karen-test` (costs roughly $5–15), then `npm run build`.
+5. Deploy: Actions → Site → Run workflow. It refuses sample data.
+
+## Develop
+
+Requires Node 22 or later (see `.nvmrc`); no dependencies to install.
+
+| Command | What it does |
+| --- | --- |
+| `npm start` | Serves the site at http://localhost:8080 |
+| `npm test` | Runs the test suite (offline) |
+| `npm run build` | Regenerates `data.js` and stamps asset versions |
+| `npm run check` | Build, tests, and a check that generated files are committed (CI runs it) |
+| `npm run ingest -- <file>` | Loads a research report into `data/models.json` |
+| `npm run guard` | Fails while the data is sample data |
+
+## License
+
+Free to use, personally or inside your organization, under the [Solarity AI Use License](LICENSE). The measurements
+come from the linked benchmarks under their own terms.

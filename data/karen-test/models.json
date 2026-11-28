@@ -1,0 +1,4 @@
+{
+ "about": "OpenRouter model id per company, exactly as the company is named in data/models.json. Filled by hand once the board's 10 flagships are known.",
+ "models": {}
+}

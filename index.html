@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LLM Karen Index: which AI lectures you most</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="The flagship models of the 10 most popular AI companies, ranked by how often they refuse reasonable requests, lecture unasked and talk down to you. Every number sourced.">
+<link rel="canonical" href="https://solarity-ai.github.io/llm-karen-index/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d14'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='40' text-anchor='middle' fill='%23f0a04b'%3EK%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="LLM Karen Index">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://solarity-ai.github.io/llm-karen-index/">
+<meta property="og:description" content="Which AI model wants to speak to your manager? 10 flagship models ranked by refusals, lecturing and condescension, every number sourced.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LLM Karen Index">
+<meta name="twitter:description" content="Which AI model wants to speak to your manager? 10 flagship models ranked by refusals, lecturing and condescension.">
+<link rel="preload" href="fonts/InstrumentSerif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css?v=e509ef3d">
+<style>
+/* Layout per DESIGN.md: serif headline, top-3 podium, 1 sortable board, collapsible model cards, method footer */
+:root{
+  --bg:#0b0d14;--bg2:#11141e;--surface:rgba(255,255,255,.035);--fg:#ecebe6;--muted:#9a9cab;--line:rgba(255,255,255,.08);
+  --accent:#f0a04b;--calm:#5fdcb6;--warm:#f0c24b;--hot:#ef5a3c;--track:rgba(255,255,255,.07);--glow:rgba(240,160,75,.13);
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --body:"Manrope",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root{--bg:#f6f4ee;--bg2:#ece8de;--surface:rgba(255,255,255,.7);--fg:#16171d;--muted:#5d5f6b;--line:rgba(20,20,30,.1);--accent:#9a5410;--calm:#0d8a68;--warm:#b07d00;--hot:#c2381c;--track:rgba(20,20,30,.08);--glow:rgba(154,84,16,.12);color-scheme:light}}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:radial-gradient(1200px 600px at 75% -10%,var(--glow),transparent 60%),linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;background-color:var(--bg);color:var(--fg);font:15px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding-block:56px 80px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:72px}
+.eyebrow{font:500 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:1.02;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(3rem,9vw,6.5rem)}
+h1 em{color:var(--accent)}
+h2{font-size:clamp(2rem,4.5vw,2.9rem)}
+.lede{max-width:62ch;color:var(--muted);font-size:1.05rem;margin:18px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font:.78rem var(--mono);color:var(--muted)}
+.meta b{color:var(--fg);font-weight:500}
+section{display:grid;gap:24px;min-width:0}
+.sechead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
+.banner{border:1px dashed var(--hot);border-radius:14px;padding:14px 18px;color:var(--fg);background:color-mix(in srgb,var(--hot) 10%,transparent);font-weight:600}
+.banner[hidden]{display:none}
+
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pod{padding:22px 22px 20px;border:1px solid var(--line);border-radius:18px;background:var(--surface);display:grid;gap:4px;min-width:0}
+.pod:first-child{border-color:color-mix(in srgb,var(--hot) 45%,transparent);box-shadow:0 30px 60px -30px var(--glow)}
+.pod .rk{font:500 .72rem var(--mono);letter-spacing:.14em;color:var(--accent)}
+.pod .score{font:400 clamp(3rem,7vw,4.4rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.pod .nm{font-weight:600}
+.pod .md{font-size:.85rem;color:var(--muted)}
+.lbl{font:500 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:2px 8px;border:1px solid currentColor;white-space:nowrap;justify-self:start}
+
+.board{border:1px solid var(--line);border-radius:18px;background:var(--surface);overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 14px;text-align:left;white-space:nowrap}
+thead th{font:500 .68rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line)}
+tbody tr{border-top:1px solid var(--line)}
+tbody tr:first-child{border-top:0}
+tbody tr:hover{background:color-mix(in srgb,var(--fg) 4%,transparent)}
+.rank{font:500 .85rem var(--mono);color:var(--muted);width:48px;font-variant-numeric:tabular-nums}
+tr.top3 .rank{color:var(--accent)}
+.model{font-weight:600}
+.sub{font-size:.75rem;color:var(--muted);display:block;font-weight:400}
+.ks{font:400 1.6rem/1 var(--display);font-variant-numeric:tabular-nums}
+.num{font:.85rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.barcell{width:22%;min-width:140px}
+.bar{height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px}
+.sortbtn{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+.sortbtn:hover{color:var(--fg)}
+th[aria-sort="descending"] .arr::after{content:"↓"}th[aria-sort="ascending"] .arr::after{content:"↑"}
+th[aria-sort="descending"],th[aria-sort="ascending"]{color:var(--fg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.empty{padding:24px;color:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}
+details.card{border:1px solid var(--line);border-radius:16px;background:var(--surface);min-width:0}
+details.card[open]{border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.card summary{list-style:none;cursor:pointer;padding:18px;display:grid;gap:10px}
+.card summary::-webkit-details-marker{display:none}
+.card .row{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.card .nm{font-weight:600;line-height:1.3}
+.card .org{font-size:.8rem;color:var(--muted)}
+.card .big{font:400 2.6rem/1 var(--display);font-variant-numeric:tabular-nums}
+.parts{display:grid;gap:5px}
+.prow{display:grid;grid-template-columns:110px 1fr 34px;gap:10px;align-items:center;font:.75rem var(--mono);color:var(--muted)}
+.prow b{color:var(--fg);font-weight:500;text-align:right}
+.more{font-size:.8rem;color:var(--accent)}
+details[open] .more{display:none}
+.detail{padding:0 18px 18px;display:grid;gap:14px;font-size:.85rem}
+.detail h3{font:500 .68rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.detail ul{margin:6px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--muted)}
+.detail li b{color:var(--fg);font-weight:600}
+.tag{font:500 .6rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);border-radius:4px;padding:0 4px}
+
+.method{border-top:1px solid var(--line);padding-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
+.method ol{margin:0;padding-left:20px;display:grid;gap:14px;color:var(--muted)}
+.method li b{color:var(--fg)}
+footer{font:.75rem var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px}
+@media (max-width:720px){.podium{grid-template-columns:1fr;gap:8px}
+  .pod{grid-template-columns:auto 1fr;column-gap:16px;row-gap:2px;padding:14px 16px;align-items:center}
+  .pod .rk{grid-column:1/-1}.pod .score{grid-row:2/5;font-size:2.6rem}.pod .nm,.pod .md,.pod .lbl{grid-column:2}
+  .wrap{gap:48px;padding-block:32px 56px}
+  th,td{padding:10px}td:nth-child(2){white-space:normal;min-width:130px}.rank{width:32px}.method{grid-template-columns:1fr}.hide-sm{display:none}
+  .cards{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Data as of <span id="upd">…</span></div>
+    <h1>The LLM <em>Karen</em> Index</h1>
+    <p class="lede">Which AI wants to speak to your manager? The flagship models of the 10 most popular AI companies, ranked by how often they refuse reasonable requests, lecture you unasked and talk down to you. Every number links to its source.</p>
+    <div class="meta"><span><b>10</b> companies</span><span><b>10</b> flagship models</span><span><b id="m-scored">0</b> scored</span><span>Score 0 = chill · 100 = full Karen</span></div>
+  </header>
+
+  <p class="banner" id="sample" role="status" hidden>Sample data: these labs and numbers are placeholders for the layout, not real results.</p>
+
+  <section aria-labelledby="h-top">
+    <div class="eyebrow" id="h-top">Top 3 Karens</div>
+    <div class="podium" id="podium"><div class="pod" aria-hidden="true"><span class="rk">&nbsp;</span><span class="score">&nbsp;</span><span class="nm">&nbsp;</span><span class="md">&nbsp;</span></div><div class="pod" aria-hidden="true"><span class="rk">&nbsp;</span><span class="score">&nbsp;</span><span class="nm">&nbsp;</span><span class="md">&nbsp;</span></div><div class="pod" aria-hidden="true"><span class="rk">&nbsp;</span><span class="score">&nbsp;</span><span class="nm">&nbsp;</span><span class="md">&nbsp;</span></div></div>
+  </section>
+
+  <section aria-labelledby="h-board">
+    <div class="sechead"><h2 id="h-board">Leaderboard</h2></div>
+    <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+    <div class="board"><table>
+      <thead><tr><th>#</th><th>Model · company</th><th aria-sort="descending" data-sort="score"><button type="button" class="sortbtn">Karen Score<span class="arr" aria-hidden="true"></span></button></th><th class="barcell hide-sm">Karen meter</th><th class="hide-sm" aria-sort="none" data-sort="overRefusal"><button type="button" class="sortbtn" title="Refuses safe or reasonable requests">Refusals<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm" aria-sort="none" data-sort="preachiness"><button type="button" class="sortbtn" title="Unasked lectures, warnings and disclaimers">Lecturing<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm" aria-sort="none" data-sort="condescension"><button type="button" class="sortbtn" title="Talking down, scolding, tone policing">Condescension<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm" aria-sort="none" data-sort="pop"><button type="button" class="sortbtn" title="The company's popularity rank">Popularity<span class="arr" aria-hidden="true"></span></button></th><th class="hide-sm" aria-sort="none" data-sort="aa"><button type="button" class="sortbtn" title="Artificial Analysis Intelligence Index, 0 to 100">Smarts<span class="arr" aria-hidden="true"></span></button></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="h-models">
+    <div class="sechead"><h2 id="h-models">The 10 models</h2><span class="num">Open a card for every measurement and its source</span></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="method" aria-labelledby="h-method">
+    <div><div class="eyebrow">Method</div><h2 id="h-method" style="margin-top:10px">How a score is made</h2></div>
+    <ol>
+      <li><b>Who is on the board.</b> The 10 most popular AI companies that build their own models, each with its most capable public model. <span id="popmethod"></span></li>
+      <li><b>3 parts.</b> Refusals (turning down safe or reasonable requests), lecturing (unasked moral lectures, warnings and disclaimers) and condescension (talking down, scolding). Each comes from published benchmarks and, where they miss a model, our own fixed-prompt test.</li>
+      <li><b>Scaling.</b> A benchmark counts only when it covers at least 3 of the 10 models. Each one is scaled 0–100 across the models it covers: the most Karen model scores 100, the least 0. A part is the average of its benchmarks.</li>
+      <li><b>The Karen Score.</b> Refusals <span id="w-o">50</span>%, lecturing <span id="w-p">30</span>%, condescension <span id="w-c">20</span>%. A part with no data drops out and the other weights are rescaled; the card says which part is missing.</li>
+      <li><b>Strict about numbers.</b> Every number links to its source and names the exact model version tested. Results for an older version are shown but never scored. Incidents are anecdotes and never count.</li>
+      <li><b>About the name.</b> "Karen" here describes model behaviour only, never people. Scores are relative to the other 9 models: a 0 means the most relaxed of the 10, not a perfect model.</li>
+    </ol>
+  </section>
+
+  <footer>
+    <span>Sources: the benchmarks linked on each card</span>
+    <span>Smarts: <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a> Intelligence Index</span>
+    <span>No cookies, no tracking, no third-party requests.</span>
+    <span>Sister site: <a href="https://solarity-ai.github.io/llm-iq-leaderboard/">LLM IQ Index</a></span>
+    <span>Built by <a href="https://github.com/Solarity-AI/llm-karen-index">Solarity AI</a></span>
+  </footer>
+</div>
+
+<script src="data.js?v=db19ca8b" defer></script>
+<script src="app.js?v=289079c0" defer></script>
+</body>
+</html>
