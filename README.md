@@ -20,7 +20,8 @@ Sister site: [LLM IQ Index](https://solarity-ai.github.io/llm-iq-leaderboard/).
 
 ## Updating the data
 
-1. Run the deep research prompt and save the full answer as a `.md` file.
+1. Run the deep research prompt in [docs/research-prompt.md](docs/research-prompt.md) (ChatGPT Deep Research or
+   similar) and save the full answer as a `.md` file.
 2. `npm run ingest -- report.md` validates it (every number needs a https source, an accessed date and the exact model
    version) and writes `data/models.json`.
 3. `npm run build`, commit, open a pull request.
