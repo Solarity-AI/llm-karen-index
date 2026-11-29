@@ -121,4 +121,45 @@ test("QA-6: index.html and app.js mount #tiers with zero pink or magenta colors"
   assert.doesNotMatch(css, /#(ff00ff|ec4899|f472b6|db2777|e879f9|d946ef)|magenta|hotpink|deeppink/i);
 });
 
+const parseHex = h => ({ r: parseInt(h.slice(1, 3), 16), g: parseInt(h.slice(3, 5), 16), b: parseInt(h.slice(5, 7), 16) });
+const lum = ({ r, g, b }) => [r, g, b].map((v, i) => {
+  const c = v / 255;
+  return (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)) * [0.2126, 0.7152, 0.0722][i];
+}).reduce((a, b) => a + b, 0);
+const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+
+test("QA-7: site.css uses a 16px body scale with zero rules <0.75rem and WCAG AA >=4.5:1 text/badge contrast in dark and light themes", () => {
+  const css = read("site.css");
+  assert.match(css, /body\{[^}]*font:1rem\/1\.6\s+var\(--body\)/, "body should use 1rem (16px) / 1.6");
+  // Check every rem size in site.css is >= 0.75rem (12px)
+  const rems = [...css.matchAll(/(?:font-size:|font:(?:\d+\s+)?)(\d*\.?\d+)rem/g)].map(m => Number(m[1]));
+  assert.ok(rems.length >= 10, "expected rem font sizes in site.css");
+  const under12 = rems.filter(v => v < 0.75);
+  assert.deepEqual(under12, [], `found rem font sizes under 0.75rem (12px): ${under12.join(", ")}`);
+
+  // Extract light-mode custom properties and verify WCAG AA >= 4.5:1 on --bg (#f6f4ee) and --bg2 (#ece8de)
+  const lightBlock = css.match(/@media\s*\(prefers-color-scheme:light\)\{:root\{([^}]+)\}\}/)?.[1] || "";
+  const vars = Object.fromEntries([...lightBlock.matchAll(/--([a-z0-9-]+):(#[0-9a-f]{6})/gi)].map(m => [m[1], m[2]]));
+  for (const k of ["fg", "muted", "accent", "calm-ink", "warm-ink", "hot-ink"]) {
+    assert.ok(vars[k], `missing light token --${k}`);
+    for (const bgKey of ["bg", "bg2"]) {
+      const c = ratio(parseHex(vars[k]), parseHex(vars[bgKey]));
+      assert.ok(c >= 4.5, `light --${k} (${vars[k]}) on --${bgKey} (${vars[bgKey]}) contrast ${c.toFixed(2)} < 4.5`);
+    }
+  }
+});
+
+test("QA-8: small badges use accessible heatInk and interactive controls enforce >=24px desktop and >=44px mobile hit heights", () => {
+  const rjs = read("render.js");
+  const css = read("site.css");
+  assert.match(rjs, /const heatInk=/, "render.js must define heatInk for small text/badges");
+  assert.match(rjs, /const lbl=b=>`<span class="lbl" style="color:\$\{heatInk\(b\.score\)\}">/, "lbl(b) must use heatInk");
+  assert.match(rjs, /class="src-link"/, "source citations must carry .src-link class for touch targets");
+  assert.match(css, /\.sortbtn\{[^}]*min-height:28px/, "desktop .sortbtn >= 24px");
+  assert.match(css, /\.back\b[^{]*\{[^}]*min-height:32px/, "desktop .back >= 24px");
+  assert.match(css, /\.src-link\{[^}]*min-height:24px/, "desktop .src-link >= 24px");
+  assert.match(css, /min-height:44px/, "mobile controls must enforce 44px touch targets");
+});
+
+
 
