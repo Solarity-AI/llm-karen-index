@@ -40,6 +40,10 @@
 - T-10 (S-9): Add coverageMatrix(BOARD) in render.js, mount on index.html (#coverage), and style sticky-header scrollable matrix with 0px page horizontal overflow
 - QA-19 (S-9, feature): coverageMatrix derives all 9 qualifying (part, benchmark, metric) series purely from BOARD b.calc, displays heat-colored 0-100 scaled scores plus raw values, and shows each company's scored benchmark count
 - QA-20 (S-9, feature): index.html and app.js mount #coverage with sticky first-column scrolling inside .cov-scroll so 360px phones have zero page horizontal overflow
+- S-10 (F-1, Common): Visitors on 2560x1440 wide monitors get expanded comparison grids while reading prose stays comfortably capped, and long hyphenated/parenthetical model names wrap cleanly on 360px phones
+- T-11 (S-10): Add @media (min-width: 1800px) wide workspace layout, cap prose measure, and refine long model title wrapping and banner/empty states
+- QA-21 (S-10, feature): site.css defines @media (min-width: 1800px) expanding .wrap for 3-column .cards and paired .visual-grid panels while keeping .lede and .method ol prose capped <=68ch
+- QA-22 (S-10, feature): Long model titles (.mhead-title, .card .nm, .pod .nm) prevent unbroken overflow on 360px viewports and .banner/.empty share consistent observatory alert styling
 
 ## Runs
 
@@ -65,5 +69,7 @@
 | QA-16 | fail (expected) | pass | T-8 (#26) |
 | QA-17 | fail (expected) | pass | T-9 (#28) |
 | QA-18 | fail (expected) | pass | T-9 (#28) |
-| QA-19 | fail (expected) | pass | T-10 |
-| QA-20 | fail (expected) | pass | T-10 |
+| QA-19 | fail (expected) | pass | T-10 (#30) |
+| QA-20 | fail (expected) | pass | T-10 (#30) |
+| QA-21 | fail (expected) | pass | T-11 |
+| QA-22 | fail (expected) | pass | T-11 |

@@ -347,6 +347,21 @@ test("QA-20: index.html and app.js mount #coverage with scrollable .cov-scroll c
   assert.match(css, /\.cov-scroll\{[^}]*overflow-x:auto/, ".cov-scroll must scroll horizontally inside its own box");
 });
 
+test("QA-21: site.css expands comparison workspace at min-width: 1800px while keeping prose measure <=68ch", () => {
+  const css = read("site.css");
+  assert.match(css, /@media\s*\(min-width:1800px\)\{[\s\S]*?\.wrap\{max-width:1560px\}/, "expected 1560px .wrap at min-width:1800px");
+  assert.match(css, /@media\s*\(min-width:1800px\)\{[\s\S]*?\.cards\{grid-template-columns:repeat\(3,minmax\(0,1fr\)\)\}/, "expected 3-col .cards at min-width:1800px");
+  assert.match(css, /\.method ol\{[^}]*max-width:68ch/, ".method ol prose must stay capped at <=68ch on wide screens");
+});
+
+test("QA-22: long model names guard against horizontal overflow and .banner/.empty share observatory surface styling", () => {
+  const css = read("site.css");
+  assert.match(css, /\.mhead-title>span[^{]*\{[^}]*overflow-wrap:(?:anywhere|break-word)/, ".mhead-title span must wrap long unbroken model names");
+  assert.match(css, /\.banner\{[^}]*border-left:4px solid var\(--hot\)/, ".banner should feature observatory accent bar");
+  assert.match(css, /\.empty\{[^}]*text-align:center/, ".empty state should center cleanly inside table");
+});
+
+
 
 
 
