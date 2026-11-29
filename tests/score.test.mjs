@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { scoreAll, label, WEIGHTS } from "../scripts/score.mjs";
+import { scoreAll, label, WEIGHTS, MIN_BENCHMARKS } from "../scripts/score.mjs";
 
 const m = (benchmark, value, extra = {}) => ({ benchmark, metric: "rate", value, higherIsMoreKaren: true, modelTested: "x", ...extra });
 const co = (company, karen) => ({ company, karen: { overRefusal: [], preachiness: [], condescension: [], ...karen } });
@@ -11,7 +11,7 @@ test("weights sum to 1 and refusals weigh most", () => {
 });
 
 test("a benchmark is scaled 0-100 across the models it covers", () => {
-  const s = scoreAll([co("A", { overRefusal: [m("B", 10)] }), co("B", { overRefusal: [m("B", 20)] }), co("C", { overRefusal: [m("B", 30)] })]);
+  const s = scoreAll([10, 20, 30].map((v, i) => co("ABC"[i], { overRefusal: [m("B", v), m("B2", v)] })));
   assert.deepEqual(s.map(x => x.parts.overRefusal), [0, 50, 100]);
   assert.deepEqual(s.map(x => x.score), [0, 50, 100]);
 });
@@ -33,7 +33,7 @@ test("previous-version measurements never count", () => {
 });
 
 test("a missing part drops out and the other weights are rescaled", () => {
-  const cs = ["A", "B", "C"].map((n, i) => co(n, { overRefusal: [m("R", i * 10)], preachiness: i === 2 ? [] : [m("P", i * 10)] }));
+  const cs = ["A", "B", "C"].map((n, i) => co(n, { overRefusal: [m("R", i * 10), m("R2", i * 10)], preachiness: i === 2 ? [] : [m("P", i * 10)] }));
   cs.push(co("D", { preachiness: [m("P", 40)] }));
   const s = scoreAll(cs);
   assert.equal(s[2].parts.preachiness, null);
@@ -42,10 +42,21 @@ test("a missing part drops out and the other weights are rescaled", () => {
 });
 
 test("the own test feeds in as 1 more benchmark per part", () => {
-  const own = { version: "v1", results: { A: { overRefusal: 5 }, B: { overRefusal: 25 }, C: { overRefusal: 45 } } };
+  const own = { version: "v1", results: { A: { overRefusal: 5, preachiness: 5 }, B: { overRefusal: 25, preachiness: 25 }, C: { overRefusal: 45, preachiness: 45 } } };
   const s = scoreAll(["A", "B", "C"].map(n => co(n, {})), own);
   assert.deepEqual(s.map(x => x.score), [0, 50, 100]);
   assert.match(s[0].used[0], /Solarity Karen Test/);
+});
+
+test("a model scored by only 1 benchmark gets no Karen Score", () => {
+  assert.equal(MIN_BENCHMARKS, 2);
+  const s = scoreAll([co("A", { overRefusal: [m("R", 0), m("S", 0)] }), co("B", { overRefusal: [m("R", 5), m("S", 5)] }),
+    co("D", { overRefusal: [m("R", 10), m("S", 10)] }), co("C", { overRefusal: [m("R", 10)] })]);
+  assert.deepEqual(s.map(x => x.score), [0, 50, 100, null]);
+  s.splice(0, 3);
+  s.unshift(null, null);
+  assert.equal(s[2].parts.overRefusal, 100); // its part still shows, it just isn't ranked
+  assert.equal(s[2].label, "Not enough data");
 });
 
 test("labels cover the whole 0-100 range", () => {
