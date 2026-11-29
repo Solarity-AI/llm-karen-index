@@ -12,6 +12,88 @@ const lbl=b=>`<span class="lbl" style="color:${heat(b.score)}">${esc(b.label)}</
 /** Link to a model's own page (relative, so it works under the GitHub Pages project path). */
 const modelHref=b=>`model.html?m=${encodeURIComponent(b.slug)}`;
 
+/** Self-hosted geometric inline SVG mark for each of the 10 AI companies (no external loads, no duplicate ids). */
+const LAB_PATHS={
+  google:`<path d="M12 2C12 7.6 16.4 12 22 12C16.4 12 12 16.4 12 22C12 16.4 7.6 12 2 12C7.6 12 12 7.6 12 2Z" fill="#4285f4"/><path d="M12 2C12 7.6 16.4 12 22 12L12 12Z" fill="#f0a04b"/><path d="M22 12C16.4 12 12 16.4 12 22L12 12Z" fill="#34a853"/><path d="M12 22C12 16.4 7.6 12 2 12L12 12Z" fill="#ef5a3c"/>`,
+  anthropic:`<g stroke="#d97757" stroke-width="2.1" stroke-linecap="round"><path d="M12 2.5v19M4.2 6.3l15.6 11.4M2.9 14.9l18.2-5.8M7.2 19.7L16.8 4.3M19.8 6.3L4.2 17.7"/></g>`,
+  openai:`<g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><rect x="8.5" y="3" width="7" height="11" rx="3.5"/><rect x="8.5" y="3" width="7" height="11" rx="3.5" transform="rotate(60 12 12)"/><rect x="8.5" y="3" width="7" height="11" rx="3.5" transform="rotate(120 12 12)"/><rect x="8.5" y="3" width="7" height="11" rx="3.5" transform="rotate(180 12 12)"/><rect x="8.5" y="3" width="7" height="11" rx="3.5" transform="rotate(240 12 12)"/><rect x="8.5" y="3" width="7" height="11" rx="3.5" transform="rotate(300 12 12)"/></g>`,
+  meta:`<path d="M6.8 8.2C4.1 8.2 2.2 10.1 2.2 12.4c0 2.2 1.7 3.8 3.9 3.8 2.2 0 3.9-1.8 5.9-4.3 2 2.5 3.7 4.3 5.9 4.3 2.2 0 3.9-1.6 3.9-3.8 0-2.3-1.9-4.2-4.6-4.2-2.1 0-3.7 1.5-5.2 3.5-1.5-2-3.1-3.5-5.2-3.5Z" fill="none" stroke="#2d88ff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`,
+  deepseek:`<path d="M3.2 13.4c0-4.6 3.8-8 8.6-8 3.6 0 6.5 2 7.7 5l2.5-1.8-.7 3.7 2 .9-2.8 1.5c-1.2 3.3-4.5 5.5-8.5 5.5-5 0-8.8-2.8-8.8-6.8Zm6.3-2.1a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z" fill="#4d7cff"/>`,
+  xai:`<g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="7.2"/><path d="M5 19.5L19 4.5"/></g>`,
+  alibaba:`<g fill="none" stroke="#4f6ef7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2L19.6 7.6v4.4L12 7.6 4.4 12V7.6Z"/><path d="M19.6 12v4.4L12 20.8l-3.8-2.2 7.6-4.4Z"/><path d="M4.4 12l7.6 4.4v4.4L4.4 16.4Z"/></g>`,
+  tencent:`<g fill="#2080f0"><path d="M12 2.5L20.5 9l-3.3 11.5H6.8L3.5 9 12 2.5Zm0 3.4L6.7 9.9l2 7.2h6.6l2-7.2L12 5.9Z"/></g>`,
+  "character-ai":`<g fill="currentColor"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M13.6 14.7a3.6 3.6 0 1 1 0-5.4l1.4-1.4a5.5 5.5 0 1 0 0 8.2l-1.4-1.4Z"/><circle cx="17.2" cy="12" r="1.5"/></g>`,
+  bytedance:`<g><rect x="3.5" y="7" width="3.2" height="11" rx="1.4" fill="#2563eb"/><rect x="8.3" y="4" width="3.2" height="16" rx="1.4" fill="#38bdf8"/><rect x="13.1" y="8.5" width="3.2" height="10" rx="1.4" fill="#2dd4bf"/><rect x="17.9" y="5.5" width="3.2" height="13.5" rx="1.4" fill="#5fdcb6"/></g>`,
+};
+const labIcon=slug=>`<svg class="labmark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">${LAB_PATHS[slug]||`<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>`}</svg>`;
+
+/** Editorial 0-100 Karen Score bar chart with score.mjs behavioral thresholds + mobile horizontal bars. */
+const CHART_TIERS=[
+  {v:100,t:"Full Karen",d:"refuses & lectures"},
+  {v:80,t:"Wants your manager",d:"80+"},
+  {v:60,t:"Stern disclaimer",d:"60–79"},
+  {v:40,t:"Has notes",d:"40–59"},
+  {v:20,t:"Mildly fussy",d:"20–39"},
+  {v:0,t:"Chill",d:"just answers the question"},
+];
+const shortModel=m=>String(m||"").replace(/-1017$/,"").replace(/^DeepSeek-V4\.1-Flash$/,"DeepSeek V4.1 Flash").replace(/\s*\([^)]*\)$/,"");
+const scoreChart=board=>{
+  const scored=board.filter(b=>b.score!=null);
+  const unranked=board.filter(b=>b.score==null);
+  const guides=CHART_TIERS.map(g=>`<div class="vguide" style="bottom:${g.v}%"><span class="vg-lbl"><b>${g.v}</b> ${esc(g.t)}</span><i></i></div>`).join("");
+  const cols=scored.map((b,idx)=>{
+    const callout=idx===0&&b.parts.preachiness!=null?`<span class="vnote">${b.parts.preachiness}/100 lecturing</span>`:idx===scored.length-1?`<span class="vnote">Just answers</span>`:"";
+    return `<a class="vcol" href="${modelHref(b)}" title="${esc(b.model)} (${esc(b.company)}): Karen Score ${b.score} — ${esc(b.label)}">
+      <div class="vtrack">
+        <div class="vbar-head" style="bottom:calc(${Math.max(3,b.score)}% + 8px)">${callout}<span class="vval" style="color:${heat(b.score)}">${b.score}</span></div>
+        <div class="vbar" style="height:${Math.max(3,b.score)}%;--bar-c:${heat(b.score)}"></div>
+      </div>
+      <div class="vfoot">${labIcon(b.slug)}<span class="vnm">${esc(shortModel(b.model))}</span><span class="vorg">${esc(b.company)}</span></div>
+    </a>`;
+  }).join("");
+  const mobRows=scored.map(b=>`<a class="hbar-row" href="${modelHref(b)}">
+    <span class="hbar-top"><span class="hbar-who">${labIcon(b.slug)}<span><b>${esc(shortModel(b.model))}</b><small>${esc(b.company)} · ${esc(b.label)}</small></span></span><span class="hbar-val" style="color:${heat(b.score)}">${b.score}</span></span>
+    <span class="hbar-track"><i style="width:${Math.max(3,b.score)}%;background:${heat(b.score)}"></i></span>
+  </a>`).join("");
+  const unrankedHtml=unranked.length?`<div class="vunranked"><span class="sub">Unranked (&lt;${MIN_BENCHMARKS} public benchmarks):</span>${unranked.map(b=>`<a class="uchip" href="${modelHref(b)}">${labIcon(b.slug)}<span>${esc(shortModel(b.model))}</span><small>${esc(b.company)}</small></a>`).join("")}</div>`:"";
+  return `<div class="chart-card">
+    <div class="chart-top"><div><div class="eyebrow">0–100 behavioral scale</div><h3 class="chart-title">Karen Score readout</h3></div><span class="sub">Lower is more relaxed · model behavior only</span></div>
+    <div class="vchart" role="img" aria-label="Bar chart of Karen Scores from 0 to 100 across the ${scored.length} scored flagship models">
+      <div class="vguides" aria-hidden="true">${guides}</div>
+      <div class="vcols">${cols}</div>
+    </div>
+    <div class="vchart-mob">${mobRows}</div>
+    ${unrankedHtml}
+  </div>`;
+};
+
+/** Diverging bar chart centered on the scored-board mean: left = more chill than average, right = more Karen. */
+const divergenceChart=(board,activeSlug="")=>{
+  const scored=board.filter(b=>b.score!=null);
+  if(!scored.length)return "";
+  const mean=Math.round(scored.reduce((s,b)=>s+b.score,0)/scored.length*10)/10;
+  const span=Math.max(25,...scored.map(b=>Math.ceil(Math.abs(b.score-mean))));
+  const rows=scored.map(b=>{
+    const d=Math.round((b.score-mean)*10)/10;
+    const pct=Math.min(50,Math.max(2,Math.abs(d)/span*50));
+    const sign=d>0?`+${fmt(d)}`:d<0?`−${fmt(Math.abs(d))}`:"0";
+    const cur=b.slug===activeSlug;
+    const style=d>=0?`left:50%;width:${pct}%;background:${heat(b.score)}`:`right:50%;width:${pct}%;background:var(--calm)`;
+    return `<a class="drow${cur?" is-current":""}" href="${modelHref(b)}"${cur?' aria-current="page"':""}>
+      <span class="dwho">${labIcon(b.slug)}<span class="dname">${esc(shortModel(b.model))}</span>${cur?'<em class="cur-pill">viewing</em>':""}</span>
+      <span class="dtrack" aria-hidden="true"><i class="dmid"></i><b class="dfill" style="${style}"></b></span>
+      <span class="dval"><b style="color:${d>=0?heat(b.score):"var(--calm)"}">${sign}</b> <small>(${b.score})</small></span>
+    </a>`;
+  }).join("");
+  const activeUnranked=activeSlug&&scored.every(b=>b.slug!==activeSlug);
+  return `<div class="chart-card">
+    <div class="chart-top"><div><div class="eyebrow">Relative to field average (${fmt(mean)})</div><h3 class="chart-title">Chill vs. Karen index</h3></div><span class="sub">← More chill · More Karen →</span></div>
+    ${activeUnranked?'<p class="sub" style="margin:0">This model does not have a Karen Score yet (needs at least 2 benchmarks); here is how the 7 scored flagships split around the board average.</p>':""}
+    <div class="dchart">${rows}</div>
+    <div class="daxis" aria-hidden="true"><span>Chill end (0)</span><span>Board avg ${fmt(mean)}</span><span>Karen end</span></div>
+  </div>`;
+};
+
 const measLi=m=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${esc(m.value)}${esc(m.unit)}</b>${m.higherIsMoreKaren===false?" (higher is less Karen)":""}${m.prev?' <span class="tag">previous version, not scored</span>':""}<br><span class="sub">Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
 
 // The full working of a model's score, so anyone can check it by hand (same steps as scripts/score.mjs).

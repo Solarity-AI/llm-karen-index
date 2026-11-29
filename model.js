@@ -12,7 +12,7 @@ if(i<0){
 }
 const b=BOARD[i];
 document.title=`${b.model} · Karen Score ${show(b.score)} · LLM Karen Leaderboard`;
-document.getElementById("m-name").textContent=b.model;
+document.getElementById("m-name").innerHTML=`<span class="mhead-title">${labIcon(b.slug)}<span>${esc(b.model)}</span></span>`;
 document.getElementById("m-org").textContent=`${b.company}${b.country?" · "+b.country:""} · popularity #${b.pop}${b.released?" · released "+date(b.released):""}${b.preview?" · preview":""}`;
 const scored=BOARD.filter(x=>x.score!=null).length;
 const fact=(k,v)=>v==null||v===""?"":`<div><dt>${k}</dt><dd>${v}</dd></div>`;
@@ -30,6 +30,7 @@ main.innerHTML=`<section class="mtop">
     <div class="parts">${partRows(b)}</div>
     <dl class="facts">${facts}</dl>
   </section>
+  <section aria-label="Field comparison">${divergenceChart(BOARD,b.slug)}</section>
   <section class="detail mdetail">${calcBlock(b)}</section>
   <section aria-labelledby="h-ev"><h2 id="h-ev">Evidence</h2><div class="detail mdetail">${evidence(b)}</div></section>
   ${nav}`;
