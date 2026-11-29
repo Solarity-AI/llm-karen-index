@@ -100,7 +100,7 @@ details.card[open]{border-color:color-mix(in srgb,var(--accent) 35%,transparent)
 .prow b{color:var(--fg);font-weight:500;text-align:right}
 .more{font-size:.86rem;color:var(--accent)}
 details[open] .more{display:none}
-.detail{padding:0 18px 18px;display:grid;gap:14px;font-size:.85rem}
+.detail{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;font-size:.85rem}
 .detail h3{font:500 .68rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .detail ul{margin:6px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--muted)}
 .detail li b{color:var(--fg);font-weight:600}
@@ -109,8 +109,12 @@ details[open] .more{display:none}
 .method{border-top:1px solid var(--line);padding-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
 .method ol{margin:0;padding-left:20px;display:grid;gap:14px;color:var(--muted)}
 .method li b{color:var(--fg)}
+.method ol>li{min-width:0}
 .formula{font:.78rem/1.6 var(--mono);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;overflow-x:auto;white-space:pre}
-.calc{display:grid;gap:8px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;overflow-x:auto}
+.calc table{width:100%;table-layout:fixed;overflow-wrap:anywhere}
+.calc th:first-child{width:40%}
+.detail>*{min-width:0}
 .calc table{font:.74rem var(--mono);color:var(--muted)}
 .calc th,.calc td{padding:4px 8px 4px 0;white-space:normal;text-align:right;vertical-align:top}
 .calc th:first-child,.calc td:first-child{text-align:left}
@@ -122,8 +126,8 @@ footer{font:.8rem var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap
   .pod{grid-template-columns:auto 1fr;column-gap:16px;row-gap:2px;padding:14px 16px;align-items:center}
   .pod .rk{grid-column:1/-1}.pod .score{grid-row:2/5;font-size:2.6rem}.pod .nm,.pod .md,.pod .lbl{grid-column:2}
   .wrap{gap:48px;padding-block:32px 56px}
-  th,td{padding:10px}td:nth-child(2){white-space:normal;min-width:130px}.rank{width:32px}.method{grid-template-columns:1fr}.hide-sm{display:none}
-  .cards{grid-template-columns:1fr}}
+  th,td{padding:10px}td:nth-child(2){white-space:normal;min-width:130px}.rank{width:32px}.method{grid-template-columns:minmax(0,1fr)}.hide-sm{display:none}
+  .cards{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
