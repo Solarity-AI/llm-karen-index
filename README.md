@@ -1,11 +1,11 @@
-# LLM Karen Index
+# LLM Karen Leaderboard
 
 Which AI wants to speak to your manager? The flagship models of the 10 most popular AI companies, ranked by how
 often they refuse reasonable requests, lecture you unasked and talk down to you. Every number links to its source.
 
-**Live site:** https://solarity-ai.github.io/llm-karen-index/ (goes live once the first research report is loaded)
+**Live site:** https://solarity-ai.github.io/llm-karen-leaderboard/ (goes live once the first research report is loaded)
 
-Sister site: [LLM IQ Index](https://solarity-ai.github.io/llm-iq-leaderboard/).
+Sister site: [LLM IQ Leaderboard](https://solarity-ai.github.io/llm-iq-leaderboard/).
 
 ## How scores are made
 

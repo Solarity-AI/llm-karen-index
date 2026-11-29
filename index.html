@@ -3,18 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>LLM Karen Index: which AI lectures you most</title>
+<title>LLM Karen Leaderboard: which AI lectures you most</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="The flagship models of the 10 most popular AI companies, ranked by how often they refuse reasonable requests, lecture unasked and talk down to you. Every number sourced.">
-<link rel="canonical" href="https://solarity-ai.github.io/llm-karen-index/">
+<link rel="canonical" href="https://solarity-ai.github.io/llm-karen-leaderboard/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d14'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-size='40' text-anchor='middle' fill='%23f0a04b'%3EK%3C/text%3E%3C/svg%3E">
-<meta property="og:title" content="LLM Karen Index">
+<meta property="og:title" content="LLM Karen Leaderboard">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://solarity-ai.github.io/llm-karen-index/">
+<meta property="og:url" content="https://solarity-ai.github.io/llm-karen-leaderboard/">
 <meta property="og:description" content="Which AI model wants to speak to your manager? 10 flagship models ranked by refusals, lecturing and condescension, every number sourced.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="LLM Karen Index">
+<meta property="og:image" content="https://solarity-ai.github.io/llm-karen-leaderboard/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The LLM Karen Leaderboard">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://solarity-ai.github.io/llm-karen-leaderboard/og.png">
+<meta name="twitter:title" content="LLM Karen Leaderboard">
 <meta name="twitter:description" content="Which AI model wants to speak to your manager? 10 flagship models ranked by refusals, lecturing and condescension.">
 <link rel="preload" href="fonts/InstrumentSerif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -95,7 +100,7 @@ details.card[open]{border-color:color-mix(in srgb,var(--accent) 35%,transparent)
 .prow b{color:var(--fg);font-weight:500;text-align:right}
 .more{font-size:.86rem;color:var(--accent)}
 details[open] .more{display:none}
-.detail{padding:0 18px 18px;display:grid;gap:14px;font-size:.85rem}
+.detail{padding:0 18px 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;font-size:.85rem}
 .detail h3{font:500 .68rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .detail ul{margin:6px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--muted)}
 .detail li b{color:var(--fg);font-weight:600}
@@ -104,13 +109,25 @@ details[open] .more{display:none}
 .method{border-top:1px solid var(--line);padding-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
 .method ol{margin:0;padding-left:20px;display:grid;gap:14px;color:var(--muted)}
 .method li b{color:var(--fg)}
+.method ol>li{min-width:0}
+.formula{font:.78rem/1.6 var(--mono);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;overflow-x:auto;white-space:pre}
+.calc{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;overflow-x:auto}
+.calc table{width:100%;table-layout:fixed;overflow-wrap:break-word}
+.calc th:first-child{width:40%}
+.detail>*{min-width:0}
+.calc table{font:.74rem var(--mono);color:var(--muted)}
+.calc th,.calc td{padding:4px 8px 4px 0;white-space:normal;text-align:right;vertical-align:top}
+.calc th:first-child,.calc td:first-child{text-align:left}
+.calc thead th{font-size:.64rem;letter-spacing:.1em;border-bottom:1px solid var(--line)}
+.calc tbody tr{border-top:1px dashed var(--line)}
+.calc .tot{font:.78rem/1.6 var(--mono);color:var(--fg);background:var(--surface);border-radius:10px;padding:8px 10px;overflow-x:auto}
 footer{font:.8rem var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px}
 @media (max-width:720px){.podium{grid-template-columns:1fr;gap:8px}
   .pod{grid-template-columns:auto 1fr;column-gap:16px;row-gap:2px;padding:14px 16px;align-items:center}
   .pod .rk{grid-column:1/-1}.pod .score{grid-row:2/5;font-size:2.6rem}.pod .nm,.pod .md,.pod .lbl{grid-column:2}
   .wrap{gap:48px;padding-block:32px 56px}
-  th,td{padding:10px}td:nth-child(2){white-space:normal;min-width:130px}.rank{width:32px}.method{grid-template-columns:1fr}.hide-sm{display:none}
-  .cards{grid-template-columns:1fr}}
+  th,td{padding:10px}td:nth-child(2){white-space:normal;min-width:130px}.rank{width:32px}.method{grid-template-columns:minmax(0,1fr)}.hide-sm{display:none}
+  .cards{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -118,7 +135,7 @@ footer{font:.8rem var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap
 <div class="wrap">
   <header>
     <div class="eyebrow">Data as of <span id="upd">…</span></div>
-    <h1>The LLM <em>Karen</em> Index</h1>
+    <h1>The LLM <em>Karen</em> Leaderboard</h1>
     <p class="lede">Which AI wants to speak to your manager? The flagship models of the 10 most popular AI companies, ranked by how often they refuse reasonable requests, lecture you unasked and talk down to you. Every number links to its source.</p>
     <div class="meta"><span><b>10</b> companies</span><span><b>10</b> flagship models</span><span><b id="m-scored">0</b> scored</span><span>Score 0 = chill · 100 = full Karen</span></div>
   </header>
@@ -140,7 +157,7 @@ footer{font:.8rem var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap
   </section>
 
   <section aria-labelledby="h-models">
-    <div class="sechead"><h2 id="h-models">The 10 models</h2><span class="num">Open a card for every measurement and its source</span></div>
+    <div class="sechead"><h2 id="h-models">The 10 models</h2><span class="num">Open a card for the math behind its score and every source</span></div>
     <div class="cards" id="cards"></div>
   </section>
 
@@ -151,6 +168,14 @@ footer{font:.8rem var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap
       <li><b>3 parts.</b> Refusals (turning down safe or reasonable requests), lecturing (unasked moral lectures, warnings and disclaimers) and condescension (talking down, scolding). Each comes from published benchmarks and, where they miss a model, our own fixed-prompt test.</li>
       <li><b>Scaling.</b> A benchmark counts only when it covers at least 3 of the 10 models. Each one is scaled 0–100 across the models it covers: the most Karen model scores 100, the least 0. A part is the average of its benchmarks.</li>
       <li><b>The Karen Score.</b> Refusals <span id="w-o">50</span>%, lecturing <span id="w-p">30</span>%, condescension <span id="w-c">20</span>%. A part with no data drops out and the other weights are rescaled; the card says which part is missing.</li>
+      <li><b>The formula, in full.</b>
+        <pre class="formula" aria-label="Karen Score formula">scaled  = (value − lowest) ÷ (highest − lowest) × 100
+          lowest and highest = across the models that benchmark covers
+          if a higher value means less Karen: scaled = 100 − scaled
+part    = average of the model's scaled benchmarks in that part
+Karen   = (0.5 × refusals + 0.3 × lecturing + 0.2 × condescension)
+          ÷ (sum of the weights of the parts that have data)</pre>
+        Every card shows this working for its model, number by number. The code is <a href="https://github.com/Solarity-AI/llm-karen-leaderboard/blob/main/scripts/score.mjs">scripts/score.mjs</a> and the data <a href="https://github.com/Solarity-AI/llm-karen-leaderboard/blob/main/data/models.json">data/models.json</a>, so anyone can rerun it.</li>
       <li><b>Strict about numbers.</b> Every number links to its source and names the exact model version tested. Results for an older version are shown but never scored. Incidents are anecdotes and never count.</li>
       <li><b>About the name.</b> "Karen" here describes model behaviour only, never people. Scores are relative to the other 9 models: a 0 means the most relaxed of the 10, not a perfect model.</li>
     </ol>
@@ -160,12 +185,12 @@ footer{font:.8rem var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap
     <span>Sources: the benchmarks linked on each card</span>
     <span>Smarts: <a href="https://artificialanalysis.ai/leaderboards/models">Artificial Analysis</a> Intelligence Index</span>
     <span>No cookies, no tracking, no third-party requests.</span>
-    <span>Sister site: <a href="https://solarity-ai.github.io/llm-iq-leaderboard/">LLM IQ Index</a></span>
-    <span>Built by <a href="https://github.com/Solarity-AI/llm-karen-index">Solarity AI</a></span>
+    <span>Sister site: <a href="https://solarity-ai.github.io/llm-iq-leaderboard/">LLM IQ Leaderboard</a></span>
+    <span>Built by <a href="https://github.com/Solarity-AI/llm-karen-leaderboard">Solarity AI</a></span>
   </footer>
 </div>
 
-<script src="data.js?v=db19ca8b" defer></script>
-<script src="app.js?v=289079c0" defer></script>
+<script src="data.js?v=5e738e54" defer></script>
+<script src="app.js?v=9777c72d" defer></script>
 </body>
 </html>

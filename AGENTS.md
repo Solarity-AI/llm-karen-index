@@ -3,8 +3,8 @@
 Verify: `npm run check` (build, `node --test`, and a check that the generated `data.js` and `index.html` are committed;
 CI runs it on every pull request).
 
-LLM Karen Index: a static site ranking the flagship models of the 10 most popular AI companies by a Karen Score
-(refusals, lecturing, condescension). Live at https://solarity-ai.github.io/llm-karen-index/. Sister site:
+LLM Karen Leaderboard: a static site ranking the flagship models of the 10 most popular AI companies by a Karen Score
+(refusals, lecturing, condescension). Live at https://solarity-ai.github.io/llm-karen-leaderboard/. Sister site:
 `Solarity-AI/llm-iq-leaderboard`. Design: `DESIGN.md`.
 
 ## Commands
