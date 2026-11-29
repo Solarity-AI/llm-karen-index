@@ -20,6 +20,8 @@ const qSort=qp.get("sort");
 let sortKey=qSort&&Object.hasOwn(SORTS,qSort)?qSort:"score";
 let sortDir=qp.get("dir")==="asc"?1:qp.get("dir")==="desc"?-1:(sortKey==="pop"?1:-1);
 const colCls=(k,base)=>sortKey===k?`${base?base+" ":""}sorted-col`:base||"";
+const activeSortSuffix=()=>sortKey==="score"&&sortDir===-1?"":`&sort=${encodeURIComponent(sortKey)}&dir=${sortDir>0?"asc":"desc"}`;
+const withSortLinks=html=>String(html||"").replace(/href="model\.html\?m=([^"&]+)(?:&[^"]*)?"/g,(_m,s)=>`href="model.html?m=${s}${activeSortSuffix()}"`);
 function syncSortUrl(){
   if(typeof history!=="undefined"&&history.replaceState&&typeof location!=="undefined"){
     const p=new URLSearchParams(location.search);
@@ -28,7 +30,7 @@ function syncSortUrl(){
     const qs=p.toString();
     history.replaceState(null,"",`${location.pathname}${qs?"?"+qs:""}${location.hash||""}`);
   }
-  const suf=sortKey==="score"&&sortDir===-1?"":`&sort=${encodeURIComponent(sortKey)}&dir=${sortDir>0?"asc":"desc"}`;
+  const suf=activeSortSuffix();
   document.querySelectorAll('a[href^="model.html?m="]').forEach(a=>{
     const m=/^model\.html\?m=([^&]+)/.exec(a.getAttribute("href")||"");
     if(m)a.setAttribute("href",`model.html?m=${m[1]}${suf}`);
@@ -37,7 +39,7 @@ function syncSortUrl(){
 function render(){
   const ranked=BOARD.map((b,i)=>[b,i+1]);
   if(sortKey!=="score"||sortDir!==-1){const f=SORTS[sortKey];ranked.sort(([a],[b])=>((f(a)<f(b)?-1:f(a)>f(b)?1:0)*sortDir)||(b.score??-1)-(a.score??-1))}
-  document.getElementById("rows").innerHTML=ranked.map(([b,n])=>`<tr class="${b.score!=null&&n<=3?"top3":b.score==null?"is-unranked-row":""}">
+  document.getElementById("rows").innerHTML=withSortLinks(ranked.map(([b,n])=>`<tr class="${b.score!=null&&n<=3?"top3":b.score==null?"is-unranked-row":""}">
     <td class="rank">${b.score!=null?String(n).padStart(2,"0"):"—"}</td>
     <td><span class="mcell">${labIcon(b.slug)}<span><a class="model" href="${modelHref(b)}">${esc(b.model)}</a><span class="sub">${esc(b.company)}${b.preview?" · preview":""}</span></span></span></td>
     <td class="${colCls("score")}"><span class="ks" style="color:${heat(b.score)}">${show(b.score)}</span><span class="sub">${esc(b.label)}</span></td>
@@ -46,20 +48,21 @@ function render(){
     <td class="${colCls("preachiness","num")}">${show(b.parts.preachiness)}</td>
     <td class="${colCls("condescension","num")}">${show(b.parts.condescension)}</td>
     <td class="${colCls("pop","num")}">#${b.pop}</td>
-    <td class="${colCls("aa","num")}">${show(b.aa)}</td></tr>`).join("");
+    <td class="${colCls("aa","num")}">${show(b.aa)}</td></tr>`).join(""));
   document.querySelectorAll("th[data-sort]").forEach(th=>th.setAttribute("aria-sort",th.dataset.sort===sortKey?(sortDir<0?"descending":"ascending"):"none"));
 }
 document.querySelectorAll("th[data-sort] button").forEach(btn=>btn.addEventListener("click",()=>{
   const k=btn.parentElement.dataset.sort;
   if(k===sortKey)sortDir=-sortDir;else{sortKey=k;sortDir=k==="pop"?1:-1}
-  syncSortUrl();
   render();
+  syncSortUrl();
   const dirWord=k==="pop"?(sortDir>0?"most popular (#1)":"least popular (#10)"):(sortDir<0?"highest":"lowest");
   document.getElementById("status").textContent=`Sorted by ${btn.textContent.trim()}, ${dirWord} first`;
 }));
 render();
 
-document.getElementById("cards").innerHTML=BOARD.map((b,i)=>`<details class="card"><summary>
+document.getElementById("cards").innerHTML=withSortLinks(BOARD.map((b,i)=>`<details class="card"><summary>
     <div class="row"><div><div class="nm has-icon">${labIcon(b.slug)}<span>${b.score!=null?`${i+1}. `:""}${esc(b.model)}</span></div><div class="org">${esc(b.company)} · ${b.score!=null?`Karen rank #${i+1}`:"unranked"} · popularity #${b.pop}${b.released?" · "+date(b.released):""}</div></div><div class="big" style="color:${heat(b.score)}">${show(b.score)}</div></div>
     ${lbl(b)}<div class="parts">${partRows(b)}</div><span class="more"><span class="more-closed">Show the math and sources ↓</span><span class="more-open">Hide math and sources ↑</span></span></summary>
-    <div class="detail"><a class="pagelink" href="${modelHref(b)}">Open the full page for ${esc(b.model)} →</a>${calcBlock(b)}${evidence(b)}</div></details>`).join("");
+    <div class="detail"><a class="pagelink" href="${modelHref(b)}">Open the full page for ${esc(b.model)} →</a>${calcBlock(b)}${evidence(b)}</div></details>`).join(""));
+syncSortUrl();
