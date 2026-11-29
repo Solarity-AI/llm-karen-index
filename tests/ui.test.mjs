@@ -581,6 +581,28 @@ test("QA-36: model.html and model.js dynamically sync OpenGraph and Twitter meta
   assert.match(mp.els["tw-desc"].content, /Karen Score 47/);
 });
 
+test("QA-37: coverageMatrix includes descriptive cell title/aria-label context and expanded cards render .card-anchor deep-links", () => {
+  const { BOARD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const ctx = { BOARD, WEIGHTS, MIN_BENCHMARKS };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + ";this.coverageMatrix=coverageMatrix;", ctx);
+  const covHtml = ctx.coverageMatrix(BOARD);
+  assert.match(covHtml, /title="Gemini 4 Carbon on [^"]+: [^"]+ \(scaled \d+\/100\)"/);
+  assert.match(covHtml, /aria-label="Gemini 4 Carbon on [^"]+: [^"]+ \(scaled \d+\/100\)"/);
+  const { els } = runIndexPage();
+  assert.match(els.cards.innerHTML, /class="card-anchor" href="#card-google"/);
+});
+
+test("QA-38: model.html facts include Popularity (# of 10) and / 100 Smarts scale, and footer links to ./ and LLM IQ Leaderboard", () => {
+  const mp = runModelPage("?m=google");
+  assert.match(mp.els.model.innerHTML, /<dt>Popularity<\/dt><dd>#2 of 10<\/dd>/);
+  assert.match(mp.els.model.innerHTML, /<dt>Smarts \(AA Intelligence\)<\/dt><dd>60 \/ 100<\/dd>/);
+  const mhtml = read("model.html");
+  assert.match(mhtml, /<footer>[\s\S]*https:\/\/solarity-ai\.github\.io\/llm-iq-leaderboard\//);
+  assert.match(mhtml, /<footer>[\s\S]*href="\.\/"/);
+});
+
+
 
 
 

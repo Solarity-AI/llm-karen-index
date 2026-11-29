@@ -47,11 +47,12 @@ const scoreSub=b.score==null?`${nBench} of ${MIN_BENCHMARKS} public benchmarks n
 const fact=(k,v)=>v==null||v===""?"":`<div><dt>${k}</dt><dd>${v}</dd></div>`;
 const facts=[
   fact("Rank",b.score==null?"Not ranked":`No. ${i+1} of ${scored} scored`),
+  fact("Popularity",`#${b.pop} of ${BOARD.length}`),
   fact("Scored benchmarks",b.score==null?`${nBench} (min ${MIN_BENCHMARKS} to rank)`:String(nBench)),
   fact("Type",esc(b.type)),
   fact("Monthly web visits",b.visits==null?null:`${fmt(b.visits)} M`),
   fact("OpenRouter token share",b.orShare==null?null:`${fmt(b.orShare)}%`),
-  fact("Smarts (AA Intelligence)",b.aa==null?null:esc(b.aa)),
+  fact("Smarts (AA Intelligence)",b.aa==null?null:`${esc(b.aa)} / 100`),
 ].join("");
 const allSeries=collectSeries(BOARD);
 const hitSeries=allSeries.filter(s=>s.by[b.slug]).length;

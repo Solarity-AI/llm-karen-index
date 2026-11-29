@@ -78,7 +78,7 @@ render();
 document.getElementById("cards").innerHTML=withSortLinks(BOARD.map((b,i)=>`<details class="card" id="card-${esc(b.slug)}"><summary>
     <div class="row"><div><div class="nm has-icon">${labIcon(b.slug)}<span>${b.score!=null?`${i+1}. `:""}${esc(b.model)}</span></div><div class="org">${esc(b.company)} · ${b.score!=null?`Karen rank #${i+1}`:"unranked"} · popularity #${b.pop}${b.released?" · "+date(b.released):""}</div></div><div class="big" style="color:${heat(b.score)}">${show(b.score)}</div></div>
     ${lbl(b)}<div class="parts">${partRows(b)}</div><span class="more"><span class="more-closed">Show the math and sources ↓</span><span class="more-open">Hide math and sources ↑</span></span></summary>
-    <div class="detail"><a class="pagelink" href="${modelHref(b)}">Open the full page for ${esc(b.model)} →</a>${calcBlock(b)}${evidence(b)}</div></details>`).join(""));
+    <div class="detail"><div class="card-links"><a class="pagelink" href="${modelHref(b)}">Open the full page for ${esc(b.model)} →</a><a class="card-anchor" href="#card-${esc(b.slug)}"># Direct card link</a></div>${calcBlock(b)}${evidence(b)}</div></details>`).join(""));
 syncSortUrl();
 const openHashCard=()=>{
   if(typeof location==="undefined"||!location.hash)return;

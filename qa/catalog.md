@@ -72,6 +72,10 @@
 - T-18 (S-17): Add #card-<slug> deep-linking and #board-hint live sort indicator + Reset sort button in app.js, and dynamically sync og/twitter meta tags in model.js
 - QA-35 (S-17, feature): app.js assigns id="card-<slug>" to all 10 cards, auto-expands a matching location.hash card, and shows the active non-default sort plus a Reset sort button in #board-hint
 - QA-36 (S-17, feature): model.html and model.js dynamically update og:title, og:url, og:description, twitter:title, and twitter:description per model
+- S-18 (F-1, Common): Visitors inspect full raw/scaled context on coverage-matrix cells, grab a direct #card-<slug> link inside expanded cards, see Popularity and /100 Smarts scale in model.html facts, and navigate to the sister site from model.html footer
+- T-19 (S-18): Add coverageMatrix cell title/aria-label summaries, .card-anchor links in expanded cards, Popularity + /100 Smarts scale in model.js facts, and sister-site footer links in model.html
+- QA-37 (S-18, feature): coverageMatrix renders descriptive title and aria-label on scored cells, and expanded cards on index.html render .card-anchor (#card-<slug>) links
+- QA-38 (S-18, feature): model.js renders Popularity (#<pop> of 10) and / 100 Smarts scale in .facts, and model.html footer links to ./ and LLM IQ Leaderboard
 
 ## Runs
 
@@ -113,5 +117,7 @@
 | QA-32 | fail (expected) | pass | T-16 (#42) |
 | QA-33 | fail (expected) | pass | T-17 (#44) |
 | QA-34 | fail (expected) | pass | T-17 (#44) |
-| QA-35 | fail (expected) | pass | T-18 |
-| QA-36 | fail (expected) | pass | T-18 |
+| QA-35 | fail (expected) | pass | T-18 (#46) |
+| QA-36 | fail (expected) | pass | T-18 (#46) |
+| QA-37 | fail (expected) | pass | T-19 |
+| QA-38 | fail (expected) | pass | T-19 |

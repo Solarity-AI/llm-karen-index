@@ -196,7 +196,8 @@ const coverageMatrix=board=>{
       const cell=s.by[b.slug];
       if(!cell)return `<td class="cov-cell is-miss" aria-label="Not tested">—</td>`;
       const sc=Math.round(cell.scaled);
-      return `<td class="cov-cell"><span class="cov-pill" style="color:${heatInk(sc)};border-color:color-mix(in srgb,${heat(sc)} 45%,transparent);background:color-mix(in srgb,${heat(sc)} 11%,transparent)">${sc}</span><span class="cov-raw">${esc(fmt(cell.val))}${cell.unit==="%"?"%":""}</span></td>`;
+      const cellLabel=`${esc(b.model)} on ${esc(s.benchmark)}: ${fmtVal(fmt(cell.val),cell.unit)} (scaled ${sc}/100)`;
+      return `<td class="cov-cell" title="${cellLabel}" aria-label="${cellLabel}"><span class="cov-pill" style="color:${heatInk(sc)};border-color:color-mix(in srgb,${heat(sc)} 45%,transparent);background:color-mix(in srgb,${heat(sc)} 11%,transparent)">${sc}</span><span class="cov-raw">${esc(fmt(cell.val))}${cell.unit==="%"?"%":""}</span></td>`;
     }).join("");
     return `<tr class="cov-row"><th scope="row" class="cov-bench"><span class="cov-part" style="color:${PART_TONES[s.part].ink}">${PART_NAMES[s.part]} · ${s.n} labs</span><b>${esc(s.benchmark)}</b><span class="cov-met">${esc(shortMetric(s.metric))}</span></th>${cells}</tr>`;
   }).join("");
