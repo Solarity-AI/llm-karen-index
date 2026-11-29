@@ -602,6 +602,24 @@ test("QA-38: model.html facts include Popularity (# of 10) and / 100 Smarts scal
   assert.match(mhtml, /<footer>[\s\S]*href="\.\/"/);
 });
 
+test("QA-39: unranked flagships show (n/2) benchmark progress in tierBoard, scoreChart, and leaderboard rows", () => {
+  const { els } = runIndexPage();
+  assert.match(els.tiers.innerHTML, /Meta \(1\/2\)/);
+  assert.match(els.tiers.innerHTML, /ByteDance \(0\/2\)/);
+  assert.match(els["v-chart"].innerHTML, /Meta \(1\/2\)/);
+  assert.match(els.rows.innerHTML, /1\/2 benchmarks/);
+  assert.match(els.rows.innerHTML, /0\/2 benchmarks/);
+});
+
+test("QA-40: tierBoard attaches descriptive title attributes to all 10 flagship tierTile links", () => {
+  const { els } = runIndexPage();
+  const titles = [...els.tiers.innerHTML.matchAll(/class="tier-tile"[^>]*title="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(titles.length, 10);
+  assert.ok(titles.some(t => /Gemini 4 Carbon \(Google\): Karen Score 47/.test(t)));
+  assert.ok(titles.some(t => /Muse Wonder Full \(Meta\): 1\/2 benchmarks/.test(t)));
+});
+
+
 
 
 

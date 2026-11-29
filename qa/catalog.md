@@ -76,6 +76,10 @@
 - T-19 (S-18): Add coverageMatrix cell title/aria-label summaries, .card-anchor links in expanded cards, Popularity + /100 Smarts scale in model.js facts, and sister-site footer links in model.html
 - QA-37 (S-18, feature): coverageMatrix renders descriptive title and aria-label on scored cells, and expanded cards on index.html render .card-anchor (#card-<slug>) links
 - QA-38 (S-18, feature): model.js renders Popularity (#<pop> of 10) and / 100 Smarts scale in .facts, and model.html footer links to ./ and LLM IQ Leaderboard
+- S-19 (F-1, Common): Visitors on index.html distinguish 1-benchmark-away unranked models (Meta 1/2) from 0-benchmark unranked models (Character.AI 0/2, ByteDance 0/2) across tierBoard, scoreChart, and Leaderboard rows, and read hover summaries on tierTile links
+- T-20 (S-19): Add (n/2) benchmark progress indicators on unranked models in tierBoard, scoreChart, and app.js #rows, plus title attributes on tierTile
+- QA-39 (S-19, feature): tierBoard, scoreChart .vunranked, and app.js #rows display (1/2) for Meta and (0/2) for Character.AI and ByteDance
+- QA-40 (S-19, feature): tierBoard attaches descriptive title attributes to all 10 flagship tierTile links
 
 ## Runs
 
@@ -119,5 +123,7 @@
 | QA-34 | fail (expected) | pass | T-17 (#44) |
 | QA-35 | fail (expected) | pass | T-18 (#46) |
 | QA-36 | fail (expected) | pass | T-18 (#46) |
-| QA-37 | fail (expected) | pass | T-19 |
-| QA-38 | fail (expected) | pass | T-19 |
+| QA-37 | fail (expected) | pass | T-19 (#48) |
+| QA-38 | fail (expected) | pass | T-19 (#48) |
+| QA-39 | fail (expected) | pass | T-20 |
+| QA-40 | fail (expected) | pass | T-20 |
