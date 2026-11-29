@@ -64,7 +64,7 @@ const scoreChart=board=>{
     <span class="hbar-top"><span class="hbar-who">${labIcon(b.slug)}<span><b>${esc(shortModel(b.model))}</b><small>${esc(b.company)} · ${esc(b.label)}</small></span></span><span class="hbar-val" style="color:${heat(b.score)}">${b.score}</span></span>
     <span class="hbar-track"><i style="width:${Math.max(3,b.score)}%;background:${heat(b.score)}"></i></span>
   </a>`).join("");
-  const unrankedHtml=unranked.length?`<div class="vunranked"><span class="sub">Unranked (&lt;${MIN_BENCHMARKS} public benchmarks):</span>${unranked.map(b=>`<a class="uchip" href="${modelHref(b)}">${labIcon(b.slug)}<span>${esc(shortModel(b.model))}</span><small>${esc(b.company)}</small></a>`).join("")}</div>`:"";
+  const unrankedHtml=unranked.length?`<div class="vunranked"><span class="sub">Unranked (&lt;${MIN_BENCHMARKS} public benchmarks):</span>${unranked.map(b=>`<a class="uchip" href="${modelHref(b)}" title="${esc(b.model)} (${esc(b.company)}): ${(b.calc||[]).length}/${MIN_BENCHMARKS} benchmarks needed to rank">${labIcon(b.slug)}<span>${esc(shortModel(b.model))}</span><small>${esc(b.company)} (${(b.calc||[]).length}/${MIN_BENCHMARKS})</small></a>`).join("")}</div>`:"";
   return `<div class="chart-card">
     <div class="chart-top"><div><div class="eyebrow">0–100 behavioral scale</div><h3 class="chart-title">Karen Score readout</h3></div><span class="sub">Lower is more relaxed · model behavior only</span></div>
     <div class="vchart" role="img" aria-label="Bar chart of Karen Scores from 0 to 100 across the ${scored.length} scored flagship models">
@@ -148,7 +148,11 @@ const TIER_BANDS=[
   {label:"Mildly fussy",range:"20–39",bg:"#8ed48e",match:b=>b.score!=null&&b.score>=20&&b.score<40,empty:"None"},
   {label:"Chill",range:"0–19",bg:"#5fdcb6",match:b=>b.score!=null&&b.score<20,empty:"None"},
 ];
-const tierTile=b=>`<a class="tier-tile" href="${modelHref(b)}">${labIcon(b.slug)}<span class="tt-nm">${esc(shortModel(b.model))}</span><span class="tt-sub">${esc(b.company)}${b.score!=null?` · <b>${b.score}</b>`:""}</span></a>`;
+const tierTile=b=>{
+  const nb=(b.calc||[]).length;
+  const ttl=b.score!=null?`${esc(b.model)} (${esc(b.company)}): Karen Score ${b.score} — ${esc(b.label)}`:`${esc(b.model)} (${esc(b.company)}): ${nb}/${MIN_BENCHMARKS} benchmarks needed to rank`;
+  return `<a class="tier-tile" href="${modelHref(b)}" title="${ttl}">${labIcon(b.slug)}<span class="tt-nm">${esc(shortModel(b.model))}</span><span class="tt-sub">${esc(b.company)}${b.score!=null?` · <b>${b.score}</b>`:` (${nb}/${MIN_BENCHMARKS})`}</span></a>`;
+};
 const tierBoard=board=>{
   const rows=TIER_BANDS.map(t=>{
     const list=board.filter(t.match);

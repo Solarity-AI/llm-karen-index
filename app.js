@@ -43,7 +43,7 @@ function render(){
   document.getElementById("rows").innerHTML=withSortLinks(ranked.map(([b,n])=>`<tr class="${b.score!=null&&n<=3?"top3":b.score==null?"is-unranked-row":""}">
     <td class="rank">${b.score!=null?String(n).padStart(2,"0"):"—"}</td>
     <td><span class="mcell">${labIcon(b.slug)}<span><a class="model" href="${modelHref(b)}">${esc(b.model)}</a><span class="sub">${esc(b.company)}${b.preview?" · preview":""}</span></span></span></td>
-    <td class="${colCls("score")}"><span class="ks" style="color:${heat(b.score)}">${show(b.score)}</span><span class="sub">${esc(b.label)}</span></td>
+    <td class="${colCls("score")}"><span class="ks" style="color:${heat(b.score)}">${show(b.score)}</span><span class="sub">${b.score==null?`${(b.calc||[]).length}/${MIN_BENCHMARKS} benchmarks`:esc(b.label)}</span></td>
     <td class="barcell hide-sm">${bar(b.score)}</td>
     <td class="${colCls("overRefusal","num")}">${show(b.parts.overRefusal)}</td>
     <td class="${colCls("preachiness","num")}">${show(b.parts.preachiness)}</td>
