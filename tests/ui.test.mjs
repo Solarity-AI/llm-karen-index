@@ -408,6 +408,21 @@ test("QA-24: header .meta provides quick-jump anchor links and tabular numerals 
   assert.match(css, /\.calc table\{[^}]*font-variant-numeric:tabular-nums/);
 });
 
+test("QA-25: design-rubric typography rules hold (<=58ch evidence/notes measure, >=1.5 calc/sub line-height, >=44px mobile model tap width)", () => {
+  const css = read("site.css");
+  assert.match(css, /\.detail ul\{[^}]*max-width:58ch/, ".detail ul lines must stay capped <=58ch");
+  assert.match(css, /\.notes-body\{[^}]*max-width:58ch/, ".notes-body lines must stay capped <=58ch");
+  assert.match(css, /\.calc table\{[^}]*\.9375rem\/1\.55/, ".calc table must use >=15px and >=1.5 line-height");
+  assert.match(css, /a\.model\{min-width:44px\}/, "mobile model links (e.g. Hy4) must guarantee >=44px width");
+});
+
+test("QA-26: sticky mobile columns avoid repeated box-shadow tells and model.html avoids off-scale inline margins", () => {
+  const css = read("site.css");
+  assert.doesNotMatch(css, /box-shadow:inset -1px 0 0/, "sticky columns should use border-right instead of repeated inset box-shadow");
+  assert.doesNotMatch(read("model.html"), /margin-top:22px/, "model.html eyebrow margin should sit on the 4px spacing scale");
+});
+
+
 
 
 
