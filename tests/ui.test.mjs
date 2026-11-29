@@ -195,6 +195,36 @@ test("QA-10: evidence(b) auto-links https URLs in notes safely and marks exact s
   assert.match(unsafe, /href="https:\/\/example\.com\/a\/b"[^>]*>example\.com\/a\/b<\/a>\./);
 });
 
+const runModelPage = search => {
+  const { BOARD, ASOF, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const els = { upd: {}, "m-name": {}, "m-org": {}, model: {} };
+  const doc = { title: "Model · LLM Karen Leaderboard", getElementById: id => els[id] || (els[id] = {}) };
+  const ctx = { BOARD, ASOF, WEIGHTS, MIN_BENCHMARKS, URLSearchParams, location: { search }, document: doc };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + "\n" + read("model.js"), ctx);
+  return { doc, els, BOARD };
+};
+
+test("QA-11: model.html?m=nope updates document.title and renders a 10-model recovery directory", () => {
+  const { doc, els, BOARD } = runModelPage("?m=nope");
+  assert.match(doc.title, /Model not found/i);
+  for (const b of BOARD) {
+    assert.ok(els.model.innerHTML.includes(`model.html?m=${b.slug}`), `?m=nope recovery missing link for ${b.slug}`);
+  }
+});
+
+test("QA-12: model.html shows benchmark progress on unscored models and renders modelSwitcher + rich prev/next cards", () => {
+  const meta = runModelPage("?m=meta");
+  assert.match(meta.els.model.innerHTML, /1 of 2 public benchmarks needed to rank/);
+  assert.match(meta.els.model.innerHTML, /Scored benchmarks/);
+  const anth = runModelPage("?m=anthropic");
+  assert.match(anth.els.model.innerHTML, /class="mswitch"/, "missing 10-model quick switcher");
+  assert.match(anth.els.model.innerHTML, /class="mnav-card"/, "missing rich prev/next navigation cards");
+  assert.match(anth.els.model.innerHTML, /Previous model[\s\S]*Gemini 4 Carbon/);
+  assert.match(anth.els.model.innerHTML, /Next model[\s\S]*Hy4/);
+});
+
+
 
 
 

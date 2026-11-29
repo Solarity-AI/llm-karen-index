@@ -20,6 +20,10 @@
 - T-5 (S-4): Recompose mobile .calc table into stacked benchmark rows, auto-link https URLs in b.notes, and badge scored measurements in evidence(b)
 - QA-9 (S-4, feature): calcBlock adds data-label cells and site.css recomposes .calc rows into full-width stacked benchmark cards on <=720px
 - QA-10 (S-4, feature): evidence(b) converts https:// URLs in b.notes into safe clickable links across all 10 models and marks scored benchmarks with in score tags while preserving <li><b> count
+- S-5 (F-1, Common): Visitors on model.html recover from unknown slugs in 1 click, understand why unscored models lack a Karen Score, and jump between all 10 models cleanly
+- T-6 (S-5): Upgrade model.html?m=nope with a 10-model directory, show benchmark progress on unscored model heroes, and add a 10-model quick switcher plus rich prev/next cards
+- QA-11 (S-5, feature): model.js sets a descriptive not-found document.title and renders links to all 10 models inside #model on ?m=nope
+- QA-12 (S-5, feature): model.js shows benchmark progress on unscored models (?m=meta, ?m=character-ai) and renders modelSwitcher plus rich .mnav-card links
 
 ## Runs
 
@@ -35,5 +39,7 @@
 | QA-6 | fail (expected) | pass | T-3 (#16) |
 | QA-7 | fail (expected) | pass | T-4 (#18) |
 | QA-8 | fail (expected) | pass | T-4 (#18) |
-| QA-9 | fail (expected) | pass | T-5 |
-| QA-10 | fail (expected) | pass | T-5 |
+| QA-9 | fail (expected) | pass | T-5 (#20) |
+| QA-10 | fail (expected) | pass | T-5 (#20) |
+| QA-11 | fail (expected) | pass | T-6 |
+| QA-12 | fail (expected) | pass | T-6 |

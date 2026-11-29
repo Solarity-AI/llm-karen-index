@@ -123,6 +123,13 @@ const tierBoard=board=>{
   </div>`;
 };
 
+/** 10-model directory grid for recovery (model.html?m=nope) and quick model-page pill switcher. */
+const modelDirectory=board=>`<div class="mdir">${board.map(x=>`<a class="tier-tile mdir-tile" href="${modelHref(x)}">${labIcon(x.slug)}<span class="tt-nm">${esc(shortModel(x.model))}</span><span class="tt-sub">${esc(x.company)} · ${x.score!=null?`<b>${x.score}</b>`:esc(x.label)}</span></a>`).join("")}</div>`;
+const modelSwitcher=(board,activeSlug="")=>`<nav class="mswitch" aria-label="Jump to any of the 10 models">${board.map(x=>{
+  const cur=x.slug===activeSlug;
+  return `<a class="uchip${cur?" is-current":""}" href="${modelHref(x)}"${cur?' aria-current="page"':""}>${labIcon(x.slug)}<span>${esc(shortModel(x.model))}</span><small>${x.score!=null?x.score:"–"}</small></a>`;
+}).join("")}</nav>`;
+
 const shortUrl=u=>{
   const m=/^https:\/\/(?:www\.)?([^/?#]+)(\/[^?#]*)?/.exec(u||"");
   if(!m)return u;
