@@ -4,7 +4,7 @@ import vm from "node:vm";
 export function loadData() {
   const ctx = {};
   vm.createContext(ctx);
-  vm.runInContext(readFileSync(new URL("../data.js", import.meta.url), "utf8") + "\n;globalThis.__out=JSON.stringify({SAMPLE,ASOF,METHOD,WEIGHTS,BOARD});", ctx);
+  vm.runInContext(readFileSync(new URL("../data.js", import.meta.url), "utf8") + "\n;globalThis.__out=JSON.stringify({SAMPLE,ASOF,METHOD,WEIGHTS,MIN_BENCHMARKS,BOARD});", ctx);
   return JSON.parse(ctx.__out); // plain objects of this realm, so deepStrictEqual compares values
 }
 /** A minimal valid report with n companies; each flagship has 1 over-refusal measurement. */

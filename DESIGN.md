@@ -24,6 +24,10 @@ dark "observatory readout" base, with a warm warning accent instead of gold so t
 5. Model cards: 1 `<details>` per model. Closed: Karen Score, label, the 3 part scores. Open: every measurement with
    its source link, incidents (marked anecdotal), self-reported numbers, notes.
 6. Method, then footer with sources.
+7. Model page (`model.html?m=<company slug>`), opened from the podium, the table's model name and each card: back
+   link, model name, score with label, the 3 part bars, a facts list (rank, type, web visits, OpenRouter share, smarts),
+   the full calculation, every measurement by part with its source, self-reported numbers, incidents, then links to
+   the previous and next model. 1 column under 720 px.
 
 ## Voice
 
