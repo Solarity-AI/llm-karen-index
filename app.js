@@ -15,6 +15,7 @@ document.getElementById("v-chart").innerHTML=scoreChart(BOARD)+divergenceChart(B
 document.getElementById("coverage").innerHTML=coverageMatrix(BOARD);
 
 const SORTS={score:b=>b.score??-1,overRefusal:b=>b.parts.overRefusal??-1,preachiness:b=>b.parts.preachiness??-1,condescension:b=>b.parts.condescension??-1,pop:b=>b.pop,aa:b=>b.aa??-1};
+const SORT_LABELS={score:"Karen Score",overRefusal:"Refusals",preachiness:"Lecturing",condescension:"Condescension",pop:"Popularity",aa:"Smarts"};
 const qp=new URLSearchParams(typeof location!=="undefined"?location.search:"");
 const qSort=qp.get("sort");
 let sortKey=qSort&&Object.hasOwn(SORTS,qSort)?qSort:"score";
@@ -50,6 +51,19 @@ function render(){
     <td class="${colCls("pop","num")}">#${b.pop}</td>
     <td class="${colCls("aa","num")}">${show(b.aa)}</td></tr>`).join(""));
   document.querySelectorAll("th[data-sort]").forEach(th=>th.setAttribute("aria-sort",th.dataset.sort===sortKey?(sortDir<0?"descending":"ascending"):"none"));
+  const hintEl=document.getElementById("board-hint");
+  if(hintEl){
+    if(sortKey==="score"&&sortDir===-1){
+      hintEl.innerHTML=`Click any column to sort<span class="only-sm"> · swipe for all metrics</span>`;
+    }else{
+      hintEl.innerHTML=`<span>Sorted by <b>${esc(SORT_LABELS[sortKey]||sortKey)} ${sortDir<0?"↓":"↑"}</b></span><button type="button" class="reset-sort" id="reset-sort">Reset sort</button>`;
+      const rBtn=document.getElementById("reset-sort");
+      if(rBtn&&rBtn.addEventListener)rBtn.addEventListener("click",()=>{
+        sortKey="score";sortDir=-1;render();syncSortUrl();
+        document.getElementById("status").textContent="Sorted by Karen Score, highest first";
+      });
+    }
+  }
 }
 document.querySelectorAll("th[data-sort] button").forEach(btn=>btn.addEventListener("click",()=>{
   const k=btn.parentElement.dataset.sort;
@@ -61,8 +75,17 @@ document.querySelectorAll("th[data-sort] button").forEach(btn=>btn.addEventListe
 }));
 render();
 
-document.getElementById("cards").innerHTML=withSortLinks(BOARD.map((b,i)=>`<details class="card"><summary>
+document.getElementById("cards").innerHTML=withSortLinks(BOARD.map((b,i)=>`<details class="card" id="card-${esc(b.slug)}"><summary>
     <div class="row"><div><div class="nm has-icon">${labIcon(b.slug)}<span>${b.score!=null?`${i+1}. `:""}${esc(b.model)}</span></div><div class="org">${esc(b.company)} · ${b.score!=null?`Karen rank #${i+1}`:"unranked"} · popularity #${b.pop}${b.released?" · "+date(b.released):""}</div></div><div class="big" style="color:${heat(b.score)}">${show(b.score)}</div></div>
     ${lbl(b)}<div class="parts">${partRows(b)}</div><span class="more"><span class="more-closed">Show the math and sources ↓</span><span class="more-open">Hide math and sources ↑</span></span></summary>
     <div class="detail"><a class="pagelink" href="${modelHref(b)}">Open the full page for ${esc(b.model)} →</a>${calcBlock(b)}${evidence(b)}</div></details>`).join(""));
 syncSortUrl();
+const openHashCard=()=>{
+  if(typeof location==="undefined"||!location.hash)return;
+  const m=/^#card-([a-z0-9-]+)$/.exec(location.hash);
+  if(!m)return;
+  const el=document.getElementById(`card-${m[1]}`);
+  if(el)el.open=true;
+};
+openHashCard();
+if(typeof addEventListener==="function")addEventListener("hashchange",openHashCard);

@@ -68,6 +68,10 @@
 - T-17 (S-16): Fix syncSortUrl order and initial-load propagation in app.js + model.js, add .skip-link and <main class="board-main"> on index.html/model.html, and add model.html section jump pills
 - QA-33 (S-16, bug): app.js preserves ?sort=&dir= on #rows links both on initial ?sort= load and after sort clicks, and model.js propagates ?sort=&dir= across modelSwitcher, mnav, and chart links
 - QA-34 (S-16, feature): index.html and model.html render .skip-link controls, index.html wraps content in <main id="main" class="board-main"> with 4px-grid .method-title, and model.html renders #m-calc, #m-cov, and #h-ev jump links
+- S-17 (F-1, Common): Visitors deep-link directly to an expanded model card (#card-<slug>), see and reset non-default leaderboard sorts in 1 click, and get dynamic OpenGraph/Twitter meta tags on model.html
+- T-18 (S-17): Add #card-<slug> deep-linking and #board-hint live sort indicator + Reset sort button in app.js, and dynamically sync og/twitter meta tags in model.js
+- QA-35 (S-17, feature): app.js assigns id="card-<slug>" to all 10 cards, auto-expands a matching location.hash card, and shows the active non-default sort plus a Reset sort button in #board-hint
+- QA-36 (S-17, feature): model.html and model.js dynamically update og:title, og:url, og:description, twitter:title, and twitter:description per model
 
 ## Runs
 
@@ -107,5 +111,7 @@
 | QA-30 | fail (expected) | pass | T-15 (#40) |
 | QA-31 | fail (expected) | pass | T-16 (#42) |
 | QA-32 | fail (expected) | pass | T-16 (#42) |
-| QA-33 | fail (expected) | pass | T-17 |
-| QA-34 | fail (expected) | pass | T-17 |
+| QA-33 | fail (expected) | pass | T-17 (#44) |
+| QA-34 | fail (expected) | pass | T-17 (#44) |
+| QA-35 | fail (expected) | pass | T-18 |
+| QA-36 | fail (expected) | pass | T-18 |

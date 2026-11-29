@@ -540,6 +540,48 @@ test("QA-34: index.html and model.html provide .skip-link, <main> landmark, 4px-
   assert.match(mp.els["m-jumps"].innerHTML, /href="#h-ev"/);
 });
 
+test("QA-35: index.html cards carry #card-<slug> ids, hash deep-linking opens the target card, and #board-hint shows active sort + Reset sort", () => {
+  const { BOARD, SAMPLE, ASOF, METHOD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const els = {};
+  const ths = ["score", "overRefusal", "preachiness", "condescension", "pop", "aa"].map(k => ({
+    dataset: { sort: k },
+    setAttribute() {},
+    btn: { textContent: k, parentElement: null, addEventListener() {} },
+  }));
+  ths.forEach(t => { t.btn.parentElement = t; });
+  const ctx = {
+    BOARD, SAMPLE, ASOF, METHOD, WEIGHTS, MIN_BENCHMARKS,
+    location: { search: "?sort=aa&dir=desc", pathname: "/", hash: "#card-anthropic" },
+    history: { replaceState() {} },
+    URLSearchParams,
+    document: {
+      getElementById: id => els[id] || (els[id] = { addEventListener() {} }),
+      querySelectorAll: sel => sel === "th[data-sort]" ? ths : sel === "th[data-sort] button" ? ths.map(t => t.btn) : [],
+    },
+  };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + "\n" + read("app.js"), ctx);
+  for (const b of BOARD) {
+    assert.ok(els.cards.innerHTML.includes(`id="card-${b.slug}"`), `missing id="card-${b.slug}"`);
+  }
+  assert.equal(els["card-anthropic"].open, true, "hash #card-anthropic must auto-open its details card");
+  assert.match(els["board-hint"].innerHTML, /Sorted by[\s\S]*Smarts[\s\S]*Reset sort/);
+});
+
+test("QA-36: model.html and model.js dynamically sync OpenGraph and Twitter meta tags per model", () => {
+  const mhtml = read("model.html");
+  for (const id of ["og-title", "og-url", "og-desc", "tw-title", "tw-desc"]) {
+    assert.ok(mhtml.includes(`id="${id}"`), `model.html missing id="${id}"`);
+  }
+  const mp = runModelPage("?m=google");
+  assert.match(mp.els["og-title"].content, /Gemini 4 Carbon/);
+  assert.equal(mp.els["og-url"].content, "https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=google");
+  assert.match(mp.els["og-desc"].content, /Karen Score 47/);
+  assert.match(mp.els["tw-title"].content, /Gemini 4 Carbon/);
+  assert.match(mp.els["tw-desc"].content, /Karen Score 47/);
+});
+
+
 
 
 
