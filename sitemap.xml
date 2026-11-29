@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://solarity-ai.github.io/llm-karen-leaderboard/</loc></url>
+  <url><loc>https://solarity-ai.github.io/llm-karen-leaderboard/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=google</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=anthropic</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=tencent</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=alibaba</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=deepseek</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=xai</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=openai</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=meta</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=character-ai</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=bytedance</loc><lastmod>2026-11-28</lastmod></url>
 </urlset>

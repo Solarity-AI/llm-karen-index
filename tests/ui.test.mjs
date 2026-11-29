@@ -422,6 +422,31 @@ test("QA-26: sticky mobile columns avoid repeated box-shadow tells and model.htm
   assert.doesNotMatch(read("model.html"), /margin-top:22px/, "model.html eyebrow margin should sit on the 4px spacing scale");
 });
 
+test("QA-27: scripts/og-template.html includes live flagship Karen Score bars with lab marks and og.png is 1200x630", () => {
+  const ogHtml = read("scripts/og-template.html");
+  assert.match(ogHtml, /Gemini 4 Carbon/, "og-template.html should display #1 flagship");
+  assert.match(ogHtml, /GPT-6\.2 Astra/, "og-template.html should display chill flagship");
+  assert.match(ogHtml, /<svg\b/, "og-template.html should include self-hosted SVG lab marks");
+  assert.doesNotMatch(ogHtml, /https?:\/\//i, "og-template.html must not load external URLs");
+  assert.doesNotMatch(ogHtml, /#(ff00ff|ec4899|f472b6|db2777|e879f9|d946ef)|magenta|hotpink|deeppink/i);
+  const png = readFileSync(new URL("../og.png", import.meta.url));
+  assert.equal(png.readUInt32BE(16), 1200, "og.png width must be 1200px");
+  assert.equal(png.readUInt32BE(20), 630, "og.png height must be 630px");
+});
+
+test("QA-28: model.html includes OpenGraph/Twitter/canonical tags and sitemap.xml lists all 10 flagship model pages", () => {
+  const mhtml = read("model.html");
+  for (const needle of ['rel="canonical"', 'property="og:title"', 'property="og:description"', 'property="og:image"', 'name="twitter:card"']) {
+    assert.ok(mhtml.includes(needle), `model.html missing ${needle}`);
+  }
+  const sitemap = read("sitemap.xml");
+  const { BOARD } = loadData();
+  for (const b of BOARD) {
+    assert.ok(sitemap.includes(`model.html?m=${b.slug}`), `sitemap.xml missing model.html?m=${b.slug}`);
+  }
+});
+
+
 
 
 

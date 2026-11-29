@@ -58,4 +58,8 @@ for (const page of ["index.html", "model.html"]) {
   }
   writeFileSync(new URL(page, root), html);
 }
+const base = "https://solarity-ai.github.io/llm-karen-leaderboard/";
+const urls = [base, ...board.map(b => `${base}model.html?m=${encodeURIComponent(b.slug)}`)];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${u}</loc><lastmod>${db.asOf}</lastmod></url>`).join("\n")}\n</urlset>\n`;
+writeFileSync(new URL("sitemap.xml", root), sitemap);
 console.log(`data.js: ${board.length} models, ${board.filter(b => b.score != null).length} scored${db.sample ? " (SAMPLE DATA)" : ""} (as of ${db.asOf})`);

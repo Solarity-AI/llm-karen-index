@@ -50,8 +50,12 @@
 - QA-24 (S-11, feature): index.html header .meta links jump to #h-models, #h-board, #h-cov, and #h-method, and .prow b, .facts dd, and .calc table enforce font-variant-numeric: tabular-nums
 - S-12 (F-1, Common): Every route (index.html, model.html?m=google, ?m=meta, ?m=nope) passes the 12-line design rubric and all 14 design-lint rule checks across 360x780, 1536x960, and 2560x1440
 - T-13 (S-12): Consolidate site.css onto an <=8-step typographic scale, >=15px paragraph blocks, >=1.5 line-height, <=72ch evidence/notes line length, 4px spacing scale, >=44x44px mobile model tap width, and hairline inner rows
-- QA-25 (S-12, feature): site.css enforces <=72ch max-width on .detail ul and .notes-body, >=1.5 line-height on .calc table and .sub, and >=44px min-width on mobile a.model tap targets
+- QA-25 (S-12, feature): site.css enforces <=58ch max-width on .detail ul and .notes-body, >=1.5 line-height on .calc table and .sub, and >=44px min-width on mobile a.model tap targets
 - QA-26 (S-12, feature): site.css uses border-right instead of repeated inset box-shadow on sticky mobile columns and keeps spacing on the 4px scale across index.html and model.html
+- S-13 (F-1, Common): Shared links to index.html and model.html display a rich 1200x630 observatory share card with live flagship scores and lab marks, and search engines/social crawlers receive complete canonical and OpenGraph metadata
+- T-14 (S-13): Upgrade scripts/og-template.html with 2-column observatory Karen Score readout + lab icons, regenerate og.png at 1200x630, and add OpenGraph/Twitter/canonical tags + sitemap model URLs
+- QA-27 (S-13, feature): scripts/og-template.html renders self-hosted fonts, lab marks, and live flagship Karen Score bars with zero pink/magenta or external URLs, and og.png is a valid 1200x630 PNG
+- QA-28 (S-13, feature): model.html declares canonical, og:title, og:description, og:image, and twitter:card tags, model.js updates meta description and canonical link per model, and sitemap.xml lists all 10 model pages
 
 ## Runs
 
@@ -83,5 +87,7 @@
 | QA-22 | fail (expected) | pass | T-11 (#32) |
 | QA-23 | fail (expected) | pass | T-12 (#34) |
 | QA-24 | fail (expected) | pass | T-12 (#34) |
-| QA-25 | fail (expected) | pass | T-13 |
-| QA-26 | fail (expected) | pass | T-13 |
+| QA-25 | fail (expected) | pass | T-13 (#36) |
+| QA-26 | fail (expected) | pass | T-13 (#36) |
+| QA-27 | fail (expected) | pass | T-14 |
+| QA-28 | fail (expected) | pass | T-14 |
