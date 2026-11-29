@@ -9,9 +9,13 @@ const qsSort=qp.get("sort"),qsDir=qp.get("dir");
 const backHref=qsSort&&ALLOWED_SORTS.includes(qsSort)?`./?sort=${encodeURIComponent(qsSort)}${qsDir==="asc"||qsDir==="desc"?`&dir=${qsDir}`:""}`:"./";
 const backEl=document.getElementById("back");
 if(backEl)backEl.href=backHref;
+const setMeta=(id,v)=>{const el=document.getElementById(id);if(el)el.content=v};
 const i=BOARD.findIndex(b=>b.slug===slug);
 if(i<0){
-  document.title="Model not found · LLM Karen Leaderboard";
+  const nfTitle="Model not found · LLM Karen Leaderboard";
+  document.title=nfTitle;
+  setMeta("og-title",nfTitle);
+  setMeta("tw-title",nfTitle);
   document.getElementById("m-name").textContent="Model not found";
   document.getElementById("m-org").textContent=slug?`No model on the board matches “${slug}”. It may have left the top 10.`:"Choose one of the 10 flagship models on the board.";
   main.innerHTML=`<section class="chart-card">
@@ -23,11 +27,18 @@ if(i<0){
   return;
 }
 const b=BOARD[i];
-document.title=`${b.model} · Karen Score ${show(b.score)} · LLM Karen Leaderboard`;
+const pageTitle=`${b.model} · Karen Score ${show(b.score)} · LLM Karen Leaderboard`;
+const pageUrl=`https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=${encodeURIComponent(b.slug)}`;
+const pageDesc=`${b.model} (${b.company}): Karen Score ${show(b.score)} (${b.label}) — full calculation and sourced benchmark measurements.`;
+document.title=pageTitle;
 const canonEl=document.getElementById("canon");
-if(canonEl)canonEl.href=`https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=${encodeURIComponent(b.slug)}`;
-const descEl=document.getElementById("m-desc");
-if(descEl)descEl.content=`${b.model} (${b.company}): Karen Score ${show(b.score)} (${b.label}) — full calculation and sourced benchmark measurements.`;
+if(canonEl)canonEl.href=pageUrl;
+setMeta("m-desc",pageDesc);
+setMeta("og-title",pageTitle);
+setMeta("og-url",pageUrl);
+setMeta("og-desc",pageDesc);
+setMeta("tw-title",pageTitle);
+setMeta("tw-desc",pageDesc);
 document.getElementById("m-name").innerHTML=`<span class="mhead-title">${labIcon(b.slug)}<span>${esc(b.model)}</span></span>`;
 document.getElementById("m-org").textContent=`${b.company}${b.country?" · "+b.country:""} · popularity #${b.pop}${b.released?" · released "+date(b.released):""}${b.preview?" · preview":""}`;
 const scored=BOARD.filter(x=>x.score!=null).length;

@@ -24,7 +24,7 @@
 <link rel="preload" href="fonts/InstrumentSerif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=e509ef3d">
-<link rel="stylesheet" href="site.css?v=f050c44c">
+<link rel="stylesheet" href="site.css?v=6c56bc76">
 </head>
 <body>
 <a class="skip-link" href="#h-board">Skip to leaderboard</a>
@@ -51,7 +51,7 @@
   </section>
 
   <section aria-labelledby="h-board">
-    <div class="sechead"><h2 id="h-board">Leaderboard</h2><span class="num board-hint">Click any column to sort<span class="only-sm"> · swipe for all metrics</span></span></div>
+    <div class="sechead"><h2 id="h-board">Leaderboard</h2><span class="num board-hint" id="board-hint">Click any column to sort<span class="only-sm"> · swipe for all metrics</span></span></div>
     <p class="sr-only" id="status" role="status" aria-live="polite"></p>
     <div class="board"><table>
       <thead><tr><th>#</th><th>Model · company</th><th aria-sort="descending" data-sort="score"><button type="button" class="sortbtn" aria-label="Sort by Karen Score (0 chill to 100 full Karen)">Karen Score<span class="arr" aria-hidden="true"></span></button></th><th class="barcell hide-sm">Karen meter</th><th class="numcol" aria-sort="none" data-sort="overRefusal"><button type="button" class="sortbtn" aria-label="Sort by Refusals part score (0 to 100)" title="Refuses safe or reasonable requests">Refusals<span class="arr" aria-hidden="true"></span></button></th><th class="numcol" aria-sort="none" data-sort="preachiness"><button type="button" class="sortbtn" aria-label="Sort by Lecturing part score (0 to 100)" title="Unasked lectures, warnings and disclaimers">Lecturing<span class="arr" aria-hidden="true"></span></button></th><th class="numcol" aria-sort="none" data-sort="condescension"><button type="button" class="sortbtn" aria-label="Sort by Condescension part score (0 to 100)" title="Talking down, scolding, tone policing">Condescension<span class="arr" aria-hidden="true"></span></button></th><th class="numcol" aria-sort="none" data-sort="pop"><button type="button" class="sortbtn" aria-label="Sort by company popularity rank (#1 most popular to #10)" title="The company's popularity rank">Popularity<span class="arr" aria-hidden="true"></span></button></th><th class="numcol" aria-sort="none" data-sort="aa"><button type="button" class="sortbtn" aria-label="Sort by Smarts (Artificial Analysis Intelligence Index, 0 to 100)" title="Artificial Analysis Intelligence Index, 0 to 100">Smarts<span class="arr" aria-hidden="true"></span></button></th></tr></thead>
@@ -101,6 +101,6 @@ Karen   = (0.5 × refusals + 0.3 × lecturing + 0.2 × condescension)
 
 <script src="data.js?v=8a6ce44a" defer></script>
 <script src="render.js?v=ebd54c53" defer></script>
-<script src="app.js?v=638eab8c" defer></script>
+<script src="app.js?v=e903d46f" defer></script>
 </body>
 </html>
