@@ -80,6 +80,10 @@
 - T-20 (S-19): Add (n/2) benchmark progress indicators on unranked models in tierBoard, scoreChart, and app.js #rows, plus title attributes on tierTile
 - QA-39 (S-19, feature): tierBoard, scoreChart .vunranked, and app.js #rows display (1/2) for Meta and (0/2) for Character.AI and ByteDance
 - QA-40 (S-19, feature): tierBoard attaches descriptive title attributes to all 10 flagship tierTile links
+- S-20 (F-1, Common): Visitors on model.html jump directly to Self-reported and Incidents subsections from #m-jumps when present, and see (n/2) unranked progress + hover tooltips on modelDirectory and modelSwitcher
+- T-21 (S-20): Add #m-self and #m-inc anchors + conditional jump pills in model.js, and add (n/2) progress + title attributes to modelDirectory and modelSwitcher
+- QA-41 (S-20, feature): evidence(b) renders id="m-self" and id="m-inc" anchors and model.js renders self-reported and incident jump pills in #m-jumps when non-empty
+- QA-42 (S-20, feature): modelDirectory and modelSwitcher render descriptive title attributes and (n/2) unranked benchmark progress cues
 
 ## Runs
 
@@ -125,5 +129,7 @@
 | QA-36 | fail (expected) | pass | T-18 (#46) |
 | QA-37 | fail (expected) | pass | T-19 (#48) |
 | QA-38 | fail (expected) | pass | T-19 (#48) |
-| QA-39 | fail (expected) | pass | T-20 |
-| QA-40 | fail (expected) | pass | T-20 |
+| QA-39 | fail (expected) | pass | T-20 (#50) |
+| QA-40 | fail (expected) | pass | T-20 (#50) |
+| QA-41 | fail (expected) | pass | T-21 |
+| QA-42 | fail (expected) | pass | T-21 |

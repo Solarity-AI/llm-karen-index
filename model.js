@@ -59,7 +59,9 @@ const hitSeries=allSeries.filter(s=>s.by[b.slug]).length;
 const jumpsEl=document.getElementById("m-jumps");
 if(jumpsEl){
   jumpsEl.hidden=false;
-  jumpsEl.innerHTML=`<a class="meta-link" href="#m-calc">Score math</a><a class="meta-link" href="#m-cov"><b>${hitSeries}</b> of <b>${allSeries.length}</b> shared benchmarks</a><a class="meta-link" href="#h-ev"><b>${b.meas.length}</b> measurements</a>`;
+  const selfLink=b.self.length?`<a class="meta-link" href="#m-self"><b>${b.self.length}</b> self-reported</a>`:"";
+  const incLink=b.incidents.length?`<a class="meta-link" href="#m-inc"><b>${b.incidents.length}</b> ${b.incidents.length===1?"incident":"incidents"}</a>`:"";
+  jumpsEl.innerHTML=`<a class="meta-link" href="#m-calc">Score math</a><a class="meta-link" href="#m-cov"><b>${hitSeries}</b> of <b>${allSeries.length}</b> shared benchmarks</a><a class="meta-link" href="#h-ev"><b>${b.meas.length}</b> measurements</a>${selfLink}${incLink}`;
 }
 const prev=BOARD[i-1],next=BOARD[i+1];
 const navCard=(x,dir)=>`<a class="mnav-card${dir>0?" is-next":""}" href="${modelHref(x)}"><span class="mn-dir">${dir<0?"← Previous model":"Next model →"}</span><span class="mn-who">${labIcon(x.slug)}<b>${esc(x.model)}</b></span><span class="mn-meta">${esc(x.company)} · ${x.score!=null?`Karen Score ${x.score}`:"Unranked"}</span></a>`;

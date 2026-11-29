@@ -619,6 +619,25 @@ test("QA-40: tierBoard attaches descriptive title attributes to all 10 flagship 
   assert.ok(titles.some(t => /Muse Wonder Full \(Meta\): 1\/2 benchmarks/.test(t)));
 });
 
+test("QA-41: model.html surfaces conditional self-reported and incident jump pills in #m-jumps with #m-self and #m-inc anchors", () => {
+  const anth = runModelPage("?m=anthropic");
+  assert.match(anth.els["m-jumps"].innerHTML, /href="#m-self"[^>]*><b>12<\/b> self-reported/);
+  assert.match(anth.els["m-jumps"].innerHTML, /href="#m-inc"[^>]*><b>1<\/b> incident\b/);
+  assert.match(anth.els.model.innerHTML, /id="m-self"/);
+  assert.match(anth.els.model.innerHTML, /id="m-inc"/);
+  const ds = runModelPage("?m=deepseek");
+  assert.doesNotMatch(ds.els["m-jumps"].innerHTML, /href="#m-self"|href="#m-inc"/);
+});
+
+test("QA-42: modelDirectory and modelSwitcher show (n/2) unranked progress and descriptive title attributes", () => {
+  const nope = runModelPage("?m=nope");
+  assert.match(nope.els.model.innerHTML, /Meta \(1\/2\)/);
+  assert.match(nope.els.model.innerHTML, /ByteDance \(0\/2\)/);
+  const g = runModelPage("?m=google");
+  assert.match(g.els.model.innerHTML, /class="uchip"[^>]*title="Muse Wonder Full \(Meta\): 1\/2 benchmarks/);
+});
+
+
 
 
 
