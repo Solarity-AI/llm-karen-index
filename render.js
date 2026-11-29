@@ -10,8 +10,16 @@ const date=d=>{const [y,m,day]=(d||"").split("-");return y&&m?`${day?+day+" ":""
 const fmt=n=>Number.isInteger(n)?String(n):String(Math.round(n*10)/10);
 const bar=s=>`<div class="bar" aria-hidden="true"><i style="width:${Math.max(2,s??0)}%;background:${heat(s)}"></i></div>`;
 const lbl=b=>`<span class="lbl" style="color:${heatInk(b.score)}">${esc(b.label)}</span>`;
-/** Link to a model's own page (relative, so it works under the GitHub Pages project path). */
-const modelHref=b=>`model.html?m=${encodeURIComponent(b.slug)}`;
+/** Link to a model's own page (relative, so it works under the GitHub Pages project path), preserving active sort. */
+const ALLOWED_SORTS=["score","overRefusal","preachiness","condescension","pop","aa"];
+const sortSuffix=()=>{
+  if(typeof location==="undefined"||!location.search||typeof URLSearchParams==="undefined")return "";
+  const p=new URLSearchParams(location.search);
+  const s=p.get("sort"),d=p.get("dir");
+  if(!s||!ALLOWED_SORTS.includes(s))return "";
+  return `&sort=${encodeURIComponent(s)}${d==="asc"||d==="desc"?`&dir=${d}`:""}`;
+};
+const modelHref=b=>`model.html?m=${encodeURIComponent(b.slug)}${sortSuffix()}`;
 
 /** Self-hosted geometric inline SVG mark for each of the 10 AI companies (no external loads, no duplicate ids). */
 const LAB_PATHS={
@@ -144,7 +152,8 @@ const linkifyNotes=s=>String(s||"").split(/(https:\/\/[^\s<>")]+)/g).map((part,i
   return `<a class="src-link note-link" href="${safeUrl(url)}" rel="noopener">${esc(shortUrl(url))}</a>${esc(trail)}`;
 }).join("");
 
-const measLi=(m,inScore=false)=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${esc(m.value)}${esc(m.unit)}</b>${m.higherIsMoreKaren===false?" (higher is less Karen)":""}${inScore?' <span class="tag tag-scored">in score</span>':""}${m.prev?' <span class="tag">previous version, not scored</span>':""}<br><span class="sub">Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a class="src-link" href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
+const fmtVal=(v,u)=>`${esc(v)}${u?(/^[%°]/.test(u)?"":" ")+esc(u):""}`;
+const measLi=(m,inScore=false)=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${fmtVal(m.value,m.unit)}</b>${m.higherIsMoreKaren===false?" (higher is less Karen)":""}${inScore?' <span class="tag tag-scored">in score</span>':""}${m.prev?' <span class="tag tag-prev">previous version, not scored</span>':""}<br><span class="sub">Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a class="src-link" href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
 
 // The full working of a model's score, so anyone can check it by hand (same steps as scripts/score.mjs).
 const calcBlock=b=>{
@@ -169,14 +178,14 @@ const evidence=b=>{
   const seen=new Set();
   const byPart=Object.keys(PART_NAMES).map(p=>{
     const l=b.meas.filter(m=>m.part===p);
-    return `<div><h3>${PART_NAMES[p]}</h3>${l.length?`<ul>${l.map(m=>{
+    return `<div><h3>${PART_NAMES[p]} <span class="ev-count">· ${l.length} ${l.length===1?"measurement":"measurements"}</span></h3>${l.length?`<ul>${l.map(m=>{
       const k=`${p}|${m.benchmark}|${m.metric}`;
       const inScore=!m.prev&&calcKeys.has(k)&&!seen.has(k);
       if(inScore)seen.add(k);
       return measLi(m,inScore);
     }).join("")}</ul>`:'<p class="sub">No published measurement found.</p>'}</div>`;
   }).join("");
-  const self=b.self.length?`<div><h3>Self-reported by ${esc(b.company)} <span class="tag">not scored</span></h3><ul>${b.self.map(s=>`<li>${esc(s.metric)}: <b>${esc(s.value)}${esc(s.unit||"")}</b> · <a class="src-link" href="${safeUrl(s.source)}" rel="noopener">source</a></li>`).join("")}</ul></div>`:"";
+  const self=b.self.length?`<div><h3>Self-reported by ${esc(b.company)} <span class="tag">not scored</span></h3><ul>${b.self.map(s=>`<li>${esc(s.metric)}: <b>${fmtVal(s.value,s.unit||"")}</b> · <a class="src-link" href="${safeUrl(s.source)}" rel="noopener">source</a></li>`).join("")}</ul></div>`:"";
   const inc=b.incidents.length?`<div><h3>Incidents <span class="tag">anecdotal, not scored</span></h3><ul>${b.incidents.map(x=>`<li>${esc(x.summary)} <span class="sub">${date(x.date)} · <a class="src-link" href="${safeUrl(x.source)}" rel="noopener">source</a></span></li>`).join("")}</ul></div>`:"";
   return `${byPart}${self}${inc}${b.notes?`<div><h3>Notes</h3><p class="sub notes-body">${linkifyNotes(b.notes)}</p></div>`:""}`;
 };

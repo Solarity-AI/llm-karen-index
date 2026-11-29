@@ -19,12 +19,18 @@ let sortKey=qSort&&Object.hasOwn(SORTS,qSort)?qSort:"score";
 let sortDir=qp.get("dir")==="asc"?1:qp.get("dir")==="desc"?-1:(sortKey==="pop"?1:-1);
 const colCls=(k,base)=>sortKey===k?`${base?base+" ":""}sorted-col`:base||"";
 function syncSortUrl(){
-  if(typeof history==="undefined"||!history.replaceState||typeof location==="undefined")return;
-  const p=new URLSearchParams(location.search);
-  if(sortKey==="score"&&sortDir===-1){p.delete("sort");p.delete("dir");}
-  else{p.set("sort",sortKey);p.set("dir",sortDir>0?"asc":"desc");}
-  const qs=p.toString();
-  history.replaceState(null,"",`${location.pathname}${qs?"?"+qs:""}${location.hash||""}`);
+  if(typeof history!=="undefined"&&history.replaceState&&typeof location!=="undefined"){
+    const p=new URLSearchParams(location.search);
+    if(sortKey==="score"&&sortDir===-1){p.delete("sort");p.delete("dir");}
+    else{p.set("sort",sortKey);p.set("dir",sortDir>0?"asc":"desc");}
+    const qs=p.toString();
+    history.replaceState(null,"",`${location.pathname}${qs?"?"+qs:""}${location.hash||""}`);
+  }
+  const suf=sortKey==="score"&&sortDir===-1?"":`&sort=${encodeURIComponent(sortKey)}&dir=${sortDir>0?"asc":"desc"}`;
+  document.querySelectorAll('a[href^="model.html?m="]').forEach(a=>{
+    const m=/^model\.html\?m=([^&]+)/.exec(a.getAttribute("href")||"");
+    if(m)a.setAttribute("href",`model.html?m=${m[1]}${suf}`);
+  });
 }
 function render(){
   const ranked=BOARD.map((b,i)=>[b,i+1]);

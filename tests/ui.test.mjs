@@ -267,6 +267,29 @@ test("QA-14: unranked models show — in leaderboard .rank and omit misleading #
   assert.doesNotMatch(els.cards.innerHTML, /8\.\s*Muse Wonder Full/, "unranked card must not prefix 8. before Muse Wonder Full");
 });
 
+test("QA-15: sort state persists across index.html -> model.html -> back link round-trip", () => {
+  const sortedIdx = runIndexPage("?sort=pop&dir=asc");
+  assert.match(sortedIdx.els.rows.innerHTML, /href="model\.html\?m=openai&amp;sort=pop&amp;dir=asc"|href="model\.html\?m=openai&sort=pop&dir=asc"/);
+  const mp = runModelPage("?m=google&sort=pop&dir=asc");
+  assert.equal(mp.els.back.href, "./?sort=pop&dir=asc");
+  assert.match(read("model.html"), /id="back"/, "model.html back link must carry id=back");
+});
+
+test("QA-16: evidence headings show measurement counts, previous-version tags carry .tag-prev, and .formula wraps on mobile", () => {
+  const { BOARD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const ctx = { BOARD, WEIGHTS, MIN_BENCHMARKS };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + ";this.evidence=evidence;", ctx);
+  const google = BOARD.find(b => b.slug === "google");
+  const ev = ctx.evidence(google);
+  assert.match(ev, /Refusals\s*<span class="ev-count">·\s*9 measurements<\/span>/);
+  assert.match(ev, /Condescension\s*<span class="ev-count">·\s*0 measurements<\/span>/);
+  assert.match(ev, /class="tag tag-prev"/);
+  const css = read("site.css");
+  assert.match(css, /\.formula\{white-space:pre-wrap/, "mobile .formula must wrap without horizontal scrolling");
+});
+
+
 
 
 

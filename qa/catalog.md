@@ -28,6 +28,10 @@
 - T-7 (S-6): Add podium part mini-bars and breakdown cue, explicit open/close disclosure labels and full-width open card grid layout, and unranked rank markers
 - QA-13 (S-6, feature): Podium cards include part breakdown bars (.pod-parts) and Full breakdown cue, and model cards render both .more-closed and .more-open toggle cues with full-span open layout
 - QA-14 (S-6, feature): Unranked models render — in the leaderboard .rank cell instead of 08/09/10 and omit misleading ordinal prefixes on model cards
+- S-7 (F-1, Common): Visitors read the Method formula on 360px phones without sideways scroll, keep their active leaderboard sort when visiting model pages and clicking Back, and scan Evidence measurement counts quickly
+- T-8 (S-7): Wrap .formula cleanly on <=720px, preserve ?sort=&dir= round-trip continuity across index.html and model.html, and add Evidence measurement counts + subdued previous-version tags
+- QA-15 (S-7, feature): modelHref and model.js preserve active sort and dir parameters into model.html and back onto #back (← All 10 models)
+- QA-16 (S-7, feature): evidence(b) shows measurement counts per part heading, tags previous-version rows with .tag-prev while keeping <li><b> intact, and site.css wraps .formula on <=720px
 
 ## Runs
 
@@ -47,5 +51,7 @@
 | QA-10 | fail (expected) | pass | T-5 (#20) |
 | QA-11 | fail (expected) | pass | T-6 (#22) |
 | QA-12 | fail (expected) | pass | T-6 (#22) |
-| QA-13 | fail (expected) | pass | T-7 |
-| QA-14 | fail (expected) | pass | T-7 |
+| QA-13 | fail (expected) | pass | T-7 (#24) |
+| QA-14 | fail (expected) | pass | T-7 (#24) |
+| QA-15 | fail (expected) | pass | T-8 |
+| QA-16 | fail (expected) | pass | T-8 |
