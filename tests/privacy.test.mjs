@@ -18,6 +18,6 @@ test("CSP only allows same-origin fonts", () => {
 
 test("the Site workflow deploys every file the page needs", () => {
   const wf = readFileSync(new URL("../.github/workflows/site.yml", import.meta.url), "utf8");
-  for (const f of ["index.html", "app.js", "data.js", "fonts.css", "robots.txt", "sitemap.xml"]) assert.ok(wf.includes(f), f);
+  for (const f of ["index.html", "model.html", "app.js", "render.js", "model.js", "data.js", "fonts.css", "site.css", "robots.txt", "sitemap.xml"]) assert.ok(wf.includes(f), f);
   assert.match(wf, /cp -r fonts/);
 });

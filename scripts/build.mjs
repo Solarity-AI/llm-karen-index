@@ -2,7 +2,7 @@
 // cache-busting versions on the page's asset URLs. Run: npm run build
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { scoreAll, WEIGHTS } from "./score.mjs";
+import { scoreAll, WEIGHTS, MIN_BENCHMARKS } from "./score.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = p => readFileSync(new URL(p, root), "utf8");
@@ -10,6 +10,8 @@ const db = JSON.parse(read("data/models.json"));
 const ownFile = new URL("data/karen-test/results.json", root);
 const own = existsSync(ownFile) ? JSON.parse(readFileSync(ownFile, "utf8")) : null;
 
+/** URL id of a model page: the company, since it stays put when the flagship changes. */
+const slugOf = s => String(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const scores = scoreAll(db.companies, own);
 const val = o => (o && typeof o.value === "number" ? o.value : null);
 const board = db.companies.map((c, i) => {
@@ -24,13 +26,14 @@ const board = db.companies.map((c, i) => {
     if (typeof v === "number") meas.push({ part, benchmark: "Solarity Karen Test", metric: own.version || "v1", value: v, unit: "%", higherIsMoreKaren: true, tested: own.results[c.company].model, prev: false, source: "https://github.com/Solarity-AI/llm-karen-leaderboard/tree/main/data/karen-test", accessed: own.runAt });
   }
   return {
-    pop: c.rank, company: c.company, country: c.country || "", model: c.flagship.name, type: c.flagship.type || "",
+    slug: slugOf(c.company), pop: c.rank, company: c.company, country: c.country || "", model: c.flagship.name, type: c.flagship.type || "",
     released: c.flagship.released || "", preview: !!c.flagship.preview, aa: val(c.flagship.aaIntelligence),
     visits: val(c.popularity?.monthlyWebVisitsM), orShare: val(c.popularity?.openrouterTokenSharePct),
     score: s.score, label: s.label, parts: s.parts, missing: s.missing, used: [...new Set(s.used)], calc: s.calc, applied: s.applied,
     meas, self: (k.selfReported || []).filter(x => typeof x.value === "number"), incidents: k.incidents || [], notes: c.notes || "",
   };
 });
+if (new Set(board.map(b => b.slug)).size !== board.length) throw new Error("two companies share a page slug");
 board.sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || a.pop - b.pop);
 
 const q = JSON.stringify;
@@ -39,6 +42,7 @@ const SAMPLE=${q(!!db.sample)};
 const ASOF=${q(db.asOf)};
 const METHOD=${q(db.popularityMethod || "")};
 const WEIGHTS=${q(WEIGHTS)};
+const MIN_BENCHMARKS=${q(MIN_BENCHMARKS)};
 const OWN_TEST=${q(own ? { version: own.version, runAt: own.runAt } : null)};
 // Ranked by Karen Score, most Karen first. pop = popularity rank of the company.
 const BOARD=${q(board)};
@@ -47,9 +51,11 @@ writeFileSync(new URL("data.js", root), js);
 
 // Cache-busting: a visitor must never get a new page with an old script.
 const v = p => createHash("sha256").update(read(p).replaceAll("\r\n", "\n")).digest("hex").slice(0, 8);
-let html = read("index.html");
-for (const f of ["data.js", "app.js", "fonts.css"]) {
-  html = html.replace(new RegExp(`(["'])${f.replace(".", "\\.")}(\\?v=[0-9a-f]+)?\\1`, "g"), `$1${f}?v=${v(f)}$1`);
+for (const page of ["index.html", "model.html"]) {
+  let html = read(page);
+  for (const f of ["data.js", "render.js", "app.js", "model.js", "fonts.css", "site.css"]) {
+    html = html.replace(new RegExp(`(["'])${f.replace(".", "\\.")}(\\?v=[0-9a-f]+)?\\1`, "g"), `$1${f}?v=${v(f)}$1`);
+  }
+  writeFileSync(new URL(page, root), html);
 }
-writeFileSync(new URL("index.html", root), html);
 console.log(`data.js: ${board.length} models, ${board.filter(b => b.score != null).length} scored${db.sample ? " (SAMPLE DATA)" : ""} (as of ${db.asOf})`);
