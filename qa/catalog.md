@@ -44,6 +44,10 @@
 - T-11 (S-10): Add @media (min-width: 1800px) wide workspace layout, cap prose measure, and refine long model title wrapping and banner/empty states
 - QA-21 (S-10, feature): site.css defines @media (min-width: 1800px) expanding .wrap for 3-column .cards and paired .visual-grid panels while keeping .lede and .method ol prose capped <=68ch
 - QA-22 (S-10, feature): Long model titles (.mhead-title, .card .nm, .pod .nm) prevent unbroken overflow on 360px viewports and .banner/.empty share consistent observatory alert styling
+- S-11 (F-1, Common): Visitors and assistive-technology users get natural sort announcements for Popularity vs 0-100 scores, descriptive aria-labels on sort buttons, clickable header quick-jump links, and aligned tabular numerals everywhere
+- T-12 (S-11): Fix Popularity sort live-region phrasing, add aria-labels on sort buttons and header quick-jump meta links, and apply tabular-nums across facts, part rows, and calculation tables
+- QA-23 (S-11, feature): Clicking Popularity sort announces most popular (#1) first / least popular (#10) first instead of backwards lowest/highest, and every sortable button in index.html carries an explicit aria-label
+- QA-24 (S-11, feature): index.html header .meta links jump to #h-models, #h-board, #h-cov, and #h-method, and .prow b, .facts dd, and .calc table enforce font-variant-numeric: tabular-nums
 
 ## Runs
 
@@ -71,5 +75,7 @@
 | QA-18 | fail (expected) | pass | T-9 (#28) |
 | QA-19 | fail (expected) | pass | T-10 (#30) |
 | QA-20 | fail (expected) | pass | T-10 (#30) |
-| QA-21 | fail (expected) | pass | T-11 |
-| QA-22 | fail (expected) | pass | T-11 |
+| QA-21 | fail (expected) | pass | T-11 (#32) |
+| QA-22 | fail (expected) | pass | T-11 (#32) |
+| QA-23 | fail (expected) | pass | T-12 |
+| QA-24 | fail (expected) | pass | T-12 |
