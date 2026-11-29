@@ -230,10 +230,15 @@ const modelBenchSummary=(board,b)=>{
 };
 
 /** 10-model directory grid for recovery (model.html?m=nope) and quick model-page pill switcher. */
-const modelDirectory=board=>`<div class="mdir">${board.map(x=>`<a class="tier-tile mdir-tile" href="${modelHref(x)}">${labIcon(x.slug)}<span class="tt-nm">${esc(shortModel(x.model))}</span><span class="tt-sub">${esc(x.company)} · ${x.score!=null?`<b>${x.score}</b>`:"unranked"}</span></a>`).join("")}</div>`;
+const modelDirectory=board=>`<div class="mdir">${board.map(x=>{
+  const nb=(x.calc||[]).length;
+  const ttl=x.score!=null?`${esc(x.model)} (${esc(x.company)}): Karen Score ${x.score} — ${esc(x.label)}`:`${esc(x.model)} (${esc(x.company)}): ${nb}/${MIN_BENCHMARKS} benchmarks needed to rank`;
+  return `<a class="tier-tile mdir-tile" href="${modelHref(x)}" title="${ttl}">${labIcon(x.slug)}<span class="tt-nm">${esc(shortModel(x.model))}</span><span class="tt-sub">${esc(x.company)}${x.score!=null?` · <b>${x.score}</b>`:` (${nb}/${MIN_BENCHMARKS})`}</span></a>`;
+}).join("")}</div>`;
 const modelSwitcher=(board,activeSlug="")=>`<nav class="mswitch" aria-label="Jump to any of the 10 models">${board.map(x=>{
-  const cur=x.slug===activeSlug;
-  return `<a class="uchip${cur?" is-current":""}" href="${modelHref(x)}"${cur?' aria-current="page"':""}>${labIcon(x.slug)}<span>${esc(shortModel(x.model))}</span><small>${x.score!=null?x.score:"–"}</small></a>`;
+  const cur=x.slug===activeSlug,nb=(x.calc||[]).length;
+  const ttl=x.score!=null?`${esc(x.model)} (${esc(x.company)}): Karen Score ${x.score}`:`${esc(x.model)} (${esc(x.company)}): ${nb}/${MIN_BENCHMARKS} benchmarks needed to rank`;
+  return `<a class="uchip${cur?" is-current":""}" href="${modelHref(x)}" title="${ttl}"${cur?' aria-current="page"':""}>${labIcon(x.slug)}<span>${esc(shortModel(x.model))}</span><small>${x.score!=null?x.score:`${nb}/${MIN_BENCHMARKS}`}</small></a>`;
 }).join("")}</nav>`;
 
 const shortUrl=u=>{
@@ -299,8 +304,8 @@ const evidence=b=>{
       return measLi(m,inScore);
     }).join("")}</ul>`:'<p class="sub">No published measurement found.</p>'}</div>`;
   }).join("");
-  const self=b.self.length?`<div><h3>Self-reported by ${esc(b.company)} <span class="tag">not scored</span></h3><ul>${b.self.map(s=>`<li>${esc(s.metric)}: <b>${fmtVal(s.value,s.unit||"")}</b> · <a class="src-link" href="${safeUrl(s.source)}" rel="noopener">source</a></li>`).join("")}</ul></div>`:"";
-  const inc=b.incidents.length?`<div><h3>Incidents <span class="tag">anecdotal, not scored</span></h3><ul>${b.incidents.map(x=>`<li>${esc(x.summary)} <span class="sub">${date(x.date)} · <a class="src-link" href="${safeUrl(x.source)}" rel="noopener">source</a></span></li>`).join("")}</ul></div>`:"";
+  const self=b.self.length?`<div id="m-self"><h3>Self-reported by ${esc(b.company)} <span class="tag">not scored</span></h3><ul>${b.self.map(s=>`<li>${esc(s.metric)}: <b>${fmtVal(s.value,s.unit||"")}</b> · <a class="src-link" href="${safeUrl(s.source)}" rel="noopener">source</a></li>`).join("")}</ul></div>`:"";
+  const inc=b.incidents.length?`<div id="m-inc"><h3>Incidents <span class="tag">anecdotal, not scored</span></h3><ul>${b.incidents.map(x=>`<li>${esc(x.summary)} <span class="sub">${date(x.date)} · <a class="src-link" href="${safeUrl(x.source)}" rel="noopener">source</a></span></li>`).join("")}</ul></div>`:"";
   return `${byPart}${self}${inc}${b.notes?`<div><h3>Notes</h3><p class="sub notes-body">${linkifyNotes(b.notes)}</p></div>`:""}`;
 };
 const partRows=b=>Object.keys(PART_NAMES).map(p=>`<div class="prow"><span>${PART_NAMES[p]}</span>${bar(b.parts[p])}<b>${show(b.parts[p])}</b></div>`).join("");
