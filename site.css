@@ -85,6 +85,8 @@ details[open] .more{display:none}
 .detail ul{margin:8px 0 0;padding-left:18px;display:grid;gap:8px;color:var(--muted)}
 .detail li b{color:var(--fg);font-weight:600}
 .tag{font:500 .75rem var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:1px 6px}
+.tag-scored{color:var(--accent);border-style:solid;border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.note-link{word-break:break-word}
 
 .method{border-top:1px solid var(--line);padding-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
 .method ol{margin:0;padding-left:20px;display:grid;gap:16px;color:var(--muted);line-height:1.6}
@@ -229,6 +231,12 @@ main{display:grid;gap:40px;min-width:0}
   .hide-sm{display:none}.only-sm{display:inline}
   .cards{grid-template-columns:minmax(0,1fr)}
   .mtop{grid-template-columns:minmax(0,1fr)}
+  .calc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .calc table,.calc tbody{display:grid;gap:8px;table-layout:auto}
+  .calc tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--fg) 2%,transparent)}
+  .calc td:first-child{grid-column:1/-1;padding:0 0 6px;border-bottom:1px dashed var(--line);text-align:left}
+  .calc td[data-label]{padding:0;text-align:left;display:grid;gap:2px;align-content:start}
+  .calc td[data-label]::before{content:attr(data-label);font:500 .75rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
   .sortbtn,a.model,.back,.pagelink,.mnav a,.src-link,.method a,footer a,.uchip{min-height:44px}
 }
 @media (max-width:680px){

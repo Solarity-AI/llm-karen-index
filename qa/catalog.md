@@ -16,6 +16,10 @@
 - T-4 (S-3): Refine typography scale (16px body, zero rules <12px), fix light-mode WCAG AA contrast on small badges, and enlarge desktop (>=24px) and mobile (>=44px) interactive targets
 - QA-7 (S-3, feature): site.css uses a 16px body baseline with zero font sizes below 0.75rem (12px), and all dark and light text/badge ink tokens pass WCAG 2.2 AA 4.5:1 contrast against --bg, --bg2, and --surface
 - QA-8 (S-3, feature): render.js uses accessible heatInk for small badges and site.css enforces >=24px desktop and >=44px mobile hit heights on interactive controls
+- S-4 (F-1, Common): Visitors inspect a model's score math on mobile without narrow 12-line wrapping, click reference URLs inside Notes, and distinguish scored vs unscored measurements in Evidence
+- T-5 (S-4): Recompose mobile .calc table into stacked benchmark rows, auto-link https URLs in b.notes, and badge scored measurements in evidence(b)
+- QA-9 (S-4, feature): calcBlock adds data-label cells and site.css recomposes .calc rows into full-width stacked benchmark cards on <=720px
+- QA-10 (S-4, feature): evidence(b) converts https:// URLs in b.notes into safe clickable links across all 10 models and marks scored benchmarks with in score tags while preserving <li><b> count
 
 ## Runs
 
@@ -29,5 +33,7 @@
 | QA-4 | fail (expected) | pass | T-2 (#14) |
 | QA-5 | fail (expected) | pass | T-3 (#16) |
 | QA-6 | fail (expected) | pass | T-3 (#16) |
-| QA-7 | fail (expected) | pass | T-4 |
-| QA-8 | fail (expected) | pass | T-4 |
+| QA-7 | fail (expected) | pass | T-4 (#18) |
+| QA-8 | fail (expected) | pass | T-4 (#18) |
+| QA-9 | fail (expected) | pass | T-5 |
+| QA-10 | fail (expected) | pass | T-5 |
