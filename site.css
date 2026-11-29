@@ -19,8 +19,11 @@ h1{font-size:clamp(3rem,9vw,6.25rem)}
 h1 em{color:var(--accent)}
 h2{font-size:clamp(2rem,4.5vw,2.85rem)}
 .lede{max-width:62ch;color:var(--muted);font-size:1.0625rem;line-height:1.6;margin:18px 0 0}
-.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:28px;font:.875rem var(--mono);color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:28px;font:.875rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
 .meta b{color:var(--fg);font-weight:500}
+.meta-link{display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);text-decoration:none}
+.meta-link:hover{border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent)}
+.meta-link:hover b{color:var(--accent)}
 section{display:grid;gap:24px;min-width:0}
 .sechead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px}
 .banner{border:1px solid color-mix(in srgb,var(--hot) 45%,var(--line));border-left:4px solid var(--hot);border-radius:14px;padding:14px 18px;color:var(--fg);background:color-mix(in srgb,var(--hot) 10%,var(--surface-solid));font-weight:600;line-height:1.5}
@@ -81,7 +84,7 @@ details.card[open]{grid-column:1/-1;border-color:color-mix(in srgb,var(--accent)
 .card .big{font:400 2.6rem/1 var(--display);font-variant-numeric:tabular-nums}
 .parts{display:grid;gap:6px}
 .prow{display:grid;grid-template-columns:116px minmax(0,1fr) 36px;gap:10px;align-items:center;font:.8125rem var(--mono);color:var(--muted)}
-.prow b{color:var(--fg);font-weight:500;text-align:right}
+.prow b{color:var(--fg);font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
 .more{font:500 .875rem var(--body);color:var(--accent)}
 .more-open{display:none}
 details[open] .more-closed{display:none}
@@ -103,7 +106,7 @@ details[open] .more-open{display:inline}
 .method ol>li{min-width:0}
 .formula{font:.8125rem/1.65 var(--mono);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:8px 0;overflow-x:auto;white-space:pre}
 .calc{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;overflow-x:auto}
-.calc table{width:100%;table-layout:fixed;overflow-wrap:break-word;font:.8125rem var(--mono);color:var(--muted)}
+.calc table{width:100%;table-layout:fixed;overflow-wrap:break-word;font:.8125rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
 .calc th:first-child{width:42%}
 .detail>*{min-width:0}
 .calc th,.calc td{padding:6px 8px 6px 0;white-space:normal;text-align:right;vertical-align:top}
@@ -130,7 +133,7 @@ main{display:grid;gap:40px;min-width:0}
 .mscore .big{font:400 clamp(4rem,10vw,6rem)/1 var(--display);font-variant-numeric:tabular-nums}
 .facts{margin:0;display:grid;gap:8px;font:.875rem var(--mono)}
 .facts div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:6px}
-.facts dt{color:var(--muted)}.facts dd{margin:0;text-align:right}
+.facts dt{color:var(--muted)}.facts dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
 .mdetail{padding:0;font-size:1rem;line-height:1.6}
 .mdir{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,186px),1fr));gap:10px}
 .mswitch{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
@@ -321,7 +324,7 @@ main{display:grid;gap:40px;min-width:0}
   .calc td:first-child{grid-column:1/-1;padding:0 0 6px;border-bottom:1px dashed var(--line);text-align:left}
   .calc td[data-label]{padding:0;text-align:left;display:grid;gap:2px;align-content:start}
   .calc td[data-label]::before{content:attr(data-label);font:500 .75rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-  .sortbtn,a.model,.back,.pagelink,.mnav a,.src-link,.method a,footer a,.uchip{min-height:44px}
+  .sortbtn,a.model,.back,.pagelink,.mnav a,.src-link,.method a,footer a,.uchip,.meta-link{min-height:44px}
 }
 @media (max-width:680px){
   .tier-row{grid-template-columns:minmax(0,1fr)}

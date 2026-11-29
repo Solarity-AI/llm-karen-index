@@ -3,6 +3,7 @@ if(typeof BOARD==="undefined"||typeof calcBlock==="undefined"){document.getEleme
 document.getElementById("upd").textContent=date(ASOF);
 document.getElementById("sample").hidden=!SAMPLE;
 document.getElementById("m-scored").textContent=BOARD.filter(b=>b.score!=null).length;
+document.getElementById("m-bench").textContent=new Set(BOARD.flatMap(b=>(b.calc||[]).map(c=>`${c.part}|${c.benchmark}|${c.metric}`))).size;
 document.getElementById("popmethod").textContent=METHOD;
 document.getElementById("w-o").textContent=Math.round(WEIGHTS.overRefusal*100);
 document.getElementById("w-p").textContent=Math.round(WEIGHTS.preachiness*100);
@@ -53,7 +54,8 @@ document.querySelectorAll("th[data-sort] button").forEach(btn=>btn.addEventListe
   if(k===sortKey)sortDir=-sortDir;else{sortKey=k;sortDir=k==="pop"?1:-1}
   syncSortUrl();
   render();
-  document.getElementById("status").textContent=`Sorted by ${btn.textContent.trim()}, ${sortDir<0?"highest":"lowest"} first`;
+  const dirWord=k==="pop"?(sortDir>0?"most popular (#1)":"least popular (#10)"):(sortDir<0?"highest":"lowest");
+  document.getElementById("status").textContent=`Sorted by ${btn.textContent.trim()}, ${dirWord} first`;
 }));
 render();
 

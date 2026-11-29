@@ -361,6 +361,54 @@ test("QA-22: long model names guard against horizontal overflow and .banner/.emp
   assert.match(css, /\.empty\{[^}]*text-align:center/, ".empty state should center cleanly inside table");
 });
 
+test("QA-23: Popularity sort announces most/least popular first and all sort buttons carry explicit aria-labels", () => {
+  const html = read("index.html");
+  const btns = [...html.matchAll(/<button[^>]*class="sortbtn"[^>]*>/g)].map(m => m[0]);
+  assert.equal(btns.length, 6, "expected 6 sortable buttons");
+  for (const b of btns) {
+    assert.match(b, /aria-label="Sort by /, `sort button missing aria-label: ${b}`);
+  }
+
+  const { BOARD, SAMPLE, ASOF, METHOD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const els = {};
+  const handlers = {};
+  const ths = ["score", "overRefusal", "preachiness", "condescension", "pop", "aa"].map(k => ({
+    dataset: { sort: k },
+    attrs: {},
+    setAttribute(name, val) { this.attrs[name] = val; },
+    btn: { textContent: k === "pop" ? "Popularity" : k, parentElement: null, addEventListener(_ev, fn) { handlers[k] = fn; } },
+  }));
+  ths.forEach(t => { t.btn.parentElement = t; });
+  const ctx = {
+    BOARD, SAMPLE, ASOF, METHOD, WEIGHTS, MIN_BENCHMARKS,
+    location: { search: "", pathname: "/", hash: "" },
+    history: { replaceState() {} },
+    URLSearchParams,
+    document: {
+      getElementById: id => els[id] || (els[id] = {}),
+      querySelectorAll: sel => sel === "th[data-sort]" ? ths : sel === "th[data-sort] button" ? ths.map(t => t.btn) : [],
+    },
+  };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + "\n" + read("app.js"), ctx);
+  handlers.pop();
+  assert.match(els.status.textContent, /most popular/i, "first click on Popularity should announce most popular first");
+  handlers.pop();
+  assert.match(els.status.textContent, /least popular/i, "second click on Popularity should announce least popular first");
+});
+
+test("QA-24: header .meta provides quick-jump anchor links and tabular numerals apply across part rows, facts, and calc tables", () => {
+  const html = read("index.html");
+  for (const anchor of ["#h-models", "#h-board", "#h-cov", "#h-method"]) {
+    assert.ok(html.includes(`href="${anchor}"`), `header meta missing jump link to ${anchor}`);
+  }
+  const css = read("site.css");
+  assert.match(css, /\.prow b\{[^}]*font-variant-numeric:tabular-nums/);
+  assert.match(css, /\.facts dd\{[^}]*font-variant-numeric:tabular-nums/);
+  assert.match(css, /\.calc table\{[^}]*font-variant-numeric:tabular-nums/);
+});
+
+
 
 
 
