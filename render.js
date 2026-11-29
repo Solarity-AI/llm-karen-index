@@ -103,6 +103,43 @@ const divergenceChart=(board,activeSlug="")=>{
   </div>`;
 };
 
+const PART_TONES={
+  overRefusal:{fill:"var(--hot)",ink:"var(--hot-ink)"},
+  preachiness:{fill:"var(--accent)",ink:"var(--accent)"},
+  condescension:{fill:"var(--warm)",ink:"var(--warm-ink)"},
+};
+const profileTag=b=>{
+  const r=b.parts.overRefusal??0,p=b.parts.preachiness??0,c=b.parts.condescension??0;
+  if(r<20&&p<20&&c<20)return "Answers plainly";
+  if(p>=r+25)return "Lectures after answering";
+  if(r>=p+25)return "Refuses without lecturing";
+  return "Mixes refusals & warnings";
+};
+/** Paired Refusals-vs-Lecturing behavioral profile chart separating outright refusals from post-answer lecturing. */
+const profileChart=(board,activeSlug="")=>{
+  const scored=board.filter(b=>b.score!=null);
+  if(!scored.length)return "";
+  const hasCond=scored.some(b=>b.parts.condescension!=null);
+  const keys=hasCond?["overRefusal","preachiness","condescension"]:["overRefusal","preachiness"];
+  const legend=keys.map(k=>`<span class="pleg"><i style="background:${PART_TONES[k].fill}"></i>${PART_NAMES[k]}</span>`).join("");
+  const rows=scored.map(b=>{
+    const cur=b.slug===activeSlug;
+    const bars=keys.map(k=>{
+      const v=b.parts[k];
+      return `<span class="pb-row"><span class="pb-lbl">${PART_NAMES[k]}</span><span class="pb-track" aria-hidden="true"><i style="width:${v==null?0:Math.max(2,v)}%;background:${PART_TONES[k].fill}"></i></span><b class="pb-val" style="color:${v==null?"var(--muted)":PART_TONES[k].ink}">${show(v)}</b></span>`;
+    }).join("");
+    return `<a class="prow-card${cur?" is-current":""}" href="${modelHref(b)}"${cur?' aria-current="page"':""}>
+      <span class="pwho">${labIcon(b.slug)}<span class="pwho-txt"><span class="pname">${esc(shortModel(b.model))}${cur?' <em class="cur-pill">viewing</em>':""}</span><span class="parch">${esc(b.company)} · <b>${esc(profileTag(b))}</b></span></span></span>
+      <span class="pbars">${bars}</span>
+      <span class="ptot"><b class="ptot-v" style="color:${heat(b.score)}">${b.score}</b><small>Karen</small></span>
+    </a>`;
+  }).join("");
+  return `<div class="chart-card">
+    <div class="chart-top"><div><div class="eyebrow">Failure-mode breakdown (0–100 per part)</div><h3 class="chart-title">Refusals vs. lecturing profile</h3></div><div class="pchart-legend" aria-label="Part color key">${legend}</div></div>
+    <div class="pchart">${rows}</div>
+  </div>`;
+};
+
 /** Tier List grouping all 10 flagship models into exact scripts/score.mjs behavioral tiers + Unranked. */
 const TIER_BANDS=[
   {label:"Full Karen",range:"80–100",bg:"#ef5a3c",match:b=>b.score!=null&&b.score>=80,empty:"No flagship scored 80–100"},
@@ -156,6 +193,21 @@ const fmtVal=(v,u)=>`${esc(v)}${u?(/^[%°]/.test(u)?"":" ")+esc(u):""}`;
 const measLi=(m,inScore=false)=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${fmtVal(m.value,m.unit)}</b>${m.higherIsMoreKaren===false?" (higher is less Karen)":""}${inScore?' <span class="tag tag-scored">in score</span>':""}${m.prev?' <span class="tag tag-prev">previous version, not scored</span>':""}<br><span class="sub">Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a class="src-link" href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
 
 // The full working of a model's score, so anyone can check it by hand (same steps as scripts/score.mjs).
+const calcContrib=(b,have,w)=>{
+  if(b.score==null)return "";
+  const segs=have.map(p=>{
+    const aw=b.applied&&b.applied[p]!=null?b.applied[p]:WEIGHTS[p]/w;
+    const pts=Math.round(aw*b.parts[p]*10)/10;
+    const wPct=Math.round(aw*1000)/10;
+    return {p,pts,wPct,val:b.parts[p],tone:PART_TONES[p]};
+  });
+  const barSegs=segs.filter(s=>s.pts>0).map(s=>`<i class="cc-seg" style="width:${Math.min(100,s.pts)}%;background:${s.tone.fill}" title="${PART_NAMES[s.p]}: ${fmt(s.pts)} pts"></i>`).join("");
+  const items=segs.map(s=>`<span class="cc-item"><i class="cc-dot" style="background:${s.tone.fill}"></i><b>${PART_NAMES[s.p]}</b> ${s.val} × ${fmt(s.wPct)}% = <b style="color:${s.tone.ink}">${fmt(s.pts)} pts</b></span>`).join("");
+  return `<div class="calc-contrib" role="group" aria-label="Weighted part contributions to Karen Score ${b.score} out of 100">
+    <div class="cc-track" aria-hidden="true">${barSegs}</div>
+    <div class="cc-legend"><div class="cc-items">${items}</div><span class="cc-sum">Total = <b>${b.score}</b> / 100</span></div>
+  </div>`;
+};
 const calcBlock=b=>{
   const have=Object.keys(PART_NAMES).filter(p=>b.parts[p]!=null);
   const n=(b.calc||[]).length;
@@ -167,6 +219,7 @@ const calcBlock=b=>{
   const total=b.score==null?`No Karen Score: only ${n} benchmark scores this model, and a model needs at least ${MIN_BENCHMARKS} to be ranked.`
     :Math.abs(w-1)<1e-9?`Karen Score = ${top} = ${b.score}`:`Karen Score = (${top}) ÷ ${fmt(w)} = ${b.score}`;
   return `<div class="calc"><h3>How this score was made</h3>
+    ${calcContrib(b,have,w)}
     <table><thead><tr><th>Benchmark</th><th>Value</th><th>Range</th><th>Scaled</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="tot" role="note"><pre style="margin:0;font:inherit;white-space:pre-wrap">${esc(partLines)}\n${esc(total)}</pre></div>
     <p class="sub">Scaled = (value − lowest) ÷ (highest − lowest) × 100${(b.calc||[]).some(c=>c.flipped)?"; flipped = 100 − scaled, because a higher value means less Karen":""}.${b.score!=null&&b.missing.length?` No data for ${b.missing.map(p=>PART_NAMES[p].toLowerCase()).join(" or ")}, so the weights are divided by ${fmt(w)}.`:""}</p></div>`;

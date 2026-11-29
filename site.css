@@ -196,6 +196,37 @@ main{display:grid;gap:40px;min-width:0}
 .dval small{color:var(--muted);font-size:.75rem}
 .daxis{display:flex;justify-content:space-between;font:.75rem var(--mono);color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
 
+/* Paired Refusals vs Lecturing behavioral profile chart & weighted score contribution strip */
+.pchart-legend{display:flex;flex-wrap:wrap;align-items:center;gap:14px;font:.75rem var(--mono);color:var(--muted)}
+.pleg{display:inline-flex;align-items:center;gap:6px}
+.pleg i,.cc-dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:0 0 auto}
+.pchart{display:grid;gap:8px}
+.prow-card{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr) 64px;gap:16px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:inherit;background:color-mix(in srgb,var(--fg) 2%,transparent)}
+.prow-card:hover{border-color:color-mix(in srgb,var(--accent) 50%,transparent);background:color-mix(in srgb,var(--fg) 4%,transparent)}
+.prow-card.is-current{border-color:color-mix(in srgb,var(--accent) 50%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.pwho{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.pwho .labmark{width:22px;height:22px}
+.pwho-txt{display:grid;gap:2px;min-width:0}
+.pname{font-size:.875rem;font-weight:600;line-height:1.25;display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px}
+.parch{font:.75rem/1.35 var(--mono);color:var(--muted)}
+.parch b{color:var(--fg);font-weight:500}
+.pbars{display:grid;gap:5px;min-width:0}
+.pb-row{display:grid;grid-template-columns:76px minmax(0,1fr) 30px;gap:8px;align-items:center;font:.75rem var(--mono);color:var(--muted)}
+.pb-track{height:8px;border-radius:999px;background:var(--track);overflow:hidden}
+.pb-track i{display:block;height:100%;border-radius:999px}
+.pb-val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.ptot{display:grid;justify-items:end;text-align:right;line-height:1}
+.ptot-v{font:400 1.75rem/1 var(--display);font-variant-numeric:tabular-nums}
+.ptot small{font:.75rem var(--mono);color:var(--muted);margin-top:3px}
+
+.calc-contrib{display:grid;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--fg) 2%,transparent)}
+.cc-track{display:flex;height:12px;border-radius:999px;background:var(--track);overflow:hidden;gap:2px}
+.cc-seg{display:block;height:100%;min-width:4px}
+.cc-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;font:.75rem/1.4 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.cc-items{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.cc-item{display:inline-flex;align-items:center;gap:6px}
+.cc-item b,.cc-sum b{color:var(--fg);font-weight:600}
+
 /* Karen Tier List */
 .tier-board{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--bg) 55%,transparent)}
 .tier-row{display:grid;grid-template-columns:192px minmax(0,1fr);border-top:1px solid var(--line)}
@@ -235,6 +266,8 @@ main{display:grid;gap:40px;min-width:0}
   .hbar-val{font:400 1.55rem/1 var(--display);text-align:right;font-variant-numeric:tabular-nums;flex:0 0 auto}
   .drow{grid-template-columns:minmax(108px,136px) minmax(0,1fr) 78px;gap:8px;padding:8px 6px;min-height:44px}
   .drow .cur-pill{display:none}
+  .prow-card{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:10px 12px}
+  .pbars{grid-column:1/-1}
   .chart-card{padding:16px}
 }
 @media (max-width:720px){

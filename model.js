@@ -47,7 +47,7 @@ main.innerHTML=`<section class="mtop">
     <dl class="facts">${facts}</dl>
   </section>
   ${modelSwitcher(BOARD,b.slug)}
-  <section aria-label="Field comparison">${divergenceChart(BOARD,b.slug)}</section>
+  <section class="visual-grid" aria-label="Field comparison">${divergenceChart(BOARD,b.slug)}${profileChart(BOARD,b.slug)}</section>
   <section class="detail mdetail">${calcBlock(b)}</section>
   <section aria-labelledby="h-ev"><h2 id="h-ev">Evidence</h2><div class="detail mdetail">${evidence(b)}</div></section>
   ${nav}`;
