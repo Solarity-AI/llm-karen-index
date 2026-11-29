@@ -3,7 +3,12 @@
 const main=document.getElementById("model");
 if(typeof BOARD==="undefined"||typeof calcBlock==="undefined"){main.innerHTML='<p class="banner" role="alert">The score data did not load. Reload the page; if this keeps happening, the site is being updated.</p>';return}
 document.getElementById("upd").textContent=date(ASOF);
-const slug=new URLSearchParams(location.search).get("m")||"";
+const qp=new URLSearchParams(location.search);
+const slug=qp.get("m")||"";
+const qsSort=qp.get("sort"),qsDir=qp.get("dir");
+const backHref=qsSort&&ALLOWED_SORTS.includes(qsSort)?`./?sort=${encodeURIComponent(qsSort)}${qsDir==="asc"||qsDir==="desc"?`&dir=${qsDir}`:""}`:"./";
+const backEl=document.getElementById("back");
+if(backEl)backEl.href=backHref;
 const i=BOARD.findIndex(b=>b.slug===slug);
 if(i<0){
   document.title="Model not found · LLM Karen Leaderboard";
@@ -13,7 +18,7 @@ if(i<0){
     <div><div class="eyebrow">Not on the board</div><h2 class="chart-title">Open one of the 10 flagship models</h2>
     <p class="sub" style="margin-top:8px">${slug?`No company slug matches “${esc(slug)}”. `:"No model slug was specified. "}Pick a flagship directly below, or go back to the full leaderboard.</p></div>
     ${modelDirectory(BOARD)}
-    <div><a class="pagelink" href="./">← See all 10 models on the leaderboard</a></div>
+    <div><a class="pagelink" href="${backHref}">← See all 10 models on the leaderboard</a></div>
   </section>`;
   return;
 }
