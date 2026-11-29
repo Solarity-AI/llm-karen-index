@@ -56,6 +56,10 @@
 - T-14 (S-13): Upgrade scripts/og-template.html with 2-column observatory Karen Score readout + lab icons, regenerate og.png at 1200x630, and add OpenGraph/Twitter/canonical tags + sitemap model URLs
 - QA-27 (S-13, feature): scripts/og-template.html renders self-hosted fonts, lab marks, and live flagship Karen Score bars with zero pink/magenta or external URLs, and og.png is a valid 1200x630 PNG
 - QA-28 (S-13, feature): model.html declares canonical, og:title, og:description, og:image, and twitter:card tags, model.js updates meta description and canonical link per model, and sitemap.xml lists all 10 model pages
+- S-14 (F-1, Common): Visitors on model.html see which of the board's 9 shared 3+-lab benchmarks covered vs missed that flagship, and print/PDF exports render clean unclipped light-mode audit pages
+- T-15 (S-14): Add modelBenchSummary(BOARD, b) on model.html via shared collectSeries helper and add @media print stylesheet rules in site.css
+- QA-29 (S-14, feature): modelBenchSummary lists all 9 qualifying benchmark series on model.html with exact scored vs not tested counts (7 of 9 on google, 1 of 9 on meta, 0 of 9 on character-ai)
+- QA-30 (S-14, feature): site.css defines @media print rules unclipping scrollable tables and overriding dark surfaces for clean paper/PDF output
 
 ## Runs
 
@@ -89,5 +93,7 @@
 | QA-24 | fail (expected) | pass | T-12 (#34) |
 | QA-25 | fail (expected) | pass | T-13 (#36) |
 | QA-26 | fail (expected) | pass | T-13 (#36) |
-| QA-27 | fail (expected) | pass | T-14 |
-| QA-28 | fail (expected) | pass | T-14 |
+| QA-27 | fail (expected) | pass | T-14 (#38) |
+| QA-28 | fail (expected) | pass | T-14 (#38) |
+| QA-29 | fail (expected) | pass | T-15 |
+| QA-30 | fail (expected) | pass | T-15 |
