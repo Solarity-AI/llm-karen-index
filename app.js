@@ -10,26 +10,39 @@ document.getElementById("w-c").textContent=Math.round(WEIGHTS.condescension*100)
 
 document.getElementById("podium").innerHTML=BOARD.slice(0,3).map((b,i)=>`<a class="pod" href="${modelHref(b)}"><span class="rk">No. ${i+1}</span><span class="score" style="color:${heat(b.score)}">${show(b.score)}</span><span class="nm">${esc(b.model)}</span><span class="md">${esc(b.company)}</span>${lbl(b)}</a>`).join("");
 
-let sortKey="score",sortDir=-1;
 const SORTS={score:b=>b.score??-1,overRefusal:b=>b.parts.overRefusal??-1,preachiness:b=>b.parts.preachiness??-1,condescension:b=>b.parts.condescension??-1,pop:b=>b.pop,aa:b=>b.aa??-1};
+const qp=new URLSearchParams(typeof location!=="undefined"?location.search:"");
+const qSort=qp.get("sort");
+let sortKey=qSort&&Object.hasOwn(SORTS,qSort)?qSort:"score";
+let sortDir=qp.get("dir")==="asc"?1:qp.get("dir")==="desc"?-1:(sortKey==="pop"?1:-1);
+const colCls=(k,base)=>sortKey===k?`${base?base+" ":""}sorted-col`:base||"";
+function syncSortUrl(){
+  if(typeof history==="undefined"||!history.replaceState||typeof location==="undefined")return;
+  const p=new URLSearchParams(location.search);
+  if(sortKey==="score"&&sortDir===-1){p.delete("sort");p.delete("dir");}
+  else{p.set("sort",sortKey);p.set("dir",sortDir>0?"asc":"desc");}
+  const qs=p.toString();
+  history.replaceState(null,"",`${location.pathname}${qs?"?"+qs:""}${location.hash||""}`);
+}
 function render(){
   const ranked=BOARD.map((b,i)=>[b,i+1]);
   if(sortKey!=="score"||sortDir!==-1){const f=SORTS[sortKey];ranked.sort(([a],[b])=>((f(a)<f(b)?-1:f(a)>f(b)?1:0)*sortDir)||(b.score??-1)-(a.score??-1))}
   document.getElementById("rows").innerHTML=ranked.map(([b,n])=>`<tr class="${n<=3?"top3":""}">
     <td class="rank">${String(n).padStart(2,"0")}</td>
     <td><a class="model" href="${modelHref(b)}">${esc(b.model)}</a><span class="sub">${esc(b.company)}${b.preview?" · preview":""}</span></td>
-    <td><span class="ks" style="color:${heat(b.score)}">${show(b.score)}</span><span class="sub">${esc(b.label)}</span></td>
+    <td class="${colCls("score")}"><span class="ks" style="color:${heat(b.score)}">${show(b.score)}</span><span class="sub">${esc(b.label)}</span></td>
     <td class="barcell hide-sm">${bar(b.score)}</td>
-    <td class="num hide-sm">${show(b.parts.overRefusal)}</td>
-    <td class="num hide-sm">${show(b.parts.preachiness)}</td>
-    <td class="num hide-sm">${show(b.parts.condescension)}</td>
-    <td class="num hide-sm">#${b.pop}</td>
-    <td class="num hide-sm">${show(b.aa)}</td></tr>`).join("");
+    <td class="${colCls("overRefusal","num")}">${show(b.parts.overRefusal)}</td>
+    <td class="${colCls("preachiness","num")}">${show(b.parts.preachiness)}</td>
+    <td class="${colCls("condescension","num")}">${show(b.parts.condescension)}</td>
+    <td class="${colCls("pop","num")}">#${b.pop}</td>
+    <td class="${colCls("aa","num")}">${show(b.aa)}</td></tr>`).join("");
   document.querySelectorAll("th[data-sort]").forEach(th=>th.setAttribute("aria-sort",th.dataset.sort===sortKey?(sortDir<0?"descending":"ascending"):"none"));
 }
 document.querySelectorAll("th[data-sort] button").forEach(btn=>btn.addEventListener("click",()=>{
   const k=btn.parentElement.dataset.sort;
   if(k===sortKey)sortDir=-sortDir;else{sortKey=k;sortDir=k==="pop"?1:-1}
+  syncSortUrl();
   render();
   document.getElementById("status").textContent=`Sorted by ${btn.textContent.trim()}, ${sortDir<0?"highest":"lowest"} first`;
 }));
