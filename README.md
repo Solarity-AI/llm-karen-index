@@ -3,9 +3,14 @@
 Which AI wants to speak to your manager? The flagship models of the 10 most popular AI companies, ranked by how
 often they refuse reasonable requests, lecture you unasked and talk down to you. Every number links to its source.
 
-**Live site:** https://solarity-ai.github.io/llm-karen-leaderboard/ (goes live once the first research report is loaded)
+**Live site:** https://solarity-ai.github.io/llm-karen-leaderboard/
 
 Sister site: [LLM IQ Leaderboard](https://solarity-ai.github.io/llm-iq-leaderboard/).
+
+## What's on the site
+
+- **`index.html`**: Top 3 podium, behavioral tier board (`Full Karen` down to `Chill` + `Unranked`), `0–100` Karen Score bar chart with behavioral reference lines, board-average divergence chart, paired Refusals-vs-Lecturing profile, sortable 10-flagship table (`?sort=<col>&dir=<asc|desc>` persisted in the URL), 9-series cross-benchmark coverage matrix, and expandable model cards.
+- **`model.html?m=<slug>`**: One page per flagship with its 10-model quick switcher, relative divergence and failure-mode profile, step-by-step hand-checkable Karen Score working, shared-benchmark coverage & gap summary, and every sourced measurement, self-reported figure, and incident.
 
 ## How scores are made
 

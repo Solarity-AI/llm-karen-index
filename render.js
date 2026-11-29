@@ -104,9 +104,9 @@ const divergenceChart=(board,activeSlug="")=>{
 };
 
 const PART_TONES={
-  overRefusal:{fill:"var(--hot)",ink:"var(--hot-ink)"},
-  preachiness:{fill:"var(--accent)",ink:"var(--accent)"},
-  condescension:{fill:"var(--warm)",ink:"var(--warm-ink)"},
+  overRefusal:{fill:"var(--hot)",ink:"var(--hot-ink)",cls:""},
+  preachiness:{fill:"var(--accent)",ink:"var(--accent)",cls:" is-patterned"},
+  condescension:{fill:"var(--warm)",ink:"var(--warm-ink)",cls:" is-dotted"},
 };
 const profileTag=b=>{
   const r=b.parts.overRefusal??0,p=b.parts.preachiness??0,c=b.parts.condescension??0;
@@ -121,12 +121,12 @@ const profileChart=(board,activeSlug="")=>{
   if(!scored.length)return "";
   const hasCond=scored.some(b=>b.parts.condescension!=null);
   const keys=hasCond?["overRefusal","preachiness","condescension"]:["overRefusal","preachiness"];
-  const legend=keys.map(k=>`<span class="pleg"><i style="background:${PART_TONES[k].fill}"></i>${PART_NAMES[k]}</span>`).join("");
+  const legend=keys.map(k=>`<span class="pleg"><i class="pleg-sw${PART_TONES[k].cls}" style="background-color:${PART_TONES[k].fill}"></i>${PART_NAMES[k]}</span>`).join("");
   const rows=scored.map(b=>{
     const cur=b.slug===activeSlug;
     const bars=keys.map(k=>{
       const v=b.parts[k];
-      return `<span class="pb-row"><span class="pb-lbl">${PART_NAMES[k]}</span><span class="pb-track${v==null?" is-missing":""}" aria-hidden="true">${v!=null&&v>0?`<i style="width:${Math.max(3,v)}%;background:${PART_TONES[k].fill}"></i>`:""}</span><b class="pb-val" style="color:${v==null?"var(--muted)":PART_TONES[k].ink}">${show(v)}</b></span>`;
+      return `<span class="pb-row"><span class="pb-lbl">${PART_NAMES[k]}</span><span class="pb-track${v==null?" is-missing":""}" aria-hidden="true">${v!=null&&v>0?`<i class="pb-fill${PART_TONES[k].cls}" style="width:${Math.max(3,v)}%;background-color:${PART_TONES[k].fill}"></i>`:""}</span><b class="pb-val" style="color:${v==null?"var(--muted)":PART_TONES[k].ink}">${show(v)}</b></span>`;
     }).join("");
     return `<a class="prow-card${cur?" is-current":""}" href="${modelHref(b)}"${cur?' aria-current="page"':""}>
       <span class="pwho">${labIcon(b.slug)}<span class="pwho-txt"><span class="pname">${esc(shortModel(b.model))}${cur?' <em class="cur-pill">viewing</em>':""}</span><span class="parch">${esc(b.company)} · <b>${esc(profileTag(b))}</b></span></span></span>
@@ -257,8 +257,8 @@ const calcContrib=(b,have,w)=>{
     const wPct=Math.round(aw*1000)/10;
     return {p,pts,wPct,val:b.parts[p],tone:PART_TONES[p]};
   });
-  const barSegs=segs.filter(s=>s.pts>0).map(s=>`<i class="cc-seg" style="width:${Math.min(100,s.pts)}%;background:${s.tone.fill}" title="${PART_NAMES[s.p]}: ${fmt(s.pts)} pts"></i>`).join("");
-  const items=segs.map(s=>`<span class="cc-item"><i class="cc-dot" style="background:${s.tone.fill}"></i><b>${PART_NAMES[s.p]}</b> ${s.val} × ${fmt(s.wPct)}% = <b style="color:${s.tone.ink}">${fmt(s.pts)} pts</b></span>`).join("");
+  const barSegs=segs.filter(s=>s.pts>0).map(s=>`<i class="cc-seg${s.tone.cls}" style="width:${Math.min(100,s.pts)}%;background-color:${s.tone.fill}" title="${PART_NAMES[s.p]}: ${fmt(s.pts)} pts"></i>`).join("");
+  const items=segs.map(s=>`<span class="cc-item"><i class="cc-dot${s.tone.cls}" style="background-color:${s.tone.fill}"></i><b>${PART_NAMES[s.p]}</b> ${s.val} × ${fmt(s.wPct)}% = <b style="color:${s.tone.ink}">${fmt(s.pts)} pts</b></span>`).join("");
   return `<div class="calc-contrib" role="group" aria-label="Weighted part contributions to Karen Score ${b.score} out of 100">
     <div class="cc-track" aria-hidden="true">${barSegs}</div>
     <div class="cc-legend"><div class="cc-items">${items}</div><span class="cc-sum">Total = <b>${b.score}</b> / 100</span></div>
