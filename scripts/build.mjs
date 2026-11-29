@@ -21,13 +21,13 @@ const board = db.companies.map((c, i) => {
   })));
   if (own?.results?.[c.company]) for (const part of Object.keys(WEIGHTS)) {
     const v = own.results[c.company][part];
-    if (typeof v === "number") meas.push({ part, benchmark: "Solarity Karen Test", metric: own.version || "v1", value: v, unit: "%", higherIsMoreKaren: true, tested: own.results[c.company].model, prev: false, source: "https://github.com/Solarity-AI/llm-karen-index/tree/main/data/karen-test", accessed: own.runAt });
+    if (typeof v === "number") meas.push({ part, benchmark: "Solarity Karen Test", metric: own.version || "v1", value: v, unit: "%", higherIsMoreKaren: true, tested: own.results[c.company].model, prev: false, source: "https://github.com/Solarity-AI/llm-karen-leaderboard/tree/main/data/karen-test", accessed: own.runAt });
   }
   return {
     pop: c.rank, company: c.company, country: c.country || "", model: c.flagship.name, type: c.flagship.type || "",
     released: c.flagship.released || "", preview: !!c.flagship.preview, aa: val(c.flagship.aaIntelligence),
     visits: val(c.popularity?.monthlyWebVisitsM), orShare: val(c.popularity?.openrouterTokenSharePct),
-    score: s.score, label: s.label, parts: s.parts, missing: s.missing, used: [...new Set(s.used)],
+    score: s.score, label: s.label, parts: s.parts, missing: s.missing, used: [...new Set(s.used)], calc: s.calc, applied: s.applied,
     meas, self: (k.selfReported || []).filter(x => typeof x.value === "number"), incidents: k.incidents || [], notes: c.notes || "",
   };
 });

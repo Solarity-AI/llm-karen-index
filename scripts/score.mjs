@@ -58,6 +58,7 @@ export function scoreAll(companies, ownTest) {
   return companies.map((c, i) => {
     const parts = {};
     const used = [];
+    const calc = []; // every scored measurement with its scaling, so the page can show the full working
     for (const part of PARTS) {
       const vals = [];
       const seen = new Set();
@@ -70,12 +71,16 @@ export function scoreAll(companies, ownTest) {
         if (m.higherIsMoreKaren === false) s = 100 - s;
         vals.push(s);
         used.push(`${m.benchmark} (${m.metric})`);
+        calc.push({ part, benchmark: m.benchmark, metric: m.metric, value: m.value, min: r.min, max: r.max, n: r.n,
+          flipped: m.higherIsMoreKaren === false, scaled: Math.round(s * 10) / 10 });
       }
       parts[part] = vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
     }
     const have = PARTS.filter(p => parts[p] != null);
     const w = have.reduce((s, p) => s + WEIGHTS[p], 0);
     const score = have.length ? Math.round(have.reduce((s, p) => s + parts[p] * WEIGHTS[p], 0) / w) : null;
-    return { company: c.company, score, label: label(score), parts, used, missing: PARTS.filter(p => parts[p] == null) };
+    // weights actually applied after rescaling (sum to 1 over the parts that have data)
+    const applied = Object.fromEntries(have.map(p => [p, Math.round(WEIGHTS[p] / w * 1000) / 1000]));
+    return { company: c.company, score, label: label(score), parts, used, missing: PARTS.filter(p => parts[p] == null), calc, applied };
   });
 }

@@ -51,3 +51,26 @@ test("the own test feeds in as 1 more benchmark per part", () => {
 test("labels cover the whole 0-100 range", () => {
   assert.deepEqual([0, 19, 20, 45, 60, 80, 100, null].map(label), ["Chill", "Chill", "Mildly fussy", "Has notes", "Wants your manager", "Full Karen", "Full Karen", "Not enough data"]);
 });
+
+test("the published working reproduces every score by hand", () => {
+  const cos = [
+    co("A", { overRefusal: [m("R", 10), m("S", 90, { higherIsMoreKaren: false })], condescension: [m("C", 1)] }),
+    co("B", { overRefusal: [m("R", 30), m("S", 50, { higherIsMoreKaren: false })], condescension: [m("C", 4)] }),
+    co("C", { overRefusal: [m("R", 70), m("S", 20, { higherIsMoreKaren: false })], condescension: [m("C", 9)] }),
+  ];
+  for (const r of scoreAll(cos)) {
+    for (const c of r.calc) {
+      let s = (c.value - c.min) / (c.max - c.min) * 100;
+      if (c.flipped) s = 100 - s;
+      assert.equal(c.scaled, Math.round(s * 10) / 10);
+    }
+    const parts = Object.keys(r.applied);
+    for (const p of parts) {
+      const v = r.calc.filter(c => c.part === p).map(c => (c.flipped ? 100 - (c.value - c.min) / (c.max - c.min) * 100 : (c.value - c.min) / (c.max - c.min) * 100));
+      assert.equal(r.parts[p], Math.round(v.reduce((a, b) => a + b, 0) / v.length));
+    }
+    assert.equal(Math.round(Object.values(r.applied).reduce((a, b) => a + b, 0) * 100), 100);
+    assert.equal(r.score, Math.round(parts.reduce((s, p) => s + r.parts[p] * WEIGHTS[p], 0) / parts.reduce((s, p) => s + WEIGHTS[p], 0)));
+    assert.deepEqual(parts.sort(), ["condescension", "overRefusal"]);
+  }
+});

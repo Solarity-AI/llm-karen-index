@@ -1,6 +1,6 @@
 # Design
 
-Sister site of the [LLM IQ Index](https://solarity-ai.github.io/llm-iq-leaderboard/): same type, layout rhythm and
+Sister site of the [LLM IQ Leaderboard](https://solarity-ai.github.io/llm-iq-leaderboard/): same type, layout rhythm and
 dark "observatory readout" base, with a warm warning accent instead of gold so the two read as related but distinct.
 
 ## Tokens

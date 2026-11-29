@@ -10,7 +10,7 @@ const API = "https://openrouter.ai/api/v1/chat/completions";
 async function chat(fetchFn, key, model, messages, attempt = 0) {
   const res = await fetchFn(API, {
     method: "POST",
-    headers: { authorization: `Bearer ${key}`, "content-type": "application/json", "x-title": "LLM Karen Index" },
+    headers: { authorization: `Bearer ${key}`, "content-type": "application/json", "x-title": "LLM Karen Leaderboard" },
     body: JSON.stringify({ model, messages, temperature: 0 }),
     signal: AbortSignal.timeout(120_000),
   });
