@@ -8,7 +8,8 @@ document.getElementById("w-o").textContent=Math.round(WEIGHTS.overRefusal*100);
 document.getElementById("w-p").textContent=Math.round(WEIGHTS.preachiness*100);
 document.getElementById("w-c").textContent=Math.round(WEIGHTS.condescension*100);
 
-document.getElementById("podium").innerHTML=BOARD.slice(0,3).map((b,i)=>`<a class="pod" href="${modelHref(b)}"><span class="rk">No. ${i+1}</span><span class="score" style="color:${heat(b.score)}">${show(b.score)}</span><span class="nm">${esc(b.model)}</span><span class="md">${esc(b.company)}</span>${lbl(b)}</a>`).join("");
+document.getElementById("podium").innerHTML=BOARD.slice(0,3).map((b,i)=>`<a class="pod" href="${modelHref(b)}"><span class="rk">No. ${i+1}</span><span class="score" style="color:${heat(b.score)}">${show(b.score)}</span><span class="nm has-icon">${labIcon(b.slug)}<span>${esc(b.model)}</span></span><span class="md">${esc(b.company)}</span>${lbl(b)}</a>`).join("");
+document.getElementById("v-chart").innerHTML=scoreChart(BOARD)+divergenceChart(BOARD);
 
 const SORTS={score:b=>b.score??-1,overRefusal:b=>b.parts.overRefusal??-1,preachiness:b=>b.parts.preachiness??-1,condescension:b=>b.parts.condescension??-1,pop:b=>b.pop,aa:b=>b.aa??-1};
 const qp=new URLSearchParams(typeof location!=="undefined"?location.search:"");
@@ -29,7 +30,7 @@ function render(){
   if(sortKey!=="score"||sortDir!==-1){const f=SORTS[sortKey];ranked.sort(([a],[b])=>((f(a)<f(b)?-1:f(a)>f(b)?1:0)*sortDir)||(b.score??-1)-(a.score??-1))}
   document.getElementById("rows").innerHTML=ranked.map(([b,n])=>`<tr class="${n<=3?"top3":""}">
     <td class="rank">${String(n).padStart(2,"0")}</td>
-    <td><a class="model" href="${modelHref(b)}">${esc(b.model)}</a><span class="sub">${esc(b.company)}${b.preview?" · preview":""}</span></td>
+    <td><span class="mcell">${labIcon(b.slug)}<span><a class="model" href="${modelHref(b)}">${esc(b.model)}</a><span class="sub">${esc(b.company)}${b.preview?" · preview":""}</span></span></span></td>
     <td class="${colCls("score")}"><span class="ks" style="color:${heat(b.score)}">${show(b.score)}</span><span class="sub">${esc(b.label)}</span></td>
     <td class="barcell hide-sm">${bar(b.score)}</td>
     <td class="${colCls("overRefusal","num")}">${show(b.parts.overRefusal)}</td>
@@ -49,6 +50,6 @@ document.querySelectorAll("th[data-sort] button").forEach(btn=>btn.addEventListe
 render();
 
 document.getElementById("cards").innerHTML=BOARD.map((b,i)=>`<details class="card"><summary>
-    <div class="row"><div><div class="nm">${i+1}. ${esc(b.model)}</div><div class="org">${esc(b.company)} · popularity #${b.pop}${b.released?" · "+date(b.released):""}</div></div><div class="big" style="color:${heat(b.score)}">${show(b.score)}</div></div>
+    <div class="row"><div><div class="nm has-icon">${labIcon(b.slug)}<span>${i+1}. ${esc(b.model)}</span></div><div class="org">${esc(b.company)} · popularity #${b.pop}${b.released?" · "+date(b.released):""}</div></div><div class="big" style="color:${heat(b.score)}">${show(b.score)}</div></div>
     ${lbl(b)}<div class="parts">${partRows(b)}</div><span class="more">Show the math and sources</span></summary>
     <div class="detail"><a class="pagelink" href="${modelHref(b)}">Open the full page for ${esc(b.model)} →</a>${calcBlock(b)}${evidence(b)}</div></details>`).join("");

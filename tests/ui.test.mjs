@@ -58,3 +58,42 @@ test("QA-2: leaderboard supports URL ?sort= and ?dir= state, unsorted affordance
   assert.equal(popTh.attrs["aria-sort"], "ascending");
   void replacedUrl;
 });
+
+test("QA-3: labIcon renders self-hosted SVGs for all 10 labs and scoreChart renders scored bars, behavioral thresholds and unranked chips", () => {
+  const { BOARD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const ctx = { BOARD, WEIGHTS, MIN_BENCHMARKS };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + ";this.labIcon=labIcon;this.scoreChart=scoreChart;", ctx);
+  assert.equal(typeof ctx.labIcon, "function");
+  assert.equal(typeof ctx.scoreChart, "function");
+  for (const b of BOARD) {
+    const svg = ctx.labIcon(b.slug);
+    assert.match(svg, /^<svg\b[\s\S]*<\/svg>$/, `missing SVG for ${b.slug}`);
+    assert.doesNotMatch(svg, /https?:\/\//i, "SVG must be self-hosted");
+    assert.doesNotMatch(svg, /#(ff00ff|ec4899|f472b6|db2777|e879f9|d946ef)|magenta|hotpink|deeppink/i, "no pink or magenta");
+  }
+  const chart = ctx.scoreChart(BOARD);
+  for (const tier of ["Full Karen", "Wants your manager", "Has notes", "Mildly fussy", "Chill"]) {
+    assert.ok(chart.includes(tier), `scoreChart missing behavioral tier ${tier}`);
+  }
+  for (const b of BOARD) {
+    assert.ok(chart.includes(b.model) || chart.includes(b.company), `scoreChart missing ${b.company}`);
+    assert.ok(chart.includes(`model.html?m=${b.slug}`), `scoreChart missing link for ${b.slug}`);
+  }
+  assert.ok(read("index.html").includes('id="v-chart"'), "index.html missing #v-chart container");
+});
+
+test("QA-4: divergenceChart centers on scored-board mean and highlights active model on model.html", () => {
+  const { BOARD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const ctx = { BOARD, WEIGHTS, MIN_BENCHMARKS };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + ";this.divergenceChart=divergenceChart;", ctx);
+  assert.equal(typeof ctx.divergenceChart, "function");
+  const html = ctx.divergenceChart(BOARD, "google");
+  assert.match(html, /29\.1|29/, "divergenceChart should display the scored board mean");
+  assert.match(html, /is-current/, "divergenceChart should highlight the active model");
+  assert.match(html, /\+17\.9|\+18/, "Gemini 4 Carbon (47) should show positive delta above mean");
+  assert.match(html, /[−-]25\.1|[−-]25/, "GPT-6.2 Astra (4) should show negative delta below mean");
+  assert.ok(read("model.js").includes("divergenceChart"), "model.js should render divergenceChart");
+});
+
