@@ -32,6 +32,10 @@
 - T-8 (S-7): Wrap .formula cleanly on <=720px, preserve ?sort=&dir= round-trip continuity across index.html and model.html, and add Evidence measurement counts + subdued previous-version tags
 - QA-15 (S-7, feature): modelHref and model.js preserve active sort and dir parameters into model.html and back onto #back (← All 10 models)
 - QA-16 (S-7, feature): evidence(b) shows measurement counts per part heading, tags previous-version rows with .tag-prev while keeping <li><b> intact, and site.css wraps .formula on <=720px
+- S-8 (F-1, Common): Visitors distinguish models that refuse outright from models that answer with unsolicited lectures via a paired Refusals-vs-Lecturing profile chart and a weighted point-contribution bar inside each score calculation
+- T-9 (S-8): Add profileChart(BOARD, activeSlug) on index.html and model.html and add calcContrib visual weighted-point strip inside calcBlock(b)
+- QA-17 (S-8, feature): profileChart renders paired Refusals and Lecturing bars and deterministic behavioral archetype labels (Lectures after answering, Refuses without lecturing, Mixes refusals & warnings, Answers plainly) for all scored models
+- QA-18 (S-8, feature): calcBlock renders a 0-100 stacked weighted-point contribution strip (.calc-contrib) with exact part point math for ranked models and omits it for unranked models
 
 ## Runs
 
@@ -53,5 +57,7 @@
 | QA-12 | fail (expected) | pass | T-6 (#22) |
 | QA-13 | fail (expected) | pass | T-7 (#24) |
 | QA-14 | fail (expected) | pass | T-7 (#24) |
-| QA-15 | fail (expected) | pass | T-8 |
-| QA-16 | fail (expected) | pass | T-8 |
+| QA-15 | fail (expected) | pass | T-8 (#26) |
+| QA-16 | fail (expected) | pass | T-8 (#26) |
+| QA-17 | fail (expected) | pass | T-9 |
+| QA-18 | fail (expected) | pass | T-9 |

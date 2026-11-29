@@ -289,6 +289,39 @@ test("QA-16: evidence headings show measurement counts, previous-version tags ca
   assert.match(css, /\.formula\{white-space:pre-wrap/, "mobile .formula must wrap without horizontal scrolling");
 });
 
+test("QA-17: profileChart renders paired Refusals vs Lecturing bars and behavioral archetypes across scored models", () => {
+  const { BOARD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const ctx = { BOARD, WEIGHTS, MIN_BENCHMARKS };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + ";this.profileChart=profileChart;", ctx);
+  assert.equal(typeof ctx.profileChart, "function");
+  const html = ctx.profileChart(BOARD, "anthropic");
+  for (const label of ["Lectures after answering", "Refuses without lecturing", "Mixes refusals &amp; warnings", "Answers plainly"]) {
+    assert.ok(html.includes(label), `profileChart missing archetype ${label}`);
+  }
+  assert.match(html, /is-current/, "profileChart should highlight active model when activeSlug is given");
+  for (const b of BOARD.filter(x => x.score != null)) {
+    assert.ok(html.includes(`model.html?m=${b.slug}`), `profileChart missing link for ${b.slug}`);
+  }
+  assert.ok(read("app.js").includes("profileChart(BOARD)"), "app.js must mount profileChart");
+});
+
+test("QA-18: calcBlock renders .calc-contrib weighted point contribution bar for ranked models only", () => {
+  const { BOARD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const ctx = { BOARD, WEIGHTS, MIN_BENCHMARKS };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + ";this.calcBlock=calcBlock;", ctx);
+  const google = BOARD.find(b => b.slug === "google");
+  const gHtml = ctx.calcBlock(google);
+  assert.match(gHtml, /class="calc-contrib"/, "ranked model calcBlock must include .calc-contrib");
+  assert.match(gHtml, /15\.6\s*pts/, "Gemini 4 Carbon Refusals weighted contribution should be 15.6 pts");
+  assert.match(gHtml, /31\.1\s*pts/, "Gemini 4 Carbon Lecturing weighted contribution should be 31.1 pts");
+
+  const meta = BOARD.find(b => b.slug === "meta");
+  assert.doesNotMatch(ctx.calcBlock(meta), /class="calc-contrib"/, "unranked 1-benchmark model must not show Karen Score contribution bar");
+});
+
+
 
 
 
