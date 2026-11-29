@@ -36,6 +36,10 @@
 - T-9 (S-8): Add profileChart(BOARD, activeSlug) on index.html and model.html and add calcContrib visual weighted-point strip inside calcBlock(b)
 - QA-17 (S-8, feature): profileChart renders paired Refusals and Lecturing bars and deterministic behavioral archetype labels (Lectures after answering, Refuses without lecturing, Mixes refusals & warnings, Answers plainly) for all scored models
 - QA-18 (S-8, feature): calcBlock renders a 0-100 stacked weighted-point contribution strip (.calc-contrib) with exact part point math for ranked models and omits it for unranked models
+- S-9 (F-1, Common): Visitors compare all qualifying 3+-model benchmarks across all 10 companies in one live Cross-Benchmark Coverage Matrix and see why unranked models have fewer than 2 scored benchmarks
+- T-10 (S-9): Add coverageMatrix(BOARD) in render.js, mount on index.html (#coverage), and style sticky-header scrollable matrix with 0px page horizontal overflow
+- QA-19 (S-9, feature): coverageMatrix derives all 9 qualifying (part, benchmark, metric) series purely from BOARD b.calc, displays heat-colored 0-100 scaled scores plus raw values, and shows each company's scored benchmark count
+- QA-20 (S-9, feature): index.html and app.js mount #coverage with sticky first-column scrolling inside .cov-scroll so 360px phones have zero page horizontal overflow
 
 ## Runs
 
@@ -59,5 +63,7 @@
 | QA-14 | fail (expected) | pass | T-7 (#24) |
 | QA-15 | fail (expected) | pass | T-8 (#26) |
 | QA-16 | fail (expected) | pass | T-8 (#26) |
-| QA-17 | fail (expected) | pass | T-9 |
-| QA-18 | fail (expected) | pass | T-9 |
+| QA-17 | fail (expected) | pass | T-9 (#28) |
+| QA-18 | fail (expected) | pass | T-9 (#28) |
+| QA-19 | fail (expected) | pass | T-10 |
+| QA-20 | fail (expected) | pass | T-10 |

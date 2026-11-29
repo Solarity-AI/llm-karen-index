@@ -321,6 +321,33 @@ test("QA-18: calcBlock renders .calc-contrib weighted point contribution bar for
   assert.doesNotMatch(ctx.calcBlock(meta), /class="calc-contrib"/, "unranked 1-benchmark model must not show Karen Score contribution bar");
 });
 
+test("QA-19: coverageMatrix derives all 9 qualifying 3+-model benchmark series from b.calc across all 10 companies", () => {
+  const { BOARD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const ctx = { BOARD, WEIGHTS, MIN_BENCHMARKS };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + ";this.coverageMatrix=coverageMatrix;", ctx);
+  assert.equal(typeof ctx.coverageMatrix, "function");
+  const html = ctx.coverageMatrix(BOARD);
+  for (const bench of ["GlobeBench", "AI Alignment Report", "AgentTune Track B", "BenchGecko Censorship Index v2", "Cleus legal requests"]) {
+    assert.ok(html.includes(bench), `coverageMatrix missing benchmark ${bench}`);
+  }
+  for (const b of BOARD) {
+    assert.ok(html.includes(`model.html?m=${b.slug}`), `coverageMatrix missing header link for ${b.slug}`);
+  }
+  const rows = (html.match(/<tr class="cov-row">/g) || []).length;
+  assert.equal(rows, 9, "expected all 9 qualifying 3+-model benchmark series");
+});
+
+test("QA-20: index.html and app.js mount #coverage with scrollable .cov-scroll container", () => {
+  const html = read("index.html");
+  const app = read("app.js");
+  const css = read("site.css");
+  assert.ok(html.includes('id="coverage"'), "index.html missing #coverage");
+  assert.ok(app.includes("coverageMatrix(BOARD)"), "app.js must populate #coverage");
+  assert.match(css, /\.cov-scroll\{[^}]*overflow-x:auto/, ".cov-scroll must scroll horizontally inside its own box");
+});
+
+
 
 
 
