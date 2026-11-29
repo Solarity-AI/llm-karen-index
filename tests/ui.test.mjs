@@ -446,6 +446,21 @@ test("QA-28: model.html includes OpenGraph/Twitter/canonical tags and sitemap.xm
   }
 });
 
+test("QA-29: modelBenchSummary shows exact shared-benchmark coverage and not-tested gaps on model.html", () => {
+  const g = runModelPage("?m=google");
+  assert.match(g.els.model.innerHTML, /7 of 9 shared benchmarks/);
+  assert.match(g.els.model.innerHTML, /Benchmark coverage &amp; gaps/);
+  const m = runModelPage("?m=meta");
+  assert.match(m.els.model.innerHTML, /1 of 9 shared benchmarks/);
+  assert.equal((m.els.model.innerHTML.match(/<span class="tag">not tested<\/span>/g) || []).length, 8);
+});
+
+test("QA-30: site.css defines @media print stylesheet unclipping horizontal scroll boxes", () => {
+  const css = read("site.css");
+  assert.match(css, /@media print\{[\s\S]*?\.board,\.cov-scroll,\.mswitch\{overflow:visible\}/);
+});
+
+
 
 
 

@@ -170,8 +170,7 @@ const tierBoard=board=>{
 
 const shortComp=c=>c==="Character.AI"?"Char.AI":c;
 const shortMetric=s=>{const clean=String(s||"").split(";")[0].trim();return clean.length>64?clean.slice(0,61)+"…":clean};
-/** Live Cross-Benchmark Coverage Matrix derived strictly from BOARD b.calc across all 10 companies. */
-const coverageMatrix=board=>{
+const collectSeries=board=>{
   const map=new Map();
   const partOrder={overRefusal:0,preachiness:1,condescension:2};
   for(const b of board){
@@ -182,7 +181,11 @@ const coverageMatrix=board=>{
       map.get(k).by[b.slug]={val:c.value,scaled:c.scaled,unit:m&&m.unit?m.unit:""};
     }
   }
-  const series=[...map.values()].sort((a,b)=>(partOrder[a.part]??9)-(partOrder[b.part]??9)||b.n-a.n||a.benchmark.localeCompare(b.benchmark));
+  return [...map.values()].sort((a,b)=>(partOrder[a.part]??9)-(partOrder[b.part]??9)||b.n-a.n||a.benchmark.localeCompare(b.benchmark));
+};
+/** Live Cross-Benchmark Coverage Matrix derived strictly from BOARD b.calc across all 10 companies. */
+const coverageMatrix=board=>{
+  const series=collectSeries(board);
   if(!series.length)return "";
   const cols=board.map(b=>{
     const cnt=(b.calc||[]).length;
@@ -201,6 +204,24 @@ const coverageMatrix=board=>{
     <div class="chart-top"><div><div class="eyebrow">${series.length} qualifying series (3+ flagships each)</div><h3 class="chart-title">Cross-benchmark coverage matrix</h3></div><span class="sub">Pill = 0–100 scaled score · sub-number = raw benchmark measurement · min ${MIN_BENCHMARKS} to rank</span></div>
     <div class="cov-scroll"><table class="cov-table"><thead><tr><th scope="col" class="cov-corner">Benchmark · metric</th>${cols}</tr></thead><tbody>${rows}</tbody></table></div>
   </div>`;
+};
+/** Per-model breakdown of all qualifying 3+-lab benchmarks showing scored coverage vs. untested gaps on model.html. */
+const modelBenchSummary=(board,b)=>{
+  const series=collectSeries(board);
+  if(!series.length)return "";
+  const hit=series.filter(s=>s.by[b.slug]).length;
+  const rows=series.map(s=>{
+    const cell=s.by[b.slug];
+    const right=cell?(()=>{
+      const sc=Math.round(cell.scaled);
+      return `<span class="mb-stat"><span class="cov-pill" style="color:${heatInk(sc)};border-color:color-mix(in srgb,${heat(sc)} 45%,transparent);background:color-mix(in srgb,${heat(sc)} 11%,transparent)">${sc} / 100</span><small>${esc(fmt(cell.val))}${cell.unit==="%"?"%":""}</small></span>`;
+    })():`<span class="mb-stat is-gap"><span class="tag">not tested</span></span>`;
+    return `<div class="mb-row${cell?"":" is-gap-row"}"><div class="mb-info"><span class="cov-part" style="color:${PART_TONES[s.part].ink}">${PART_NAMES[s.part]} · ${s.n} labs</span><b>${esc(s.benchmark)}</b><span class="cov-met">${esc(shortMetric(s.metric))}</span></div>${right}</div>`;
+  }).join("");
+  return `<section class="chart-card" aria-label="Shared benchmark coverage">
+    <div class="chart-top"><div><div class="eyebrow">${hit} of ${series.length} shared benchmarks cover this model</div><h3 class="chart-title">Benchmark coverage &amp; gaps</h3></div><span class="sub">Series with 3+ flagships feed the Karen Score · min ${MIN_BENCHMARKS} needed to rank</span></div>
+    <div class="mb-list">${rows}</div>
+  </section>`;
 };
 
 /** 10-model directory grid for recovery (model.html?m=nope) and quick model-page pill switcher. */
