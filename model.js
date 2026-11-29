@@ -24,6 +24,10 @@ if(i<0){
 }
 const b=BOARD[i];
 document.title=`${b.model} · Karen Score ${show(b.score)} · LLM Karen Leaderboard`;
+const canonEl=document.getElementById("canon");
+if(canonEl)canonEl.href=`https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=${encodeURIComponent(b.slug)}`;
+const descEl=document.getElementById("m-desc");
+if(descEl)descEl.content=`${b.model} (${b.company}): Karen Score ${show(b.score)} (${b.label}) — full calculation and sourced benchmark measurements.`;
 document.getElementById("m-name").innerHTML=`<span class="mhead-title">${labIcon(b.slug)}<span>${esc(b.model)}</span></span>`;
 document.getElementById("m-org").textContent=`${b.company}${b.country?" · "+b.country:""} · popularity #${b.pop}${b.released?" · released "+date(b.released):""}${b.preview?" · preview":""}`;
 const scored=BOARD.filter(x=>x.score!=null).length;
