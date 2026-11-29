@@ -483,6 +483,64 @@ test("QA-32: README.md reflects live observatory views, model pages, and URL sor
   assert.match(readme, /coverage matrix/i);
 });
 
+test("QA-33: clicking a sort button updates #rows model links with ?sort=&dir= even without location mutation, and model.html preserves sort across modelSwitcher and mnav", () => {
+  const { BOARD, SAMPLE, ASOF, METHOD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const els = {};
+  const listeners = {};
+  const ths = ["score", "overRefusal", "preachiness", "condescension", "pop", "aa"].map(k => ({
+    dataset: { sort: k },
+    setAttribute() {},
+    btn: { textContent: k, parentElement: null, addEventListener(ev, fn) { if (ev === "click") listeners[k] = fn; } },
+  }));
+  ths.forEach(t => { t.btn.parentElement = t; });
+  const rowLinks = [];
+  const ctx = {
+    BOARD, SAMPLE, ASOF, METHOD, WEIGHTS, MIN_BENCHMARKS,
+    location: { search: "", pathname: "/", hash: "" },
+    history: { replaceState() {} },
+    URLSearchParams,
+    document: {
+      getElementById: id => els[id] || (els[id] = {}),
+      querySelectorAll: sel => {
+        if (sel === "th[data-sort]") return ths;
+        if (sel === "th[data-sort] button") return ths.map(t => t.btn);
+        if (sel === 'a[href^="model.html?m="]') {
+          rowLinks.length = 0;
+          for (const m of (els.rows.innerHTML || "").matchAll(/href="(model\.html\?m=[^"]+)"/g)) {
+            const a = { href: m[1], getAttribute: () => a.href, setAttribute(_n, v) { a.href = v; } };
+            rowLinks.push(a);
+          }
+          return rowLinks;
+        }
+        return [];
+      },
+    },
+  };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + "\n" + read("app.js"), ctx);
+  listeners.aa();
+  assert.match(els.rows.innerHTML, /sort=aa&dir=desc/, "#rows innerHTML must retain sort=aa&dir=desc after render()");
+
+  const mp = runModelPage("?m=google&sort=pop&dir=asc");
+  assert.match(mp.els.model.innerHTML, /href="model\.html\?m=anthropic&(?:amp;)?sort=pop&(?:amp;)?dir=asc"/, "model.html inter-model links must preserve active sort");
+});
+
+test("QA-34: index.html and model.html provide .skip-link, <main> landmark, 4px-scale .method-title, and model section quick-jump links", () => {
+  const html = read("index.html");
+  const mhtml = read("model.html");
+  const css = read("site.css");
+  assert.match(html, /class="skip-link"/);
+  assert.match(html, /<main id="main" class="board-main">/);
+  assert.doesNotMatch(html, /margin-top:10px/);
+  assert.match(mhtml, /class="skip-link"/);
+  assert.match(css, /\.skip-link:focus-visible/);
+  const mp = runModelPage("?m=google");
+  assert.match(mp.els["m-jumps"].innerHTML, /href="#m-calc"/);
+  assert.match(mp.els["m-jumps"].innerHTML, /href="#m-cov"/);
+  assert.match(mp.els["m-jumps"].innerHTML, /href="#h-ev"/);
+});
+
+
 
 
 

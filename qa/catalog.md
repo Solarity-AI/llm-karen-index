@@ -64,6 +64,10 @@
 - T-16 (S-15): Add .is-patterned non-color secondary cues on preachiness bars/segments in render.js + site.css and sync README.md with live site features
 - QA-31 (S-15, feature): profileChart and calcContrib attach .is-patterned to preachiness (Lecturing) bars, legend swatches, and contribution segments, styled with repeating-linear-gradient in site.css
 - QA-32 (S-15, feature): README.md reflects live status (no stale pre-launch note) and documents the observatory visuals, model.html?m=<slug> pages, and ?sort=&dir= URL state
+- S-16 (F-1, Common): Visitors keep active sort parameters across #rows and inter-model navigation on model.html, use keyboard skip-links and <main> landmarks, and jump directly to Score math, Benchmark gaps, or Evidence on model.html
+- T-17 (S-16): Fix syncSortUrl order and initial-load propagation in app.js + model.js, add .skip-link and <main class="board-main"> on index.html/model.html, and add model.html section jump pills
+- QA-33 (S-16, bug): app.js preserves ?sort=&dir= on #rows links both on initial ?sort= load and after sort clicks, and model.js propagates ?sort=&dir= across modelSwitcher, mnav, and chart links
+- QA-34 (S-16, feature): index.html and model.html render .skip-link controls, index.html wraps content in <main id="main" class="board-main"> with 4px-grid .method-title, and model.html renders #m-calc, #m-cov, and #h-ev jump links
 
 ## Runs
 
@@ -101,5 +105,7 @@
 | QA-28 | fail (expected) | pass | T-14 (#38) |
 | QA-29 | fail (expected) | pass | T-15 (#40) |
 | QA-30 | fail (expected) | pass | T-15 (#40) |
-| QA-31 | fail (expected) | pass | T-16 |
-| QA-32 | fail (expected) | pass | T-16 |
+| QA-31 | fail (expected) | pass | T-16 (#42) |
+| QA-32 | fail (expected) | pass | T-16 (#42) |
+| QA-33 | fail (expected) | pass | T-17 |
+| QA-34 | fail (expected) | pass | T-17 |

@@ -42,6 +42,13 @@ const facts=[
   fact("OpenRouter token share",b.orShare==null?null:`${fmt(b.orShare)}%`),
   fact("Smarts (AA Intelligence)",b.aa==null?null:esc(b.aa)),
 ].join("");
+const allSeries=collectSeries(BOARD);
+const hitSeries=allSeries.filter(s=>s.by[b.slug]).length;
+const jumpsEl=document.getElementById("m-jumps");
+if(jumpsEl){
+  jumpsEl.hidden=false;
+  jumpsEl.innerHTML=`<a class="meta-link" href="#m-calc">Score math</a><a class="meta-link" href="#m-cov"><b>${hitSeries}</b> of <b>${allSeries.length}</b> shared benchmarks</a><a class="meta-link" href="#h-ev"><b>${b.meas.length}</b> measurements</a>`;
+}
 const prev=BOARD[i-1],next=BOARD[i+1];
 const navCard=(x,dir)=>`<a class="mnav-card${dir>0?" is-next":""}" href="${modelHref(x)}"><span class="mn-dir">${dir<0?"← Previous model":"Next model →"}</span><span class="mn-who">${labIcon(x.slug)}<b>${esc(x.model)}</b></span><span class="mn-meta">${esc(x.company)} · ${x.score!=null?`Karen Score ${x.score}`:"Unranked"}</span></a>`;
 const nav=`<nav class="mnav" aria-label="Other models">${prev?navCard(prev,-1):'<span aria-hidden="true"></span>'}${next?navCard(next,1):""}</nav>`;
@@ -52,7 +59,7 @@ main.innerHTML=`<section class="mtop">
   </section>
   ${modelSwitcher(BOARD,b.slug)}
   <section class="visual-grid" aria-label="Field comparison">${divergenceChart(BOARD,b.slug)}${profileChart(BOARD,b.slug)}</section>
-  <section class="detail mdetail">${calcBlock(b)}</section>
+  <section class="detail mdetail" id="m-calc">${calcBlock(b)}</section>
   ${modelBenchSummary(BOARD,b)}
   <section aria-labelledby="h-ev"><h2 id="h-ev">Evidence</h2><div class="detail mdetail">${evidence(b)}</div></section>
   ${nav}`;

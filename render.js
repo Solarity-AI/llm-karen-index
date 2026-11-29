@@ -218,7 +218,7 @@ const modelBenchSummary=(board,b)=>{
     })():`<span class="mb-stat is-gap"><span class="tag">not tested</span></span>`;
     return `<div class="mb-row${cell?"":" is-gap-row"}"><div class="mb-info"><span class="cov-part" style="color:${PART_TONES[s.part].ink}">${PART_NAMES[s.part]} · ${s.n} labs</span><b>${esc(s.benchmark)}</b><span class="cov-met">${esc(shortMetric(s.metric))}</span></div>${right}</div>`;
   }).join("");
-  return `<section class="chart-card" aria-label="Shared benchmark coverage">
+  return `<section class="chart-card" id="m-cov" aria-label="Shared benchmark coverage">
     <div class="chart-top"><div><div class="eyebrow">${hit} of ${series.length} shared benchmarks cover this model</div><h3 class="chart-title">Benchmark coverage &amp; gaps</h3></div><span class="sub">Series with 3+ flagships feed the Karen Score · min ${MIN_BENCHMARKS} needed to rank</span></div>
     <div class="mb-list">${rows}</div>
   </section>`;

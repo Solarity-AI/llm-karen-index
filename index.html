@@ -24,9 +24,10 @@
 <link rel="preload" href="fonts/InstrumentSerif-normal-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Manrope-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css?v=e509ef3d">
-<link rel="stylesheet" href="site.css?v=259314fb">
+<link rel="stylesheet" href="site.css?v=f050c44c">
 </head>
 <body>
+<a class="skip-link" href="#h-board">Skip to leaderboard</a>
 <div class="wrap">
   <header>
     <div class="eyebrow">Data as of <span id="upd">…</span></div>
@@ -35,6 +36,7 @@
     <nav class="meta" aria-label="Page sections"><a class="meta-link" href="#h-models"><b>10</b> flagship models</a><a class="meta-link" href="#h-board"><b id="m-scored">0</b> scored</a><a class="meta-link" href="#h-cov"><b id="m-bench">9</b> shared benchmarks</a><a class="meta-link" href="#h-method">Score 0 = chill · 100 = full Karen</a></nav>
   </header>
 
+  <main id="main" class="board-main">
   <p class="banner" id="sample" role="status" hidden>Sample data: these labs and numbers are placeholders for the layout, not real results.</p>
 
   <section aria-labelledby="h-top">
@@ -68,7 +70,7 @@
   </section>
 
   <section class="method" aria-labelledby="h-method">
-    <div><div class="eyebrow">Method</div><h2 id="h-method" style="margin-top:10px">How a score is made</h2></div>
+    <div><div class="eyebrow">Method</div><h2 id="h-method" class="method-title">How a score is made</h2></div>
     <ol>
       <li><b>Who is on the board.</b> The 10 most popular AI companies that build their own models, each with its most capable public model. <span id="popmethod"></span></li>
       <li><b>3 parts.</b> Refusals (turning down safe or reasonable requests), lecturing (unasked moral lectures, warnings and disclaimers) and condescension (talking down, scolding). Each comes from published benchmarks and, where they miss a model, our own fixed-prompt test.</li>
@@ -86,6 +88,7 @@ Karen   = (0.5 × refusals + 0.3 × lecturing + 0.2 × condescension)
       <li><b>About the name.</b> "Karen" here describes model behaviour only, never people. Scores are relative to the other 9 models: a 0 means the most relaxed of the 10, not a perfect model.</li>
     </ol>
   </section>
+  </main>
 
   <footer>
     <span>Sources: the benchmarks linked on each card</span>
@@ -97,7 +100,7 @@ Karen   = (0.5 × refusals + 0.3 × lecturing + 0.2 × condescension)
 </div>
 
 <script src="data.js?v=8a6ce44a" defer></script>
-<script src="render.js?v=4f6cfaf8" defer></script>
-<script src="app.js?v=5a614117" defer></script>
+<script src="render.js?v=ebd54c53" defer></script>
+<script src="app.js?v=638eab8c" defer></script>
 </body>
 </html>
