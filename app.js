@@ -52,13 +52,13 @@ const calcBlock=b=>{
   const have=Object.keys(PART_NAMES).filter(p=>b.parts[p]!=null);
   if(!have.length)return `<div class="calc"><h3>How this score was made</h3><p class="sub">No benchmark that covers at least 3 models has a number for this model yet, so it has no score.</p></div>`;
   const rows=(b.calc||[]).map(c=>`<tr><td>${esc(PART_NAMES[c.part])}: ${esc(c.benchmark)} <span class="sub">${esc(c.metric)}</span></td><td>${esc(fmt(c.value))}</td><td>${esc(fmt(c.min))}–${esc(fmt(c.max))} <span class="sub">${c.n} models</span></td><td><b>${esc(fmt(c.scaled))}</b>${c.flipped?' <span class="sub">flipped</span>':""}</td></tr>`).join("");
-  const partLines=have.map(p=>{const v=(b.calc||[]).filter(c=>c.part===p).map(c=>fmt(c.scaled));return `${PART_NAMES[p].padEnd(13)} = ${v.length>1?`average(${v.join(", ")})`:v[0]} = ${b.parts[p]}`}).join("\n");
+  const partLines=have.map(p=>{const v=(b.calc||[]).filter(c=>c.part===p).map(c=>fmt(c.scaled));return `${PART_NAMES[p]} = ${v.length>1?`average(${v.join(", ")})`:v[0]} = ${b.parts[p]}`}).join("\n");
   const w=have.reduce((s,p)=>s+WEIGHTS[p],0);
   const top=have.map(p=>`${WEIGHTS[p]} × ${b.parts[p]}`).join(" + ");
-  const total=Math.abs(w-1)<1e-9?`Karen Score   = ${top} = ${b.score}`:`Karen Score   = (${top}) ÷ ${fmt(w)} = ${b.score}`;
+  const total=Math.abs(w-1)<1e-9?`Karen Score = ${top} = ${b.score}`:`Karen Score = (${top}) ÷ ${fmt(w)} = ${b.score}`;
   return `<div class="calc"><h3>How this score was made</h3>
-    <table><thead><tr><th>Benchmark</th><th>Value</th><th>Lowest–highest</th><th>Scaled 0–100</th></tr></thead><tbody>${rows}</tbody></table>
-    <div class="tot" role="note"><pre style="margin:0;font:inherit">${esc(partLines)}\n${esc(total)}</pre></div>
+    <table><thead><tr><th>Benchmark</th><th>Value</th><th>Range</th><th>Scaled</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="tot" role="note"><pre style="margin:0;font:inherit;white-space:pre-wrap">${esc(partLines)}\n${esc(total)}</pre></div>
     <p class="sub">Scaled = (value − lowest) ÷ (highest − lowest) × 100${(b.calc||[]).some(c=>c.flipped)?"; flipped = 100 − scaled, because a higher value means less Karen":""}.${b.missing.length?` No data for ${b.missing.map(p=>PART_NAMES[p].toLowerCase()).join(" or ")}, so the weights are divided by ${fmt(w)}.`:""}</p></div>`;
 };
 document.getElementById("cards").innerHTML=BOARD.map((b,i)=>{
