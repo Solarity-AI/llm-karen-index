@@ -6,8 +6,15 @@ document.getElementById("upd").textContent=date(ASOF);
 const slug=new URLSearchParams(location.search).get("m")||"";
 const i=BOARD.findIndex(b=>b.slug===slug);
 if(i<0){
+  document.title="Model not found · LLM Karen Leaderboard";
   document.getElementById("m-name").textContent="Model not found";
-  main.innerHTML=`<p class="lede">No model on the board matches “${esc(slug)}”. It may have left the top 10.</p><p><a href="./">See all 10 models</a></p>`;
+  document.getElementById("m-org").textContent=slug?`No model on the board matches “${slug}”. It may have left the top 10.`:"Choose one of the 10 flagship models on the board.";
+  main.innerHTML=`<section class="chart-card">
+    <div><div class="eyebrow">Not on the board</div><h2 class="chart-title">Open one of the 10 flagship models</h2>
+    <p class="sub" style="margin-top:8px">${slug?`No company slug matches “${esc(slug)}”. `:"No model slug was specified. "}Pick a flagship directly below, or go back to the full leaderboard.</p></div>
+    ${modelDirectory(BOARD)}
+    <div><a class="pagelink" href="./">← See all 10 models on the leaderboard</a></div>
+  </section>`;
   return;
 }
 const b=BOARD[i];
@@ -15,21 +22,26 @@ document.title=`${b.model} · Karen Score ${show(b.score)} · LLM Karen Leaderbo
 document.getElementById("m-name").innerHTML=`<span class="mhead-title">${labIcon(b.slug)}<span>${esc(b.model)}</span></span>`;
 document.getElementById("m-org").textContent=`${b.company}${b.country?" · "+b.country:""} · popularity #${b.pop}${b.released?" · released "+date(b.released):""}${b.preview?" · preview":""}`;
 const scored=BOARD.filter(x=>x.score!=null).length;
+const nBench=(b.calc||[]).length;
+const scoreSub=b.score==null?`${nBench} of ${MIN_BENCHMARKS} public benchmarks needed to rank`:"Karen Score · 0 = most relaxed of the 10 · 100 = most Karen";
 const fact=(k,v)=>v==null||v===""?"":`<div><dt>${k}</dt><dd>${v}</dd></div>`;
 const facts=[
   fact("Rank",b.score==null?"Not ranked":`No. ${i+1} of ${scored} scored`),
+  fact("Scored benchmarks",b.score==null?`${nBench} (min ${MIN_BENCHMARKS} to rank)`:String(nBench)),
   fact("Type",esc(b.type)),
   fact("Monthly web visits",b.visits==null?null:`${fmt(b.visits)} M`),
   fact("OpenRouter token share",b.orShare==null?null:`${fmt(b.orShare)}%`),
   fact("Smarts (AA Intelligence)",b.aa==null?null:esc(b.aa)),
 ].join("");
 const prev=BOARD[i-1],next=BOARD[i+1];
-const nav=`<nav class="mnav" aria-label="Other models">${prev?`<a href="${modelHref(prev)}">← ${esc(prev.model)}</a>`:"<span></span>"}${next?`<a href="${modelHref(next)}">${esc(next.model)} →</a>`:""}</nav>`;
+const navCard=(x,dir)=>`<a class="mnav-card${dir>0?" is-next":""}" href="${modelHref(x)}"><span class="mn-dir">${dir<0?"← Previous model":"Next model →"}</span><span class="mn-who">${labIcon(x.slug)}<b>${esc(x.model)}</b></span><span class="mn-meta">${esc(x.company)} · ${x.score!=null?`Karen Score ${x.score}`:"Unranked"}</span></a>`;
+const nav=`<nav class="mnav" aria-label="Other models">${prev?navCard(prev,-1):'<span aria-hidden="true"></span>'}${next?navCard(next,1):""}</nav>`;
 main.innerHTML=`<section class="mtop">
-    <div class="mscore"><span class="big" style="color:${heat(b.score)}">${show(b.score)}</span>${lbl(b)}<span class="sub">Karen Score, 0 = most relaxed of the 10 · 100 = most Karen</span></div>
+    <div class="mscore"><span class="big" style="color:${heat(b.score)}">${show(b.score)}</span>${lbl(b)}<span class="sub">${esc(scoreSub)}</span></div>
     <div class="parts">${partRows(b)}</div>
     <dl class="facts">${facts}</dl>
   </section>
+  ${modelSwitcher(BOARD,b.slug)}
   <section aria-label="Field comparison">${divergenceChart(BOARD,b.slug)}</section>
   <section class="detail mdetail">${calcBlock(b)}</section>
   <section aria-labelledby="h-ev"><h2 id="h-ev">Evidence</h2><div class="detail mdetail">${evidence(b)}</div></section>

@@ -123,8 +123,18 @@ main{display:grid;gap:40px;min-width:0}
 .facts div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:6px}
 .facts dt{color:var(--muted)}.facts dd{margin:0;text-align:right}
 .mdetail{padding:0;font-size:1rem;line-height:1.6}
-.mnav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:500 .875rem var(--mono)}
-.mnav a{display:inline-flex;align-items:center;min-height:32px}
+.mdir{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,186px),1fr));gap:10px}
+.mswitch{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.uchip.is-current{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.uchip.is-current small{color:var(--accent);font-weight:600}
+.mnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mnav-card{display:grid;align-content:center;gap:4px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--surface);text-decoration:none;color:var(--fg);min-height:44px}
+.mnav-card:hover{border-color:color-mix(in srgb,var(--accent) 50%,transparent);background:color-mix(in srgb,var(--fg) 4%,transparent)}
+.mnav-card:hover .mn-who b{color:var(--accent)}
+.mnav-card.is-next{text-align:right;justify-items:end}
+.mn-dir{font:500 .75rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.mn-who{display:inline-flex;align-items:center;gap:8px;font:600 1rem/1.3 var(--body)}
+.mn-meta{font:.8125rem var(--mono);color:var(--muted)}
 
 /* Lab icons, editorial Karen Score bar chart, and diverging index chart */
 .labmark{flex:0 0 auto;display:inline-block;vertical-align:middle}
@@ -231,6 +241,11 @@ main{display:grid;gap:40px;min-width:0}
   .hide-sm{display:none}.only-sm{display:inline}
   .cards{grid-template-columns:minmax(0,1fr)}
   .mtop{grid-template-columns:minmax(0,1fr)}
+  .mdir{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mswitch{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:4px}
+  .mswitch .uchip{flex:0 0 auto}
+  .mnav{grid-template-columns:minmax(0,1fr);gap:10px}
+  .mnav-card.is-next{text-align:left;justify-items:start}
   .calc thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
   .calc table,.calc tbody{display:grid;gap:8px;table-layout:auto}
   .calc tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--fg) 2%,transparent)}
