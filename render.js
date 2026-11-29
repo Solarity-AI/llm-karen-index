@@ -168,6 +168,41 @@ const tierBoard=board=>{
   </div>`;
 };
 
+const shortComp=c=>c==="Character.AI"?"Char.AI":c;
+const shortMetric=s=>{const clean=String(s||"").split(";")[0].trim();return clean.length>64?clean.slice(0,61)+"…":clean};
+/** Live Cross-Benchmark Coverage Matrix derived strictly from BOARD b.calc across all 10 companies. */
+const coverageMatrix=board=>{
+  const map=new Map();
+  const partOrder={overRefusal:0,preachiness:1,condescension:2};
+  for(const b of board){
+    for(const c of (b.calc||[])){
+      const k=`${c.part}|${c.benchmark}|${c.metric}`;
+      const m=(b.meas||[]).find(x=>!x.prev&&x.part===c.part&&x.benchmark===c.benchmark&&x.metric===c.metric);
+      if(!map.has(k))map.set(k,{part:c.part,benchmark:c.benchmark,metric:c.metric,n:c.n,by:{}});
+      map.get(k).by[b.slug]={val:c.value,scaled:c.scaled,unit:m&&m.unit?m.unit:""};
+    }
+  }
+  const series=[...map.values()].sort((a,b)=>(partOrder[a.part]??9)-(partOrder[b.part]??9)||b.n-a.n||a.benchmark.localeCompare(b.benchmark));
+  if(!series.length)return "";
+  const cols=board.map(b=>{
+    const cnt=(b.calc||[]).length;
+    return `<th class="cov-col" scope="col"><a class="cov-lab" href="${modelHref(b)}" title="${esc(b.model)} (${esc(b.company)}) — ${cnt} scored ${cnt===1?"benchmark":"benchmarks"}">${labIcon(b.slug)}<span>${esc(shortComp(b.company))}</span><small>${cnt} bench</small></a></th>`;
+  }).join("");
+  const rows=series.map(s=>{
+    const cells=board.map(b=>{
+      const cell=s.by[b.slug];
+      if(!cell)return `<td class="cov-cell is-miss" aria-label="Not tested">—</td>`;
+      const sc=Math.round(cell.scaled);
+      return `<td class="cov-cell"><span class="cov-pill" style="color:${heatInk(sc)};border-color:color-mix(in srgb,${heat(sc)} 45%,transparent);background:color-mix(in srgb,${heat(sc)} 11%,transparent)">${sc}</span><span class="cov-raw">${esc(fmt(cell.val))}${cell.unit==="%"?"%":""}</span></td>`;
+    }).join("");
+    return `<tr class="cov-row"><th scope="row" class="cov-bench"><span class="cov-part" style="color:${PART_TONES[s.part].ink}">${PART_NAMES[s.part]} · ${s.n} labs</span><b>${esc(s.benchmark)}</b><span class="cov-met">${esc(shortMetric(s.metric))}</span></th>${cells}</tr>`;
+  }).join("");
+  return `<div class="chart-card cov-card">
+    <div class="chart-top"><div><div class="eyebrow">${series.length} qualifying series (3+ flagships each)</div><h3 class="chart-title">Cross-benchmark coverage matrix</h3></div><span class="sub">Pill = 0–100 scaled score · sub-number = raw benchmark measurement · min ${MIN_BENCHMARKS} to rank</span></div>
+    <div class="cov-scroll"><table class="cov-table"><thead><tr><th scope="col" class="cov-corner">Benchmark · metric</th>${cols}</tr></thead><tbody>${rows}</tbody></table></div>
+  </div>`;
+};
+
 /** 10-model directory grid for recovery (model.html?m=nope) and quick model-page pill switcher. */
 const modelDirectory=board=>`<div class="mdir">${board.map(x=>`<a class="tier-tile mdir-tile" href="${modelHref(x)}">${labIcon(x.slug)}<span class="tt-nm">${esc(shortModel(x.model))}</span><span class="tt-sub">${esc(x.company)} · ${x.score!=null?`<b>${x.score}</b>`:esc(x.label)}</span></a>`).join("")}</div>`;
 const modelSwitcher=(board,activeSlug="")=>`<nav class="mswitch" aria-label="Jump to any of the 10 models">${board.map(x=>{
