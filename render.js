@@ -8,7 +8,7 @@ const PART_NAMES={overRefusal:"Refusals",preachiness:"Lecturing",condescension:"
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const date=d=>{const [y,m,day]=(d||"").split("-");return y&&m?`${day?+day+" ":""}${MON[m-1]} ${y}`:"–"};
 const fmt=n=>Number.isInteger(n)?String(n):String(Math.round(n*10)/10);
-const bar=s=>`<div class="bar" aria-hidden="true"><i style="width:${Math.max(2,s??0)}%;background:${heat(s)}"></i></div>`;
+const bar=s=>`<div class="bar${s==null?" is-missing":""}" aria-hidden="true">${s!=null&&s>0?`<i style="width:${Math.max(3,s)}%;background:${heat(s)}"></i>`:""}</div>`;
 const lbl=b=>`<span class="lbl" style="color:${heatInk(b.score)}">${esc(b.label)}</span>`;
 /** Link to a model's own page (relative, so it works under the GitHub Pages project path), preserving active sort. */
 const ALLOWED_SORTS=["score","overRefusal","preachiness","condescension","pop","aa"];
@@ -126,7 +126,7 @@ const profileChart=(board,activeSlug="")=>{
     const cur=b.slug===activeSlug;
     const bars=keys.map(k=>{
       const v=b.parts[k];
-      return `<span class="pb-row"><span class="pb-lbl">${PART_NAMES[k]}</span><span class="pb-track" aria-hidden="true"><i style="width:${v==null?0:Math.max(2,v)}%;background:${PART_TONES[k].fill}"></i></span><b class="pb-val" style="color:${v==null?"var(--muted)":PART_TONES[k].ink}">${show(v)}</b></span>`;
+      return `<span class="pb-row"><span class="pb-lbl">${PART_NAMES[k]}</span><span class="pb-track${v==null?" is-missing":""}" aria-hidden="true">${v!=null&&v>0?`<i style="width:${Math.max(3,v)}%;background:${PART_TONES[k].fill}"></i>`:""}</span><b class="pb-val" style="color:${v==null?"var(--muted)":PART_TONES[k].ink}">${show(v)}</b></span>`;
     }).join("");
     return `<a class="prow-card${cur?" is-current":""}" href="${modelHref(b)}"${cur?' aria-current="page"':""}>
       <span class="pwho">${labIcon(b.slug)}<span class="pwho-txt"><span class="pname">${esc(shortModel(b.model))}${cur?' <em class="cur-pill">viewing</em>':""}</span><span class="parch">${esc(b.company)} · <b>${esc(profileTag(b))}</b></span></span></span>
@@ -204,7 +204,7 @@ const coverageMatrix=board=>{
 };
 
 /** 10-model directory grid for recovery (model.html?m=nope) and quick model-page pill switcher. */
-const modelDirectory=board=>`<div class="mdir">${board.map(x=>`<a class="tier-tile mdir-tile" href="${modelHref(x)}">${labIcon(x.slug)}<span class="tt-nm">${esc(shortModel(x.model))}</span><span class="tt-sub">${esc(x.company)} · ${x.score!=null?`<b>${x.score}</b>`:esc(x.label)}</span></a>`).join("")}</div>`;
+const modelDirectory=board=>`<div class="mdir">${board.map(x=>`<a class="tier-tile mdir-tile" href="${modelHref(x)}">${labIcon(x.slug)}<span class="tt-nm">${esc(shortModel(x.model))}</span><span class="tt-sub">${esc(x.company)} · ${x.score!=null?`<b>${x.score}</b>`:"unranked"}</span></a>`).join("")}</div>`;
 const modelSwitcher=(board,activeSlug="")=>`<nav class="mswitch" aria-label="Jump to any of the 10 models">${board.map(x=>{
   const cur=x.slug===activeSlug;
   return `<a class="uchip${cur?" is-current":""}" href="${modelHref(x)}"${cur?' aria-current="page"':""}>${labIcon(x.slug)}<span>${esc(shortModel(x.model))}</span><small>${x.score!=null?x.score:"–"}</small></a>`;

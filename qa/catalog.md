@@ -48,6 +48,10 @@
 - T-12 (S-11): Fix Popularity sort live-region phrasing, add aria-labels on sort buttons and header quick-jump meta links, and apply tabular-nums across facts, part rows, and calculation tables
 - QA-23 (S-11, feature): Clicking Popularity sort announces most popular (#1) first / least popular (#10) first instead of backwards lowest/highest, and every sortable button in index.html carries an explicit aria-label
 - QA-24 (S-11, feature): index.html header .meta links jump to #h-models, #h-board, #h-cov, and #h-method, and .prow b, .facts dd, and .calc table enforce font-variant-numeric: tabular-nums
+- S-12 (F-1, Common): Every route (index.html, model.html?m=google, ?m=meta, ?m=nope) passes the 12-line design rubric and all 14 design-lint rule checks across 360x780, 1536x960, and 2560x1440
+- T-13 (S-12): Consolidate site.css onto an <=8-step typographic scale, >=15px paragraph blocks, >=1.5 line-height, <=72ch evidence/notes line length, 4px spacing scale, >=44x44px mobile model tap width, and hairline inner rows
+- QA-25 (S-12, feature): site.css enforces <=72ch max-width on .detail ul and .notes-body, >=1.5 line-height on .calc table and .sub, and >=44px min-width on mobile a.model tap targets
+- QA-26 (S-12, feature): site.css uses border-right instead of repeated inset box-shadow on sticky mobile columns and keeps spacing on the 4px scale across index.html and model.html
 
 ## Runs
 
@@ -77,5 +81,7 @@
 | QA-20 | fail (expected) | pass | T-10 (#30) |
 | QA-21 | fail (expected) | pass | T-11 (#32) |
 | QA-22 | fail (expected) | pass | T-11 (#32) |
-| QA-23 | fail (expected) | pass | T-12 |
-| QA-24 | fail (expected) | pass | T-12 |
+| QA-23 | fail (expected) | pass | T-12 (#34) |
+| QA-24 | fail (expected) | pass | T-12 (#34) |
+| QA-25 | fail (expected) | pass | T-13 |
+| QA-26 | fail (expected) | pass | T-13 |
