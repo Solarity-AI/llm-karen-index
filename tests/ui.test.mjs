@@ -161,5 +161,40 @@ test("QA-8: small badges use accessible heatInk and interactive controls enforce
   assert.match(css, /min-height:44px/, "mobile controls must enforce 44px touch targets");
 });
 
+test("QA-9: calcBlock renders data-label attributes and site.css recomposes .calc table into stacked cards on <=720px", () => {
+  const { BOARD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const ctx = { BOARD, WEIGHTS, MIN_BENCHMARKS };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + ";this.calcBlock=calcBlock;", ctx);
+  const google = BOARD.find(b => b.slug === "google");
+  const html = ctx.calcBlock(google);
+  for (const lbl of ["Value", "Range", "Scaled"]) {
+    assert.ok(html.includes(`data-label="${lbl}"`), `calcBlock missing data-label="${lbl}"`);
+  }
+  const css = read("site.css");
+  assert.match(css, /\.calc td\[data-label\]::before\{[^}]*content:attr\(data-label\)/, "site.css must render data-label headers on mobile");
+});
+
+test("QA-10: evidence(b) auto-links https URLs in notes safely and marks exact scored benchmarks with in score tags", () => {
+  const { BOARD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const ctx = { BOARD, WEIGHTS, MIN_BENCHMARKS };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + ";this.evidence=evidence;this.linkifyNotes=linkifyNotes;", ctx);
+  assert.equal(typeof ctx.linkifyNotes, "function");
+  for (const b of BOARD) {
+    const html = ctx.evidence(b);
+    if (/https:\/\//.test(b.notes)) {
+      assert.match(html, /class="src-link note-link" href="https:\/\//, `${b.company} notes URL should become a clickable link`);
+    }
+    const inScoreCount = (html.match(/<span class="tag tag-scored">in score<\/span>/g) || []).length;
+    assert.equal(inScoreCount, (b.calc || []).length, `${b.company} in-score badge count must match b.calc.length`);
+  }
+  // XSS check on linkifyNotes
+  const unsafe = ctx.linkifyNotes('See <script>alert(1)</script> and https://example.com/a/b.');
+  assert.doesNotMatch(unsafe, /<script>/);
+  assert.match(unsafe, /href="https:\/\/example\.com\/a\/b"[^>]*>example\.com\/a\/b<\/a>\./);
+});
+
+
 
 

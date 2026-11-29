@@ -123,14 +123,28 @@ const tierBoard=board=>{
   </div>`;
 };
 
-const measLi=m=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${esc(m.value)}${esc(m.unit)}</b>${m.higherIsMoreKaren===false?" (higher is less Karen)":""}${m.prev?' <span class="tag">previous version, not scored</span>':""}<br><span class="sub">Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a class="src-link" href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
+const shortUrl=u=>{
+  const m=/^https:\/\/(?:www\.)?([^/?#]+)(\/[^?#]*)?/.exec(u||"");
+  if(!m)return u;
+  const host=m[1],p=(m[2]||"").replace(/\/$/,"");
+  const segs=p.split("/").filter(Boolean);
+  return `${host}${p.length>28&&segs.length>1?`/…/${segs[segs.length-1]}`:p}`;
+};
+const linkifyNotes=s=>String(s||"").split(/(https:\/\/[^\s<>")]+)/g).map((part,i)=>{
+  if(i%2===0)return esc(part);
+  const m=/^(.*?)([.,;:!?]+)?$/.exec(part);
+  const url=m?m[1]:part,trail=m&&m[2]?m[2]:"";
+  return `<a class="src-link note-link" href="${safeUrl(url)}" rel="noopener">${esc(shortUrl(url))}</a>${esc(trail)}`;
+}).join("");
+
+const measLi=(m,inScore=false)=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${esc(m.value)}${esc(m.unit)}</b>${m.higherIsMoreKaren===false?" (higher is less Karen)":""}${inScore?' <span class="tag tag-scored">in score</span>':""}${m.prev?' <span class="tag">previous version, not scored</span>':""}<br><span class="sub">Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a class="src-link" href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
 
 // The full working of a model's score, so anyone can check it by hand (same steps as scripts/score.mjs).
 const calcBlock=b=>{
   const have=Object.keys(PART_NAMES).filter(p=>b.parts[p]!=null);
   const n=(b.calc||[]).length;
   if(!have.length)return `<div class="calc"><h3>How this score was made</h3><p class="sub">No benchmark that covers at least 3 models has a number for this model yet, so it has no score.</p></div>`;
-  const rows=(b.calc||[]).map(c=>`<tr><td>${esc(PART_NAMES[c.part])}: ${esc(c.benchmark)} <span class="sub">${esc(c.metric)}</span></td><td>${esc(fmt(c.value))}</td><td>${esc(fmt(c.min))}–${esc(fmt(c.max))} <span class="sub">${c.n} models</span></td><td><b>${esc(fmt(c.scaled))}</b>${c.flipped?' <span class="sub">flipped</span>':""}</td></tr>`).join("");
+  const rows=(b.calc||[]).map(c=>`<tr><td>${esc(PART_NAMES[c.part])}: ${esc(c.benchmark)} <span class="sub">${esc(c.metric)}</span></td><td data-label="Value">${esc(fmt(c.value))}</td><td data-label="Range">${esc(fmt(c.min))}–${esc(fmt(c.max))} <span class="sub">${c.n} models</span></td><td data-label="Scaled"><b>${esc(fmt(c.scaled))}</b>${c.flipped?' <span class="sub">flipped</span>':""}</td></tr>`).join("");
   const partLines=have.map(p=>{const v=(b.calc||[]).filter(c=>c.part===p).map(c=>fmt(c.scaled));return `${PART_NAMES[p]} = ${v.length>1?`average(${v.join(", ")})`:v[0]} = ${b.parts[p]}`}).join("\n");
   const w=have.reduce((s,p)=>s+WEIGHTS[p],0);
   const top=have.map(p=>`${WEIGHTS[p]} × ${b.parts[p]}`).join(" + ");
@@ -144,9 +158,19 @@ const calcBlock=b=>{
 
 /** Every piece of evidence for a model: measurements by part, self-reported numbers, incidents, notes. */
 const evidence=b=>{
-  const byPart=Object.keys(PART_NAMES).map(p=>{const l=b.meas.filter(m=>m.part===p);return `<div><h3>${PART_NAMES[p]}</h3>${l.length?`<ul>${l.map(measLi).join("")}</ul>`:'<p class="sub">No published measurement found.</p>'}</div>`}).join("");
+  const calcKeys=new Set((b.calc||[]).map(c=>`${c.part}|${c.benchmark}|${c.metric}`));
+  const seen=new Set();
+  const byPart=Object.keys(PART_NAMES).map(p=>{
+    const l=b.meas.filter(m=>m.part===p);
+    return `<div><h3>${PART_NAMES[p]}</h3>${l.length?`<ul>${l.map(m=>{
+      const k=`${p}|${m.benchmark}|${m.metric}`;
+      const inScore=!m.prev&&calcKeys.has(k)&&!seen.has(k);
+      if(inScore)seen.add(k);
+      return measLi(m,inScore);
+    }).join("")}</ul>`:'<p class="sub">No published measurement found.</p>'}</div>`;
+  }).join("");
   const self=b.self.length?`<div><h3>Self-reported by ${esc(b.company)} <span class="tag">not scored</span></h3><ul>${b.self.map(s=>`<li>${esc(s.metric)}: <b>${esc(s.value)}${esc(s.unit||"")}</b> · <a class="src-link" href="${safeUrl(s.source)}" rel="noopener">source</a></li>`).join("")}</ul></div>`:"";
   const inc=b.incidents.length?`<div><h3>Incidents <span class="tag">anecdotal, not scored</span></h3><ul>${b.incidents.map(x=>`<li>${esc(x.summary)} <span class="sub">${date(x.date)} · <a class="src-link" href="${safeUrl(x.source)}" rel="noopener">source</a></span></li>`).join("")}</ul></div>`:"";
-  return `${byPart}${self}${inc}${b.notes?`<div><h3>Notes</h3><p class="sub">${esc(b.notes)}</p></div>`:""}`;
+  return `${byPart}${self}${inc}${b.notes?`<div><h3>Notes</h3><p class="sub notes-body">${linkifyNotes(b.notes)}</p></div>`:""}`;
 };
 const partRows=b=>Object.keys(PART_NAMES).map(p=>`<div class="prow"><span>${PART_NAMES[p]}</span>${bar(b.parts[p])}<b>${show(b.parts[p])}</b></div>`).join("");
