@@ -94,6 +94,34 @@ const divergenceChart=(board,activeSlug="")=>{
   </div>`;
 };
 
+/** Tier List grouping all 10 flagship models into exact scripts/score.mjs behavioral tiers + Unranked. */
+const TIER_BANDS=[
+  {label:"Full Karen",range:"80–100",bg:"#ef5a3c",match:b=>b.score!=null&&b.score>=80,empty:"No flagship scored 80–100"},
+  {label:"Wants your manager",range:"60–79",bg:"#f08c42",match:b=>b.score!=null&&b.score>=60&&b.score<80,empty:"No flagship scored 60–79"},
+  {label:"Has notes",range:"40–59",bg:"#f0c24b",match:b=>b.score!=null&&b.score>=40&&b.score<60,empty:"None"},
+  {label:"Mildly fussy",range:"20–39",bg:"#8ed48e",match:b=>b.score!=null&&b.score>=20&&b.score<40,empty:"None"},
+  {label:"Chill",range:"0–19",bg:"#5fdcb6",match:b=>b.score!=null&&b.score<20,empty:"None"},
+];
+const tierTile=b=>`<a class="tier-tile" href="${modelHref(b)}">${labIcon(b.slug)}<span class="tt-nm">${esc(shortModel(b.model))}</span><span class="tt-sub">${esc(b.company)}${b.score!=null?` · <b>${b.score}</b>`:""}</span></a>`;
+const tierBoard=board=>{
+  const rows=TIER_BANDS.map(t=>{
+    const list=board.filter(t.match);
+    return `<div class="tier-row${list.length?"":" is-empty"}">
+      <div class="tier-head" style="--tier-bg:${t.bg}"><span class="tier-name">${esc(t.label)}</span><span class="tier-rng">${t.range}</span></div>
+      <div class="tier-body">${list.length?list.map(tierTile).join(""):`<span class="tier-none">${esc(t.empty)}</span>`}</div>
+    </div>`;
+  }).join("");
+  const unranked=board.filter(b=>b.score==null);
+  const unrankedRow=unranked.length?`<div class="tier-row is-unranked">
+    <div class="tier-head"><span class="tier-name">Unranked</span><span class="tier-rng">&lt;${MIN_BENCHMARKS} benchmarks</span></div>
+    <div class="tier-body">${unranked.map(tierTile).join("")}</div>
+  </div>`:"";
+  return `<div class="chart-card tier-wrap">
+    <div class="chart-top"><div><div class="eyebrow">Behavioral tier list</div><h3 class="chart-title">Where the 10 flagships land</h3></div><span class="sub">Grouped by Karen Score bands · click any model for its working</span></div>
+    <div class="tier-board">${rows}${unrankedRow}</div>
+  </div>`;
+};
+
 const measLi=m=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${esc(m.value)}${esc(m.unit)}</b>${m.higherIsMoreKaren===false?" (higher is less Karen)":""}${m.prev?' <span class="tag">previous version, not scored</span>':""}<br><span class="sub">Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
 
 // The full working of a model's score, so anyone can check it by hand (same steps as scripts/score.mjs).

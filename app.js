@@ -9,6 +9,7 @@ document.getElementById("w-p").textContent=Math.round(WEIGHTS.preachiness*100);
 document.getElementById("w-c").textContent=Math.round(WEIGHTS.condescension*100);
 
 document.getElementById("podium").innerHTML=BOARD.slice(0,3).map((b,i)=>`<a class="pod" href="${modelHref(b)}"><span class="rk">No. ${i+1}</span><span class="score" style="color:${heat(b.score)}">${show(b.score)}</span><span class="nm has-icon">${labIcon(b.slug)}<span>${esc(b.model)}</span></span><span class="md">${esc(b.company)}</span>${lbl(b)}</a>`).join("");
+document.getElementById("tiers").innerHTML=tierBoard(BOARD);
 document.getElementById("v-chart").innerHTML=scoreChart(BOARD)+divergenceChart(BOARD);
 
 const SORTS={score:b=>b.score??-1,overRefusal:b=>b.parts.overRefusal??-1,preachiness:b=>b.parts.preachiness??-1,condescension:b=>b.parts.condescension??-1,pop:b=>b.pop,aa:b=>b.aa??-1};

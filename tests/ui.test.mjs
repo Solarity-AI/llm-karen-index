@@ -97,3 +97,28 @@ test("QA-4: divergenceChart centers on scored-board mean and highlights active m
   assert.ok(read("model.js").includes("divergenceChart"), "model.js should render divergenceChart");
 });
 
+test("QA-5: tierBoard groups every model into its exact score.mjs behavioral band plus Unranked", () => {
+  const { BOARD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const ctx = { BOARD, WEIGHTS, MIN_BENCHMARKS };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + ";this.tierBoard=tierBoard;", ctx);
+  assert.equal(typeof ctx.tierBoard, "function");
+  const html = ctx.tierBoard(BOARD);
+  for (const band of ["Full Karen", "Wants your manager", "Has notes", "Mildly fussy", "Chill", "Unranked"]) {
+    assert.ok(html.includes(band), `tierBoard missing tier ${band}`);
+  }
+  for (const b of BOARD) {
+    assert.ok(html.includes(`model.html?m=${b.slug}`), `tierBoard missing link for ${b.slug}`);
+  }
+});
+
+test("QA-6: index.html and app.js mount #tiers with zero pink or magenta colors", () => {
+  const html = read("index.html");
+  const app = read("app.js");
+  const css = read("site.css");
+  assert.ok(html.includes('id="tiers"'), "index.html missing #tiers");
+  assert.ok(app.includes("tierBoard(BOARD)"), "app.js must populate #tiers");
+  assert.doesNotMatch(css, /#(ff00ff|ec4899|f472b6|db2777|e879f9|d946ef)|magenta|hotpink|deeppink/i);
+});
+
+
