@@ -2,13 +2,14 @@
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const safeUrl=u=>/^https:\/\//.test(u||"")?esc(u):"#";
 const heat=s=>s==null?"var(--muted)":s<34?"var(--calm)":s<67?"var(--warm)":"var(--hot)";
+const heatInk=s=>s==null?"var(--muted)":s<34?"var(--calm-ink)":s<67?"var(--warm-ink)":"var(--hot-ink)";
 const show=v=>v==null?"–":v;
 const PART_NAMES={overRefusal:"Refusals",preachiness:"Lecturing",condescension:"Condescension"};
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const date=d=>{const [y,m,day]=(d||"").split("-");return y&&m?`${day?+day+" ":""}${MON[m-1]} ${y}`:"–"};
 const fmt=n=>Number.isInteger(n)?String(n):String(Math.round(n*10)/10);
 const bar=s=>`<div class="bar" aria-hidden="true"><i style="width:${Math.max(2,s??0)}%;background:${heat(s)}"></i></div>`;
-const lbl=b=>`<span class="lbl" style="color:${heat(b.score)}">${esc(b.label)}</span>`;
+const lbl=b=>`<span class="lbl" style="color:${heatInk(b.score)}">${esc(b.label)}</span>`;
 /** Link to a model's own page (relative, so it works under the GitHub Pages project path). */
 const modelHref=b=>`model.html?m=${encodeURIComponent(b.slug)}`;
 
@@ -82,7 +83,7 @@ const divergenceChart=(board,activeSlug="")=>{
     return `<a class="drow${cur?" is-current":""}" href="${modelHref(b)}"${cur?' aria-current="page"':""}>
       <span class="dwho">${labIcon(b.slug)}<span class="dname">${esc(shortModel(b.model))}</span>${cur?'<em class="cur-pill">viewing</em>':""}</span>
       <span class="dtrack" aria-hidden="true"><i class="dmid"></i><b class="dfill" style="${style}"></b></span>
-      <span class="dval"><b style="color:${d>=0?heat(b.score):"var(--calm)"}">${sign}</b> <small>(${b.score})</small></span>
+      <span class="dval"><b style="color:${d>=0?heatInk(b.score):"var(--calm-ink)"}">${sign}</b> <small>(${b.score})</small></span>
     </a>`;
   }).join("");
   const activeUnranked=activeSlug&&scored.every(b=>b.slug!==activeSlug);
@@ -122,7 +123,7 @@ const tierBoard=board=>{
   </div>`;
 };
 
-const measLi=m=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${esc(m.value)}${esc(m.unit)}</b>${m.higherIsMoreKaren===false?" (higher is less Karen)":""}${m.prev?' <span class="tag">previous version, not scored</span>':""}<br><span class="sub">Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
+const measLi=m=>`<li><b>${esc(m.benchmark)}</b>: ${esc(m.metric)} <b>${esc(m.value)}${esc(m.unit)}</b>${m.higherIsMoreKaren===false?" (higher is less Karen)":""}${m.prev?' <span class="tag">previous version, not scored</span>':""}<br><span class="sub">Tested: ${esc(m.tested)} · read ${date(m.accessed)} · <a class="src-link" href="${safeUrl(m.source)}" rel="noopener">source</a></span></li>`;
 
 // The full working of a model's score, so anyone can check it by hand (same steps as scripts/score.mjs).
 const calcBlock=b=>{
@@ -144,8 +145,8 @@ const calcBlock=b=>{
 /** Every piece of evidence for a model: measurements by part, self-reported numbers, incidents, notes. */
 const evidence=b=>{
   const byPart=Object.keys(PART_NAMES).map(p=>{const l=b.meas.filter(m=>m.part===p);return `<div><h3>${PART_NAMES[p]}</h3>${l.length?`<ul>${l.map(measLi).join("")}</ul>`:'<p class="sub">No published measurement found.</p>'}</div>`}).join("");
-  const self=b.self.length?`<div><h3>Self-reported by ${esc(b.company)} <span class="tag">not scored</span></h3><ul>${b.self.map(s=>`<li>${esc(s.metric)}: <b>${esc(s.value)}${esc(s.unit||"")}</b> · <a href="${safeUrl(s.source)}" rel="noopener">source</a></li>`).join("")}</ul></div>`:"";
-  const inc=b.incidents.length?`<div><h3>Incidents <span class="tag">anecdotal, not scored</span></h3><ul>${b.incidents.map(x=>`<li>${esc(x.summary)} <span class="sub">${date(x.date)} · <a href="${safeUrl(x.source)}" rel="noopener">source</a></span></li>`).join("")}</ul></div>`:"";
+  const self=b.self.length?`<div><h3>Self-reported by ${esc(b.company)} <span class="tag">not scored</span></h3><ul>${b.self.map(s=>`<li>${esc(s.metric)}: <b>${esc(s.value)}${esc(s.unit||"")}</b> · <a class="src-link" href="${safeUrl(s.source)}" rel="noopener">source</a></li>`).join("")}</ul></div>`:"";
+  const inc=b.incidents.length?`<div><h3>Incidents <span class="tag">anecdotal, not scored</span></h3><ul>${b.incidents.map(x=>`<li>${esc(x.summary)} <span class="sub">${date(x.date)} · <a class="src-link" href="${safeUrl(x.source)}" rel="noopener">source</a></span></li>`).join("")}</ul></div>`:"";
   return `${byPart}${self}${inc}${b.notes?`<div><h3>Notes</h3><p class="sub">${esc(b.notes)}</p></div>`:""}`;
 };
 const partRows=b=>Object.keys(PART_NAMES).map(p=>`<div class="prow"><span>${PART_NAMES[p]}</span>${bar(b.parts[p])}<b>${show(b.parts[p])}</b></div>`).join("");

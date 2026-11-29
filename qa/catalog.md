@@ -12,6 +12,10 @@
 - T-3 (S-2): Add Karen Tier List visual board grouping all 10 flagship models across score.mjs behavioral tiers with bespoke SVG lab marks
 - QA-5 (S-2, feature): tierBoard groups every scored model into its exact score.mjs label band (Full Karen, Wants your manager, Has notes, Mildly fussy, Chill) and lists unranked models in an Unranked row
 - QA-6 (S-2, feature): index.html renders #tiers with clickable model tiles, self-hosted lab icons, and DESIGN.md-aligned colors (zero pink or magenta)
+- S-3 (F-1, Common): Visitors read body text, small badges, and controls effortlessly in both dark and light mode with accessible tap targets on desktop and mobile
+- T-4 (S-3): Refine typography scale (16px body, zero rules <12px), fix light-mode WCAG AA contrast on small badges, and enlarge desktop (>=24px) and mobile (>=44px) interactive targets
+- QA-7 (S-3, feature): site.css uses a 16px body baseline with zero font sizes below 0.75rem (12px), and all dark and light text/badge ink tokens pass WCAG 2.2 AA 4.5:1 contrast against --bg, --bg2, and --surface
+- QA-8 (S-3, feature): render.js uses accessible heatInk for small badges and site.css enforces >=24px desktop and >=44px mobile hit heights on interactive controls
 
 ## Runs
 
@@ -23,5 +27,7 @@
 | QA-2 | fail (expected) | pass | T-1 (#12) |
 | QA-3 | fail (expected) | pass | T-2 (#14) |
 | QA-4 | fail (expected) | pass | T-2 (#14) |
-| QA-5 | fail (expected) | pass | T-3 |
-| QA-6 | fail (expected) | pass | T-3 |
+| QA-5 | fail (expected) | pass | T-3 (#16) |
+| QA-6 | fail (expected) | pass | T-3 (#16) |
+| QA-7 | fail (expected) | pass | T-4 |
+| QA-8 | fail (expected) | pass | T-4 |
