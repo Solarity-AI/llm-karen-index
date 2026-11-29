@@ -460,6 +460,30 @@ test("QA-30: site.css defines @media print stylesheet unclipping horizontal scro
   assert.match(css, /@media print\{[\s\S]*?\.board,\.cov-scroll,\.mswitch\{overflow:visible\}/);
 });
 
+test("QA-31: profileChart and calcContrib apply .is-patterned non-color secondary cues to Lecturing bars and swatches", () => {
+  const { BOARD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const ctx = { BOARD, WEIGHTS, MIN_BENCHMARKS };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + ";this.profileChart=profileChart;this.calcBlock=calcBlock;", ctx);
+  const pHtml = ctx.profileChart(BOARD, "google");
+  assert.match(pHtml, /class="[^"]*\bis-patterned\b[^"]*"[^>]*style="[^"]*background-color:var\(--accent\)/);
+  const google = BOARD.find(b => b.slug === "google");
+  const cHtml = ctx.calcBlock(google);
+  assert.match(cHtml, /class="cc-seg is-patterned"/);
+  assert.match(cHtml, /class="cc-dot is-patterned"/);
+  const css = read("site.css");
+  assert.match(css, /\.is-patterned\{background-image:repeating-linear-gradient\(/);
+});
+
+test("QA-32: README.md reflects live observatory views, model pages, and URL sort parameters without stale pre-launch text", () => {
+  const readme = read("README.md");
+  assert.doesNotMatch(readme, /goes live once the first research report is loaded/i);
+  assert.match(readme, /model\.html\?m=<slug>/);
+  assert.match(readme, /\?sort=.*dir=/);
+  assert.match(readme, /coverage matrix/i);
+});
+
+
 
 
 

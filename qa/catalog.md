@@ -60,6 +60,10 @@
 - T-15 (S-14): Add modelBenchSummary(BOARD, b) on model.html via shared collectSeries helper and add @media print stylesheet rules in site.css
 - QA-29 (S-14, feature): modelBenchSummary lists all 9 qualifying benchmark series on model.html with exact scored vs not tested counts (7 of 9 on google, 1 of 9 on meta, 0 of 9 on character-ai)
 - QA-30 (S-14, feature): site.css defines @media print rules unclipping scrollable tables and overriding dark surfaces for clean paper/PDF output
+- S-15 (F-1, Common): Color-blind and greyscale readers distinguish Refusals from Lecturing via non-color stripe patterns, and README.md accurately documents the live observatory views and URL sort state
+- T-16 (S-15): Add .is-patterned non-color secondary cues on preachiness bars/segments in render.js + site.css and sync README.md with live site features
+- QA-31 (S-15, feature): profileChart and calcContrib attach .is-patterned to preachiness (Lecturing) bars, legend swatches, and contribution segments, styled with repeating-linear-gradient in site.css
+- QA-32 (S-15, feature): README.md reflects live status (no stale pre-launch note) and documents the observatory visuals, model.html?m=<slug> pages, and ?sort=&dir= URL state
 
 ## Runs
 
@@ -95,5 +99,7 @@
 | QA-26 | fail (expected) | pass | T-13 (#36) |
 | QA-27 | fail (expected) | pass | T-14 (#38) |
 | QA-28 | fail (expected) | pass | T-14 (#38) |
-| QA-29 | fail (expected) | pass | T-15 |
-| QA-30 | fail (expected) | pass | T-15 |
+| QA-29 | fail (expected) | pass | T-15 (#40) |
+| QA-30 | fail (expected) | pass | T-15 (#40) |
+| QA-31 | fail (expected) | pass | T-16 |
+| QA-32 | fail (expected) | pass | T-16 |

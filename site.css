@@ -236,6 +236,8 @@ main{display:grid;gap:40px;min-width:0}
 .cc-items{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
 .cc-item{display:inline-flex;align-items:center;gap:6px}
 .cc-item b,.cc-sum b{color:var(--fg);font-weight:600}
+.is-patterned{background-image:repeating-linear-gradient(-45deg,transparent 0 4px,color-mix(in srgb,var(--bg) 38%,transparent) 4px 7px)}
+.is-dotted{background-image:repeating-linear-gradient(90deg,transparent 0 4px,color-mix(in srgb,var(--bg) 38%,transparent) 4px 6px)}
 
 /* Cross-Benchmark Coverage Matrix */
 .cov-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
