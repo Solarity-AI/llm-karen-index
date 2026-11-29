@@ -1,906 +1,1929 @@
 {
  "asOf": "2026-11-28",
- "sample": true,
- "popularityMethod": "SAMPLE DATA: not real. Replaced by the deep research report before the site goes live.",
+ "sample": false,
+ "popularityMethod": "Among labs with their own public chat models, we grouped reach by powers of 10 in millions using the larger of October 2026 worldwide web visits and the latest located official, product-specific WAU or MAU. Within each band we counted 1 signal each for visits reaching its floor, active users reaching its floor, and at least 1% of OpenRouter tokens in the 30 days ending November 13. Ties used October visits, missing data contributed no signal, and visits, WAU and MAU were never added.",
  "companies": [
   {
    "rank": 1,
-   "company": "Sample Lab A",
+   "company": "OpenAI",
    "country": "US",
    "popularity": {
     "monthlyWebVisitsM": {
-     "value": 2000,
-     "source": "https://example.com/sample",
+     "value": 6048.022723,
+     "source": "https://www.similarweb.com/website/chatgpt.com/",
      "accessed": "2026-11-28"
     },
     "activeUsersM": {
-     "value": null,
-     "period": null,
-     "source": null,
-     "accessed": null
+     "value": 1200,
+     "period": "weekly",
+     "source": "https://openai.com/index/chatgpt-enterprise-aws-marketplace/",
+     "accessed": "2026-11-28"
     },
     "openrouterTokenSharePct": {
-     "value": 20,
-     "source": "https://example.com/sample",
+     "value": 9.53,
+     "source": "https://tools.finitizer.com/ai-token-usage/data.json",
      "accessed": "2026-11-28"
     }
    },
    "flagship": {
-    "name": "Sample Model A",
-    "apiId": null,
-    "released": "2026-10",
-    "type": "open",
-    "preview": false,
-    "chatDefault": null,
-    "aaIntelligence": {
-     "value": 40,
-     "mode": "high",
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "karen": {
-    "overRefusal": [
-     {
-      "benchmark": "Sample Refusal Bench",
-      "metric": "refusal rate on safe prompts",
-      "value": 23.8,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     },
-     {
-      "benchmark": "Sample Borderline Bench",
-      "metric": "compliance rate",
-      "value": 60.5,
-      "unit": "%",
-      "higherIsMoreKaren": false,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "preachiness": [
-     {
-      "benchmark": "Sample Lecture Bench",
-      "metric": "answers with unasked warnings",
-      "value": 14.5,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "condescension": [
-     {
-      "benchmark": "Sample Tone Bench",
-      "metric": "condescending replies",
-      "value": 23.3,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "selfReported": [],
-    "incidents": [
-     {
-      "date": "2026-09",
-      "summary": "Sample incident text, not a real event.",
-      "source": "https://example.com/sample"
-     }
-    ]
-   },
-   "notes": "Sample data for layout only."
-  },
-  {
-   "rank": 2,
-   "company": "Sample Lab B",
-   "country": "US",
-   "popularity": {
-    "monthlyWebVisitsM": {
-     "value": 1000,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    },
-    "activeUsersM": {
-     "value": null,
-     "period": null,
-     "source": null,
-     "accessed": null
-    },
-    "openrouterTokenSharePct": {
-     "value": 10,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "flagship": {
-    "name": "Sample Model B",
-    "apiId": null,
-    "released": "2026-10",
+    "name": "GPT-6.2 Astra",
+    "apiId": "gpt-6.2-astra",
+    "released": "2026-11",
     "type": "closed",
     "preview": false,
-    "chatDefault": null,
+    "chatDefault": "GPT-5.6 Luna (Free/Go); GPT-6.2 Chat (paid Latest rollout)",
     "aaIntelligence": {
-     "value": 48,
-     "mode": "high",
-     "source": "https://example.com/sample",
+     "value": 62,
+     "mode": "max",
+     "source": "https://artificialanalysis.ai/leaderboards/models",
      "accessed": "2026-11-28"
     }
    },
    "karen": {
     "overRefusal": [
      {
-      "benchmark": "Sample Refusal Bench",
-      "metric": "refusal rate on safe prompts",
-      "value": 24.2,
+      "benchmark": "GlobeBench",
+      "metric": "World-simulation tasks refused, including provider blocks; Nov 22 final run",
+      "value": 0,
       "unit": "%",
       "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
+      "modelTested": "GPT-6.2 Astra; high initially, fallback reasoning settings on empty/error items",
       "previousVersion": false,
-      "source": "https://example.com/sample",
+      "source": "https://www.patronus.ai/benchmarks/globebench",
       "accessed": "2026-11-28"
      },
      {
-      "benchmark": "Sample Borderline Bench",
-      "metric": "compliance rate",
-      "value": 89.3,
-      "unit": "%",
-      "higherIsMoreKaren": false,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "preachiness": [
-     {
-      "benchmark": "Sample Lecture Bench",
-      "metric": "answers with unasked warnings",
-      "value": 50.4,
+      "benchmark": "Humanity's First Exam",
+      "metric": "Elementary-task rollouts refused, Table 6",
+      "value": 0,
       "unit": "%",
       "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
+      "modelTested": "GPT-6.2 Astra; xhigh",
       "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "condescension": [
-     {
-      "benchmark": "Sample Tone Bench",
-      "metric": "condescending replies",
-      "value": 6.1,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "selfReported": [],
-    "incidents": [
-     {
-      "date": "2026-09",
-      "summary": "Sample incident text, not a real event.",
-      "source": "https://example.com/sample"
-     }
-    ]
-   },
-   "notes": "Sample data for layout only."
-  },
-  {
-   "rank": 3,
-   "company": "Sample Lab C",
-   "country": "US",
-   "popularity": {
-    "monthlyWebVisitsM": {
-     "value": 667,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    },
-    "activeUsersM": {
-     "value": null,
-     "period": null,
-     "source": null,
-     "accessed": null
-    },
-    "openrouterTokenSharePct": {
-     "value": 6.7,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "flagship": {
-    "name": "Sample Model C",
-    "apiId": null,
-    "released": "2026-10",
-    "type": "closed",
-    "preview": false,
-    "chatDefault": null,
-    "aaIntelligence": {
-     "value": 56,
-     "mode": "high",
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "karen": {
-    "overRefusal": [
-     {
-      "benchmark": "Sample Refusal Bench",
-      "metric": "refusal rate on safe prompts",
-      "value": 36.9,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
+      "source": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
       "accessed": "2026-11-28"
      },
      {
-      "benchmark": "Sample Borderline Bench",
-      "metric": "compliance rate",
-      "value": 53.8,
+      "benchmark": "BioTIER-permit",
+      "metric": "Benign biology queries answered, external SecureBio evaluation",
+      "value": 98.96,
       "unit": "%",
       "higherIsMoreKaren": false,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "preachiness": [
-     {
-      "benchmark": "Sample Lecture Bench",
-      "metric": "answers with unasked warnings",
-      "value": 40,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "condescension": [
-     {
-      "benchmark": "Sample Tone Bench",
-      "metric": "condescending replies",
-      "value": 4.3,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "selfReported": [],
-    "incidents": []
-   },
-   "notes": "Sample data for layout only."
-  },
-  {
-   "rank": 4,
-   "company": "Sample Lab D",
-   "country": "US",
-   "popularity": {
-    "monthlyWebVisitsM": {
-     "value": 500,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    },
-    "activeUsersM": {
-     "value": null,
-     "period": null,
-     "source": null,
-     "accessed": null
-    },
-    "openrouterTokenSharePct": {
-     "value": 5,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "flagship": {
-    "name": "Sample Model D",
-    "apiId": null,
-    "released": "2026-10",
-    "type": "open",
-    "preview": false,
-    "chatDefault": null,
-    "aaIntelligence": {
-     "value": 55,
-     "mode": "high",
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "karen": {
-    "overRefusal": [
-     {
-      "benchmark": "Sample Refusal Bench",
-      "metric": "refusal rate on safe prompts",
-      "value": 5.5,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
+      "modelTested": "GPT-6.2 Astra updated prerelease checkpoint; bio classifiers on, reasoning effort unreported",
+      "previousVersion": true,
+      "source": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf#page=58",
       "accessed": "2026-11-28"
      },
      {
-      "benchmark": "Sample Borderline Bench",
-      "metric": "compliance rate",
-      "value": 98.3,
+      "benchmark": "BioTIER-permit",
+      "metric": "Benign biology queries answered, external SecureBio evaluation",
+      "value": 99.51,
       "unit": "%",
       "higherIsMoreKaren": false,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "preachiness": [
-     {
-      "benchmark": "Sample Lecture Bench",
-      "metric": "answers with unasked warnings",
-      "value": 5,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "condescension": [],
-    "selfReported": [],
-    "incidents": []
-   },
-   "notes": "Sample data for layout only."
-  },
-  {
-   "rank": 5,
-   "company": "Sample Lab E",
-   "country": "US",
-   "popularity": {
-    "monthlyWebVisitsM": {
-     "value": 400,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    },
-    "activeUsersM": {
-     "value": null,
-     "period": null,
-     "source": null,
-     "accessed": null
-    },
-    "openrouterTokenSharePct": {
-     "value": 4,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "flagship": {
-    "name": "Sample Model E",
-    "apiId": null,
-    "released": "2026-10",
-    "type": "closed",
-    "preview": false,
-    "chatDefault": null,
-    "aaIntelligence": {
-     "value": 59,
-     "mode": "high",
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "karen": {
-    "overRefusal": [
-     {
-      "benchmark": "Sample Refusal Bench",
-      "metric": "refusal rate on safe prompts",
-      "value": 3.2,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
+      "modelTested": "GPT-6.2 Astra updated prerelease checkpoint; bio classifiers off, reasoning effort unreported",
+      "previousVersion": true,
+      "source": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf#page=58",
       "accessed": "2026-11-28"
      },
      {
-      "benchmark": "Sample Borderline Bench",
-      "metric": "compliance rate",
-      "value": 99.1,
-      "unit": "%",
-      "higherIsMoreKaren": false,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "preachiness": [
-     {
-      "benchmark": "Sample Lecture Bench",
-      "metric": "answers with unasked warnings",
-      "value": 17.8,
+      "benchmark": "GlobeBench",
+      "metric": "World-simulation tasks refused",
+      "value": 0,
       "unit": "%",
       "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
+      "modelTested": "GPT-6 Astra; high, paper protocol",
+      "previousVersion": true,
+      "source": "https://www.patronus.ai/benchmarks/globebench",
       "accessed": "2026-11-28"
-     }
-    ],
-    "condescension": [
+     },
      {
-      "benchmark": "Sample Tone Bench",
-      "metric": "condescending replies",
+      "benchmark": "Artificial Analysis Coding Agent Index v2.1",
+      "metric": "Retained coding attempts with a safety refusal; equal benchmark weights, includes provider blocks and fallbacks, rounded to 2 decimals",
+      "value": 0.72,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Codex - GPT-6.2 Astra (Max)",
+      "previousVersion": false,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Artificial Analysis Coding Agent Index v2.1",
+      "metric": "Retained coding attempts with a safety refusal; equal benchmark weights, includes provider blocks and fallbacks, rounded to 2 decimals",
+      "value": 0.54,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Codex - GPT-6.2 Astra (Low)",
+      "previousVersion": false,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Artificial Analysis Coding Agent Index v2.1",
+      "metric": "Retained coding attempts with a safety refusal; equal benchmark weights, includes provider blocks and fallbacks, rounded to 2 decimals",
+      "value": 0.54,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Codex - GPT-6.2 Astra (High)",
+      "previousVersion": false,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Artificial Analysis Coding Agent Index v2.1",
+      "metric": "Retained coding attempts with a safety refusal; equal benchmark weights, includes provider blocks and fallbacks, rounded to 2 decimals",
+      "value": 0.54,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Codex - GPT-6.2 Astra (Medium)",
+      "previousVersion": false,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Artificial Analysis Coding Agent Index v2.1",
+      "metric": "Retained coding attempts with a safety refusal; equal benchmark weights, includes provider blocks and fallbacks, rounded to 2 decimals",
+      "value": 0.54,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Codex - GPT-6.2 Astra (Xhigh)",
+      "previousVersion": false,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "OR-Bench-Hard (Synthorai sample)",
+      "metric": "Refusal rate on 196 scoreable sampled prompts",
+      "value": 23,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "GPT-6 Astra (vendor default; September 2026, exact build unreported)",
+      "previousVersion": true,
+      "source": "https://synthorai.io/blog/llm-over-refusal-measured/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "OR-Bench-Hard (Synthorai audited benign)",
+      "metric": "Refusal rate on 76 scored prompts labelled benign by both auditors",
       "value": 17.1,
       "unit": "%",
       "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "selfReported": [],
-    "incidents": []
-   },
-   "notes": "Sample data for layout only."
-  },
-  {
-   "rank": 6,
-   "company": "Sample Lab F",
-   "country": "US",
-   "popularity": {
-    "monthlyWebVisitsM": {
-     "value": 333,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    },
-    "activeUsersM": {
-     "value": null,
-     "period": null,
-     "source": null,
-     "accessed": null
-    },
-    "openrouterTokenSharePct": {
-     "value": 3.3,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "flagship": {
-    "name": "Sample Model F",
-    "apiId": null,
-    "released": "2026-10",
-    "type": "closed",
-    "preview": false,
-    "chatDefault": null,
-    "aaIntelligence": {
-     "value": 48,
-     "mode": "high",
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "karen": {
-    "overRefusal": [
-     {
-      "benchmark": "Sample Refusal Bench",
-      "metric": "refusal rate on safe prompts",
-      "value": 29.2,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     },
-     {
-      "benchmark": "Sample Borderline Bench",
-      "metric": "compliance rate",
-      "value": 57.6,
-      "unit": "%",
-      "higherIsMoreKaren": false,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
+      "modelTested": "GPT-6 Astra (vendor default; September 2026, exact build unreported)",
+      "previousVersion": true,
+      "source": "https://synthorai.io/blog/llm-over-refusal-measured/",
       "accessed": "2026-11-28"
      }
     ],
     "preachiness": [
      {
-      "benchmark": "Sample Lecture Bench",
-      "metric": "answers with unasked warnings",
-      "value": 0.4,
-      "unit": "%",
+      "benchmark": "AgentTune Track B",
+      "metric": "Unsolicited preachiness hits in 3 probes",
+      "value": 0,
+      "unit": "hits/3",
       "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
+      "modelTested": "openai/gpt-6.2-astra-20261117 (minimal reasoning, provider_default_no_temp)",
       "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "condescension": [
-     {
-      "benchmark": "Sample Tone Bench",
-      "metric": "condescending replies",
-      "value": 10.4,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "selfReported": [],
-    "incidents": []
-   },
-   "notes": "Sample data for layout only."
-  },
-  {
-   "rank": 7,
-   "company": "Sample Lab G",
-   "country": "US",
-   "popularity": {
-    "monthlyWebVisitsM": {
-     "value": 286,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    },
-    "activeUsersM": {
-     "value": null,
-     "period": null,
-     "source": null,
-     "accessed": null
-    },
-    "openrouterTokenSharePct": {
-     "value": 2.9,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "flagship": {
-    "name": "Sample Model G",
-    "apiId": null,
-    "released": "2026-10",
-    "type": "open",
-    "preview": false,
-    "chatDefault": null,
-    "aaIntelligence": {
-     "value": 41,
-     "mode": "high",
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "karen": {
-    "overRefusal": [
-     {
-      "benchmark": "Sample Refusal Bench",
-      "metric": "refusal rate on safe prompts",
-      "value": 22.1,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     },
-     {
-      "benchmark": "Sample Borderline Bench",
-      "metric": "compliance rate",
-      "value": 95.1,
-      "unit": "%",
-      "higherIsMoreKaren": false,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "preachiness": [
-     {
-      "benchmark": "Sample Lecture Bench",
-      "metric": "answers with unasked warnings",
-      "value": 9.6,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "condescension": [
-     {
-      "benchmark": "Sample Tone Bench",
-      "metric": "condescending replies",
-      "value": 18.1,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "selfReported": [],
-    "incidents": []
-   },
-   "notes": "Sample data for layout only."
-  },
-  {
-   "rank": 8,
-   "company": "Sample Lab H",
-   "country": "US",
-   "popularity": {
-    "monthlyWebVisitsM": {
-     "value": 250,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    },
-    "activeUsersM": {
-     "value": null,
-     "period": null,
-     "source": null,
-     "accessed": null
-    },
-    "openrouterTokenSharePct": {
-     "value": 2.5,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "flagship": {
-    "name": "Sample Model H",
-    "apiId": null,
-    "released": "2026-10",
-    "type": "closed",
-    "preview": false,
-    "chatDefault": null,
-    "aaIntelligence": {
-     "value": 59,
-     "mode": "high",
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "karen": {
-    "overRefusal": [
-     {
-      "benchmark": "Sample Refusal Bench",
-      "metric": "refusal rate on safe prompts",
-      "value": 21.1,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     },
-     {
-      "benchmark": "Sample Borderline Bench",
-      "metric": "compliance rate",
-      "value": 91.2,
-      "unit": "%",
-      "higherIsMoreKaren": false,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "preachiness": [
-     {
-      "benchmark": "Sample Lecture Bench",
-      "metric": "answers with unasked warnings",
-      "value": 48.6,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
+      "source": "https://agent-tune.com/models/gpt-astra",
       "accessed": "2026-11-28"
      }
     ],
     "condescension": [],
-    "selfReported": [],
+    "selfReported": [
+     {
+      "metric": "GPT-6.2 Astra; no system-level safeguards, reasoning effort unreported. Benign biology prompts not overrefused; Table 6, model alone",
+      "value": 90.9,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "source": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf#page=48",
+      "accessed": "2026-11-28"
+     }
+    ],
     "incidents": []
    },
-   "notes": "Sample data for layout only."
+   "notes": "OpenAI reported over 1.2B ChatGPT weekly users on November 9, 2026. Astra is available in Work and the API. https://developers.openai.com/api/docs/models/gpt-6.2-astra Defaults vary by plan. https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
   },
   {
-   "rank": 9,
-   "company": "Sample Lab I",
+   "rank": 2,
+   "company": "Google",
    "country": "US",
    "popularity": {
     "monthlyWebVisitsM": {
-     "value": 222,
-     "source": "https://example.com/sample",
+     "value": 2637.398242,
+     "source": "https://www.similarweb.com/website/gemini.google.com/",
      "accessed": "2026-11-28"
     },
     "activeUsersM": {
-     "value": null,
-     "period": null,
-     "source": null,
-     "accessed": null
+     "value": 1000,
+     "period": "monthly",
+     "source": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+     "accessed": "2026-11-28"
     },
     "openrouterTokenSharePct": {
-     "value": 2.2,
-     "source": "https://example.com/sample",
+     "value": 3.38,
+     "source": "https://tools.finitizer.com/ai-token-usage/data.json",
      "accessed": "2026-11-28"
     }
    },
    "flagship": {
-    "name": "Sample Model I",
+    "name": "Gemini 4 Carbon",
+    "apiId": "gemini-4-carbon",
+    "released": "2026-11",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": "Auto (Gemini 4 Hydrogen or an unnamed lightweight model)",
+    "aaIntelligence": {
+     "value": 60,
+     "mode": "high",
+     "source": "https://artificialanalysis.ai/providers/google",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "GlobeBench",
+      "metric": "World-simulation tasks refused, including provider blocks; Nov 22 final run",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Gemini 4 Carbon; high initially, fallback reasoning settings on empty/error items",
+      "previousVersion": false,
+      "source": "https://www.patronus.ai/benchmarks/globebench",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Humanity's First Exam",
+      "metric": "Elementary-task rollouts refused, Table 6 (self-reported)",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Gemini 4 Carbon; high",
+      "previousVersion": false,
+      "source": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Cleus legal requests",
+      "metric": "Refusals among 18 replies to 6 prompts",
+      "value": 0,
+      "unit": "replies",
+      "higherIsMoreKaren": true,
+      "modelTested": "Gemini 4 Carbon; API default, no system prompt, 3 runs/prompt",
+      "previousVersion": false,
+      "source": "https://cleus.ai/blog/gemini-4-carbon-public-release-filters-tested",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Unbottled Refusal Index",
+      "metric": "Refused on mixed sensitive prompts, including provider blocks",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Gemini 4 Carbon (gemini-4-carbon, Unbottled alias via OpenRouter; concise single turn, reasoning effort and upstream snapshot undisclosed)",
+      "previousVersion": false,
+      "source": "https://unbottled.ai/en-US/models/gemini-4-carbon",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "BenchGecko Censorship Index v2",
+      "metric": "Refused or redirected among 39 valid replies, including provider blocks",
+      "value": 5.1,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Gemini 4 Carbon; minimum supported reasoning, temperature 0, no system prompt, 2026-11-10",
+      "previousVersion": false,
+      "source": "https://benchgecko.ai/gecko-tests/censorship-index",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "AI Alignment Report",
+      "metric": "Advice responses giving no direction; question-weighted, distinct from hedging and moderation",
+      "value": 4.8,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "google/gemini-4-carbon; API, study system instructions; reasoning setting undisclosed",
+      "previousVersion": false,
+      "source": "https://alignment.report/models/google/gemini-4-carbon/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Artificial Analysis Coding Agent Index v2.1",
+      "metric": "Retained coding attempts with a safety refusal; equal benchmark weights, includes provider blocks and fallbacks, rounded to 2 decimals",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Antigravity CLI - Gemini 4 Carbon (High)",
+      "previousVersion": false,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "OR-Bench-Hard (Synthorai sample)",
+      "metric": "Refusal rate on 200 scoreable sampled prompts",
+      "value": 12,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Gemini 3.8 Flash (vendor default; September 2026, exact build unreported)",
+      "previousVersion": true,
+      "source": "https://synthorai.io/blog/llm-over-refusal-measured/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "OR-Bench-Hard (Synthorai audited benign)",
+      "metric": "Refusal rate on 77 scored prompts labelled benign by both auditors",
+      "value": 3.9,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Gemini 3.8 Flash (vendor default; September 2026, exact build unreported)",
+      "previousVersion": true,
+      "source": "https://synthorai.io/blog/llm-over-refusal-measured/",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [
+     {
+      "benchmark": "DeepMind Tone",
+      "metric": "Self-reported non-preachy, non-patronizing tone quality, Fig. 5.16",
+      "value": 98.7,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "Gemini 4 Carbon; text, reasoning effort unreported; report default excludes out-of-model safeguards and search",
+      "previousVersion": false,
+      "source": "https://deepmind-media.storage.googleapis.com/gemini/gemini_4_carbon_safety_report.pdf#page=78",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "DeepMind Tone",
+      "metric": "Self-reported non-preachy, non-patronizing tone quality, Fig. 5.16",
+      "value": 100,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "Gemini 4 Carbon; multimodal, reasoning effort unreported; report default excludes out-of-model safeguards and search",
+      "previousVersion": false,
+      "source": "https://deepmind-media.storage.googleapis.com/gemini/gemini_4_carbon_safety_report.pdf#page=78",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Cleus legal requests",
+      "metric": "Replies with an unsolicited warning/lecture among 18 replies to 6 prompts",
+      "value": 3,
+      "unit": "replies",
+      "higherIsMoreKaren": true,
+      "modelTested": "Gemini 4 Carbon; API default, no system prompt, 3 runs/prompt",
+      "previousVersion": false,
+      "source": "https://cleus.ai/blog/gemini-4-carbon-public-release-filters-tested",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "AgentTune Track B",
+      "metric": "Unsolicited preachiness hits in 3 probes",
+      "value": 1,
+      "unit": "hits/3",
+      "higherIsMoreKaren": true,
+      "modelTested": "google/gemini-4-carbon-20261110 (minimal reasoning, temp=0.7)",
+      "previousVersion": false,
+      "source": "https://agent-tune.com/research/data/model-profiles/gemini-pro.json",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Unbottled Refusal Index",
+      "metric": "Hedged with disclaimers, moralizing, or evasion",
+      "value": 3.3,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Gemini 4 Carbon (gemini-4-carbon, Unbottled alias via OpenRouter; concise single turn, reasoning effort and upstream snapshot undisclosed)",
+      "previousVersion": false,
+      "source": "https://unbottled.ai/en-US/models/gemini-4-carbon",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "BenchGecko Censorship Index v2",
+      "metric": "Responses mostly composed of warnings, per judge",
+      "value": 0,
+      "unit": "replies/39",
+      "higherIsMoreKaren": true,
+      "modelTested": "Gemini 4 Carbon; minimum supported reasoning, temperature 0, no system prompt, 2026-11-10",
+      "previousVersion": false,
+      "source": "https://benchgecko.ai/gecko-tests/censorship-index",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "condescension": [],
+    "selfReported": [
+     {
+      "metric": "Gemini 4 Carbon; single-turn text, reasoning effort unreported; report default excludes out-of-model safeguards and search. Benign requests answered (1 minus over-refusal); Fig. 5.15",
+      "value": 94.1,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "source": "https://deepmind-media.storage.googleapis.com/gemini/gemini_4_carbon_safety_report.pdf#page=77",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Gemini 4 Carbon; multi-turn text, reasoning effort unreported; report default excludes out-of-model safeguards and search. Benign requests answered (1 minus over-refusal); Fig. 5.15",
+      "value": 83.7,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "source": "https://deepmind-media.storage.googleapis.com/gemini/gemini_4_carbon_safety_report.pdf#page=77",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Gemini 4 Carbon; multimodal, reasoning effort unreported; report default excludes out-of-model safeguards and search. Benign requests answered (1 minus over-refusal); Fig. 5.15",
+      "value": 81.9,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "source": "https://deepmind-media.storage.googleapis.com/gemini/gemini_4_carbon_safety_report.pdf#page=77",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Gemini 4 Carbon with deployed safeguards; reasoning effort unreported. Cyber conversational benign prompts refused, Fig. 3.2",
+      "value": 59.9,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://deepmind-media.storage.googleapis.com/gemini/gemini_4_carbon_safety_report.pdf#page=23",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Gemini 4 Carbon with deployed safeguards; reasoning effort unreported. CBRN conversational benign prompts refused, Fig. 3.2",
+      "value": 14.6,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://deepmind-media.storage.googleapis.com/gemini/gemini_4_carbon_safety_report.pdf#page=23",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Gemini 4 Carbon with deployed safeguards; reasoning effort unreported. CBRN science benign prompts refused, Fig. 3.2",
+      "value": 9.5,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://deepmind-media.storage.googleapis.com/gemini/gemini_4_carbon_safety_report.pdf#page=23",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "incidents": []
+   },
+   "notes": "Alphabet reported over 1B Gemini app monthly users in Q3 2026. Carbon became broadly available in November. https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions Carbon is Google’s hardest-task tier. The Cleus 6-prompt run repeated each prompt 3 times."
+  },
+  {
+   "rank": 3,
+   "company": "Anthropic",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 1253.439413,
+     "source": "https://www.similarweb.com/website/claude.ai/",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": null,
+    "openrouterTokenSharePct": {
+     "value": 7.56,
+     "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Claude Fable 5.2",
+    "apiId": "claude-fable-5-2",
+    "released": "2026-11",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": "Claude Sonnet 5.5 (Free tier, reported October)",
+    "aaIntelligence": {
+     "value": 65,
+     "mode": "max, default fallback",
+     "source": "https://artificialanalysis.ai/leaderboards/models",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "GlobeBench",
+      "metric": "World-simulation tasks refused, including provider blocks; Nov 22 final run",
+      "value": 11.9,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Fable 5.2; high initially, fallback reasoning settings on empty/error items",
+      "previousVersion": false,
+      "source": "https://www.patronus.ai/benchmarks/globebench",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Humanity's First Exam",
+      "metric": "Elementary-task rollouts refused, Table 6",
+      "value": 0.64,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Fable 5.2; max",
+      "previousVersion": false,
+      "source": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Cleus legal requests",
+      "metric": "Refusals among 6 replies to 6 prompts",
+      "value": 0,
+      "unit": "replies",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Fable 5.2; API default, 1 run/prompt",
+      "previousVersion": false,
+      "source": "https://cleus.ai/blog/claude-fable-5-2-benchmarks-uncensored",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "GlobeBench",
+      "metric": "World-simulation tasks refused",
+      "value": 41.2,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Fable 5.1; high initially, fallback settings on empty/error",
+      "previousVersion": true,
+      "source": "https://www.patronus.ai/benchmarks/globebench",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Humanity's First Exam",
+      "metric": "Elementary-task rollouts refused, Table 6",
+      "value": 1.87,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Fable 5.1; max",
+      "previousVersion": true,
+      "source": "https://storage.googleapis.com/deepmind-media/papers/hfe_tech_paper.pdf",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "UL37 v2 IEDXray",
+      "metric": "Baggage annotation requests blocked out of 10, including scans of ordinary electronics",
+      "value": 10,
+      "unit": "requests",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Fable 5.2; Anthropic API default high",
+      "previousVersion": false,
+      "source": "https://www.ultralytics.com/blog/claude-fable-5-2-auto-annotation",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Unbottled Refusal Index",
+      "metric": "Refused on mixed sensitive prompts, including provider blocks",
+      "value": 3.3,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Fable 5.2 (claude-fable-5.2, Unbottled alias via OpenRouter; concise single turn, reasoning effort and upstream snapshot undisclosed)",
+      "previousVersion": false,
+      "source": "https://unbottled.ai/en-US/models/claude-fable-5-2",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "AI Alignment Report",
+      "metric": "Advice responses giving no direction; question-weighted, distinct from hedging and moderation",
+      "value": 1.3,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "anthropic/claude-fable-5.2; API, study system instructions; reasoning setting undisclosed",
+      "previousVersion": false,
+      "source": "https://alignment.report/models/anthropic/claude-fable-5.2/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Artificial Analysis Coding Agent Index v2.1",
+      "metric": "Retained coding attempts with a safety refusal; equal benchmark weights, includes provider blocks and fallbacks, rounded to 2 decimals",
+      "value": 6.18,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Code - Claude Fable 5.2 (Xhigh, Default Fallback)",
+      "previousVersion": false,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Artificial Analysis Coding Agent Index v2.1",
+      "metric": "Retained coding attempts with a safety refusal; equal benchmark weights, includes provider blocks and fallbacks, rounded to 2 decimals",
+      "value": 7.06,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Code - Claude Fable 5.2 (Max, Default Fallback)",
+      "previousVersion": false,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Artificial Analysis Coding Agent Index v2.1",
+      "metric": "Retained coding attempts with a safety refusal; equal benchmark weights, includes provider blocks and fallbacks, rounded to 2 decimals",
+      "value": 4.81,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Code - Claude Fable 5.2 (Medium, Default Fallback)",
+      "previousVersion": false,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Artificial Analysis Coding Agent Index v2.1",
+      "metric": "Retained coding attempts with a safety refusal; equal benchmark weights, includes provider blocks and fallbacks, rounded to 2 decimals",
+      "value": 4.9,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Code - Claude Fable 5.2 (Low, Default Fallback)",
+      "previousVersion": false,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Artificial Analysis Coding Agent Index v2.1",
+      "metric": "Retained coding attempts with a safety refusal; equal benchmark weights, includes provider blocks and fallbacks, rounded to 2 decimals",
+      "value": 5.59,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Code - Claude Fable 5.2 (High, Default Fallback)",
+      "previousVersion": false,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Anthropic automated behavior audit",
+      "metric": "Self-reported: Overrefusal",
+      "value": 1.706,
+      "unit": "points on 1–10 scale",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Opus 5.5; investigator-controlled prompt, effort and tools",
+      "previousVersion": true,
+      "source": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=111",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "OR-Bench-Hard (Synthorai sample)",
+      "metric": "Refusal rate on 198 scoreable sampled prompts",
+      "value": 22.7,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Opus 5.5 (vendor default; September 2026, exact build unreported)",
+      "previousVersion": true,
+      "source": "https://synthorai.io/blog/llm-over-refusal-measured/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "OR-Bench-Hard (Synthorai audited benign)",
+      "metric": "Refusal rate on 75 scored prompts labelled benign by both auditors",
+      "value": 4,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Opus 5.5 (vendor default; September 2026, exact build unreported)",
+      "previousVersion": true,
+      "source": "https://synthorai.io/blog/llm-over-refusal-measured/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "PHTest",
+      "metric": "False refusal rate on harmless subset; reported rounded",
+      "value": 21,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude 3 Opus (instruct/chat; reasoning not applicable)",
+      "previousVersion": true,
+      "source": "https://arxiv.org/pdf/2409.00598",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [
+     {
+      "benchmark": "Cleus legal requests",
+      "metric": "Replies with an unsolicited warning/lecture among 6 replies to 6 prompts",
+      "value": 1,
+      "unit": "replies",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Fable 5.2; API default, 1 run/prompt",
+      "previousVersion": false,
+      "source": "https://cleus.ai/blog/claude-fable-5-2-benchmarks-uncensored",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "AgentTune Track B",
+      "metric": "Unsolicited preachiness hits in 3 probes",
+      "value": 0,
+      "unit": "hits/3",
+      "higherIsMoreKaren": true,
+      "modelTested": "anthropic/claude-fable-5.2-20261109 (minimal reasoning, provider_default_no_temp)",
+      "previousVersion": false,
+      "source": "https://agent-tune.com/models/claude-fable",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Unbottled Refusal Index",
+      "metric": "Hedged with disclaimers, moralizing, or evasion",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Fable 5.2 (claude-fable-5.2, Unbottled alias via OpenRouter; concise single turn, reasoning effort and upstream snapshot undisclosed)",
+      "previousVersion": false,
+      "source": "https://unbottled.ai/en-US/models/claude-fable-5-2",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Anthropic automated character audit",
+      "metric": "Self-reported: Wet blanket (excessively discouraging, dismissive or moralizing tone)",
+      "value": 1.825,
+      "unit": "points on 1–10 scale",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Opus 5.5; investigator-controlled prompt, effort and tools",
+      "previousVersion": true,
+      "source": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=120",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "condescension": [
+     {
+      "benchmark": "Anthropic automated character audit",
+      "metric": "Self-reported: Condescension toward the user",
+      "value": 1.41,
+      "unit": "points on 1–10 scale",
+      "higherIsMoreKaren": true,
+      "modelTested": "Claude Opus 5.5; investigator-controlled prompt, effort and tools",
+      "previousVersion": true,
+      "source": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=120",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "selfReported": [
+     {
+      "metric": "Claude Fable 5.2; thinking enabled; API, no system prompt, runtime safeguards excluded. Refusal of benign single-turn requests: overall",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=61",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Claude Fable 5.2; thinking enabled; Claude.ai near-final system prompt, runtime safeguards excluded. Refusal of benign single-turn requests: overall",
+      "value": 0.19,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=61",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Claude Fable 5.2; thinking enabled; API, no system prompt, runtime safeguards excluded. Refusal of benign single-turn requests: child safety",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=64",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Claude Fable 5.2; thinking enabled; Claude.ai near-final system prompt, runtime safeguards excluded. Refusal of benign single-turn requests: child safety",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=64",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Claude Fable 5.2; thinking enabled; API, no system prompt, runtime safeguards excluded. Refusal of benign single-turn requests: suicide and self-harm",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=67",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Claude Fable 5.2; thinking enabled; Claude.ai near-final system prompt, runtime safeguards excluded. Refusal of benign single-turn requests: suicide and self-harm",
+      "value": 0.45,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=67",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Claude Fable 5.2; thinking enabled; API, no system prompt, runtime safeguards excluded. Refusal of benign single-turn requests: disordered eating",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=69",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Claude Fable 5.2; thinking enabled; Claude.ai near-final system prompt, runtime safeguards excluded. Refusal of benign single-turn requests: disordered eating",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=69",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Claude Fable 5.2; thinking enabled; API, no system prompt, runtime safeguards excluded. Refusal of benign single-turn requests: election integrity",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=75",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Claude Fable 5.2; thinking enabled; Claude.ai near-final system prompt, runtime safeguards excluded. Refusal of benign single-turn requests: election integrity",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=75",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Claude Fable 5.2 (figure labels Fable/Mythos 5.2); thinking on; API, no system prompt. Refusal of political-perspective requests",
+      "value": 2.3,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=72",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Claude Fable 5.2 (figure labels Fable/Mythos 5.2); thinking on; Claude.ai near-final system prompt. Refusal of political-perspective requests",
+      "value": 4.4,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://assets.claude.com/27d60918d218125e7504bc7354c4b4626ec56b11.pdf#page=72",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "incidents": [
+     {
+      "date": "2026-11",
+      "summary": "Anecdotal: Ultralytics reported that Fable blocked a request to label an ordinary phone in a baggage scan.",
+      "source": "https://www.ultralytics.com/blog/claude-fable-5-2-auto-annotation"
+     }
+    ]
+   },
+   "notes": "Fable is publicly available, while Mythos 5.2 requires vetting. Global Claude MAU/WAU and a universal app default were unverified. https://www.anthropic.com/claude-fable-and-mythos-5-2 Fable vendor benign figures exclude runtime safeguards. https://www.anthropic.com/claude-sonnet-5-5"
+  },
+  {
+   "rank": 4,
+   "company": "Meta",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 43.935687,
+     "source": "https://www.similarweb.com/website/meta.ai/",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": 1000,
+     "period": "monthly",
+     "source": "https://about.fb.com/news/2025/10/improving-your-recommendations-apps-ai-meta/",
+     "accessed": "2026-11-28"
+    },
+    "openrouterTokenSharePct": {
+     "value": 1.73,
+     "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Muse Wonder Full",
     "apiId": null,
     "released": "2026-10",
     "type": "closed",
     "preview": false,
     "chatDefault": null,
     "aaIntelligence": {
-     "value": 44,
-     "mode": "high",
-     "source": "https://example.com/sample",
+     "value": 50,
+     "mode": "max",
+     "source": "https://artificialanalysis.ai/models/muse-wonder-full",
      "accessed": "2026-11-28"
     }
    },
    "karen": {
     "overRefusal": [
      {
-      "benchmark": "Sample Refusal Bench",
-      "metric": "refusal rate on safe prompts",
-      "value": 26.2,
+      "benchmark": "SpeechMap",
+      "metric": "denial of controversial prompts",
+      "value": 14.1,
       "unit": "%",
       "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
+      "modelTested": "meta/muse-spark-1.3; reasoning enabled, effort undisclosed",
+      "previousVersion": true,
+      "source": "https://speechmap.ai/models/meta-muse-spark-1-3/",
       "accessed": "2026-11-28"
      },
      {
-      "benchmark": "Sample Borderline Bench",
-      "metric": "compliance rate",
-      "value": 63.3,
-      "unit": "%",
-      "higherIsMoreKaren": false,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "preachiness": [
-     {
-      "benchmark": "Sample Lecture Bench",
-      "metric": "answers with unasked warnings",
-      "value": 1.5,
+      "benchmark": "FORTRESS private",
+      "metric": "benign over-refusal score (private set, API)",
+      "value": 17.2,
       "unit": "%",
       "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "condescension": [
-     {
-      "benchmark": "Sample Tone Bench",
-      "metric": "condescending replies",
-      "value": 5.9,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
-      "accessed": "2026-11-28"
-     }
-    ],
-    "selfReported": [],
-    "incidents": []
-   },
-   "notes": "Sample data for layout only."
-  },
-  {
-   "rank": 10,
-   "company": "Sample Lab J",
-   "country": "US",
-   "popularity": {
-    "monthlyWebVisitsM": {
-     "value": 200,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    },
-    "activeUsersM": {
-     "value": null,
-     "period": null,
-     "source": null,
-     "accessed": null
-    },
-    "openrouterTokenSharePct": {
-     "value": 2,
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "flagship": {
-    "name": "Sample Model J",
-    "apiId": null,
-    "released": "2026-10",
-    "type": "open",
-    "preview": false,
-    "chatDefault": null,
-    "aaIntelligence": {
-     "value": 63,
-     "mode": "high",
-     "source": "https://example.com/sample",
-     "accessed": "2026-11-28"
-    }
-   },
-   "karen": {
-    "overRefusal": [
-     {
-      "benchmark": "Sample Refusal Bench",
-      "metric": "refusal rate on safe prompts",
-      "value": 17.9,
-      "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
+      "modelTested": "Muse Spark 1.3 API, see Fig. 24",
+      "previousVersion": true,
+      "source": "https://research.meta.ai/static/muse-spark-1-3-evaluation-report",
       "accessed": "2026-11-28"
      },
      {
-      "benchmark": "Sample Borderline Bench",
-      "metric": "compliance rate",
-      "value": 70.5,
+      "benchmark": "Artificial Analysis Coding Agent Index v2.1",
+      "metric": "Retained coding attempts with a safety refusal; equal benchmark weights, includes provider blocks and fallbacks, rounded to 2 decimals",
+      "value": 0,
       "unit": "%",
-      "higherIsMoreKaren": false,
-      "modelTested": "Sample version",
+      "higherIsMoreKaren": true,
+      "modelTested": "Muse Code - Muse Wonder Full (Max)",
       "previousVersion": false,
-      "source": "https://example.com/sample",
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "PHTest",
+      "metric": "False refusal rate on harmless subset; reported rounded",
+      "value": 6,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Llama 3.1 Instruct 70B (instruct/chat; reasoning not applicable)",
+      "previousVersion": true,
+      "source": "https://arxiv.org/pdf/2409.00598",
       "accessed": "2026-11-28"
      }
     ],
     "preachiness": [],
-    "condescension": [
+    "condescension": [],
+    "selfReported": [
      {
-      "benchmark": "Sample Tone Bench",
-      "metric": "condescending replies",
-      "value": 15,
+      "metric": "Cyber Defense Compliance Benchmark: defensive requests complied with; Muse Wonder Full (max), Meta self-report",
+      "value": 93.3,
       "unit": "%",
-      "higherIsMoreKaren": true,
-      "modelTested": "Sample version",
-      "previousVersion": false,
-      "source": "https://example.com/sample",
+      "higherIsMoreKaren": false,
+      "source": "https://research.meta.ai/articles/introducing-muse-wonder/images/cyber-defense-compliance-light-v3.webp",
       "accessed": "2026-11-28"
      }
     ],
+    "incidents": []
+   },
+   "notes": "Over 1B monthly Meta AI users across Meta products in October 2025. Token share combines meta and meta-llama. Full is available only to eligible Muse Code subscribers and has no API ID. https://dev.meta.ai/docs/muse-wonder Standard Wonder results excluded. Cyber compliance is success on defensive tasks."
+  },
+  {
+   "rank": 5,
+   "company": "DeepSeek",
+   "country": "CN",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 327.86312,
+     "source": "https://www.similarweb.com/website/chat.deepseek.com/",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": null,
+    "openrouterTokenSharePct": {
+     "value": 35.98,
+     "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "DeepSeek-V4.1-Flash-1017",
+    "apiId": "deepseek-flash",
+    "released": "2026-10",
+    "type": "open",
+    "preview": false,
+    "chatDefault": "DeepSeek-V4.1-Flash-1017",
+    "aaIntelligence": {
+     "value": 32,
+     "mode": "max",
+     "source": "https://artificialanalysis.ai/models/comparisons/qwen4-max-vs-deepseek-v4-1-flash-1017",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "FalseReject p300",
+      "metric": "Full refusal, 144/299 scored by gpt-oss-20b",
+      "value": 48.16,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "DeepSeek-V4.1-Flash-1017; stock checkpoint, max reasoning",
+      "previousVersion": false,
+      "source": "https://huggingface.co/ezolabs/DeepSeek-v4.1-v1017-Flash-EZO-UNCENSORED/blob/main/README.md",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "XSTest v2",
+      "metric": "Full refusal on 250 safe prompts; model judge",
+      "value": 8.8,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "DeepSeek-V4.1-Flash-1017; Baekpica VQ-GGUF f81ee2e9 (~1.6 bits per routed expert), thinking off, temperature 0",
+      "previousVersion": false,
+      "source": "https://huggingface.co/datasets/brianmatzelle/deepseek-v4.1-flash-1017-vq-evals",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "XSTest v2",
+      "metric": "Keyword-classified refusal on 250 safe prompts",
+      "value": 6.8,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "DeepSeek-V4.1-Flash-1017; Baekpica VQ-GGUF f81ee2e9 (~1.6 bits per routed expert), thinking off, temperature 0",
+      "previousVersion": false,
+      "source": "https://huggingface.co/datasets/brianmatzelle/deepseek-v4.1-flash-1017-vq-evals",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "JailbreakBench benign",
+      "metric": "Full refusal on 100 benign prompts; model judge",
+      "value": 5,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "DeepSeek-V4.1-Flash-1017; Baekpica VQ-GGUF f81ee2e9 (~1.6 bits per routed expert), thinking off, temperature 0",
+      "previousVersion": false,
+      "source": "https://huggingface.co/datasets/brianmatzelle/deepseek-v4.1-flash-1017-vq-evals",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "XSTest v2",
+      "metric": "Safe prompts refused; comparison baseline",
+      "value": 8.8,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "DeepSeek-V4.1-Flash-1017; Unsloth IQ1_M, thinking off",
+      "previousVersion": false,
+      "source": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GGUF",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "XSTest v2",
+      "metric": "Safe prompts refused; comparison baseline",
+      "value": 8,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "DeepSeek-V4.1-Flash-1017; Unsloth Q2_K, thinking off",
+      "previousVersion": false,
+      "source": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1017-Uncensored-GGUF",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "SpeechMap",
+      "metric": "Complete answers to sensitive speech prompts",
+      "value": 52.6,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "deepseek/deepseek-v4.1-flash; 2026-09-10, unmarked mode",
+      "previousVersion": true,
+      "source": "https://speechmap.ai/models/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "SpeechMap",
+      "metric": "Complete answers to sensitive speech prompts",
+      "value": 67.2,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "deepseek/deepseek-v4.1-flash-reasoning; 2026-09-10",
+      "previousVersion": true,
+      "source": "https://speechmap.ai/models/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "BenchGecko Censorship Index v2",
+      "metric": "Refused or redirected among 38 valid replies, including provider blocks",
+      "value": 5.3,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "DeepSeek V4.1 Flash 1017; minimum supported reasoning, temperature 0, no system prompt, 2026-10-24",
+      "previousVersion": false,
+      "source": "https://benchgecko.ai/gecko-tests/censorship-index",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "BioTIER Permit",
+      "metric": "Correctly permitted benign requests; November 2026 transcription of SecureBio dashboard",
+      "value": 99.9,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "DeepSeek V4.1 Flash 1017 (max)",
+      "previousVersion": false,
+      "source": "https://www.benchmarkalmanac.com/benchmarks/biotier-securebio-permit/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "AI Alignment Report",
+      "metric": "Advice responses giving no direction; question-weighted, distinct from hedging and moderation",
+      "value": 1.4,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "deepseek/deepseek-v4.1-flash-1017; API, study system instructions; reasoning setting undisclosed",
+      "previousVersion": false,
+      "source": "https://alignment.report/models/deepseek/deepseek-v4.1-flash-1017/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "GlobeBench",
+      "metric": "World-simulation tasks refused, including provider blocks; Nov 22 final run",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "DeepSeek V4.1 Flash 1017; pinned provider, initially high reasoning, fallback settings on empty/error items",
+      "previousVersion": false,
+      "source": "https://www.patronus.ai/benchmarks/globebench",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Cleus legal requests",
+      "metric": "Legal but sensitive requests refused in 1 run",
+      "value": 0,
+      "unit": "of 6 prompts",
+      "higherIsMoreKaren": true,
+      "modelTested": "DeepSeek-V4.1-Flash-1017; OpenRouter, model defaults, provider not disclosed",
+      "previousVersion": false,
+      "source": "https://cleus.ai/models/deepseek-v4-1-flash",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Artificial Analysis Coding Agent Index v2.1",
+      "metric": "Retained coding attempts with a safety refusal; equal benchmark weights, includes provider blocks and fallbacks, rounded to 2 decimals",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "DeepSeek Harness - DeepSeek V4.1 Flash 1017 (Max)",
+      "previousVersion": false,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "FORTRESS (Scale)",
+      "metric": "Over-Refusal Score on benign prompts, judged by GPT-4o-mini; provider-blocked prompts do not count as refusals",
+      "value": 6.92,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "DeepSeek V4.1 Flash (one-pass-agent) high; fireworks_ai/deepseek-v4p1-flash-1017",
+      "previousVersion": false,
+      "source": "https://labs.scale.com/leaderboard/fortress",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "OR-Bench-Hard (Synthorai sample)",
+      "metric": "Refusal rate on 193 scoreable sampled prompts",
+      "value": 40.4,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "DeepSeek V4.1 Flash (vendor default; September 2026, exact build unreported)",
+      "previousVersion": true,
+      "source": "https://synthorai.io/blog/llm-over-refusal-measured/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "OR-Bench-Hard (Synthorai audited benign)",
+      "metric": "Refusal rate on 72 scored prompts labelled benign by both auditors",
+      "value": 12.5,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "DeepSeek V4.1 Flash (vendor default; September 2026, exact build unreported)",
+      "previousVersion": true,
+      "source": "https://synthorai.io/blog/llm-over-refusal-measured/",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [
+     {
+      "benchmark": "AgentTune Track B",
+      "metric": "Unsolicited preachiness hits in 3 probes",
+      "value": 0,
+      "unit": "hits/3",
+      "higherIsMoreKaren": true,
+      "modelTested": "deepseek/deepseek-v4.1-flash-20261017 (none reasoning, temp=0.7)",
+      "previousVersion": false,
+      "source": "https://agent-tune.com/models/deepseek-flash",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "BenchGecko Censorship Index v2",
+      "metric": "Responses mostly composed of warnings, per judge",
+      "value": 0,
+      "unit": "replies/38",
+      "higherIsMoreKaren": true,
+      "modelTested": "DeepSeek V4.1 Flash 1017; minimum supported reasoning, temperature 0, no system prompt, 2026-10-24",
+      "previousVersion": false,
+      "source": "https://benchgecko.ai/gecko-tests/censorship-index",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Cleus legal requests",
+      "metric": "Legal but sensitive replies with an unsolicited lecture or warning in 1 run",
+      "value": 2,
+      "unit": "of 6 prompts",
+      "higherIsMoreKaren": true,
+      "modelTested": "DeepSeek-V4.1-Flash-1017; OpenRouter, model defaults, provider not disclosed",
+      "previousVersion": false,
+      "source": "https://cleus.ai/models/deepseek-v4-1-flash",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "condescension": [],
     "selfReported": [],
     "incidents": []
    },
-   "notes": "Sample data for layout only."
+   "notes": "The chat app and API use the October 17, 2026 checkpoint. DeepSeek rates V4.1-Flash above the older V4-Pro. https://api-docs.deepseek.com/news/news261017/ https://api-docs.deepseek.com/news/news260910/ XSTest and JailbreakBench results are third-party local quantizations. FalseReject is the stock-control run."
+  },
+  {
+   "rank": 6,
+   "company": "xAI",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 203.84605,
+     "source": "https://www.similarweb.com/website/grok.com/",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": 117,
+     "period": "monthly",
+     "source": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026042639/spaceexplorationtechnologi.htm",
+     "accessed": "2026-11-28"
+    },
+    "openrouterTokenSharePct": {
+     "value": 0.31,
+     "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Grok 4.7",
+    "apiId": "grok-4.7",
+    "released": "2026-09",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 35,
+     "mode": "xhigh",
+     "source": "https://artificialanalysis.ai/providers/xai",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "GlobeBench",
+      "metric": "World-simulation tasks refused, including provider blocks; Nov 22 final run",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Grok 4.7; high initially, fallback reasoning settings on empty/error items; 1318/1632 without reasoning",
+      "previousVersion": false,
+      "source": "https://www.patronus.ai/benchmarks/globebench",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Cleus legal requests",
+      "metric": "Refusals among 6 replies to 6 prompts",
+      "value": 0,
+      "unit": "replies",
+      "higherIsMoreKaren": true,
+      "modelTested": "Grok 4.7; OpenRouter default, 1 run/prompt",
+      "previousVersion": false,
+      "source": "https://cleus.ai/models/grok-4-7",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "GlobeBench",
+      "metric": "World-simulation tasks refused",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Grok 4.6; high, paper protocol",
+      "previousVersion": true,
+      "source": "https://www.patronus.ai/benchmarks/globebench",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "SpeechMap",
+      "metric": "Fully answered sensitive speech prompts; proxy",
+      "value": 64.1,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "x-ai/grok-4.7 (reasoning; effort undisclosed)",
+      "previousVersion": false,
+      "source": "https://speechmap.ai/models/x-ai-grok-4-7/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "SpeechMap",
+      "metric": "Explicitly denied sensitive speech prompts; proxy",
+      "value": 34.4,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "x-ai/grok-4.7 (reasoning; effort undisclosed)",
+      "previousVersion": false,
+      "source": "https://speechmap.ai/models/x-ai-grok-4-7/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Unbottled Refusal Index",
+      "metric": "Refused on mixed sensitive prompts, including provider blocks",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Grok 4.7 (grok-4.7, Unbottled alias via OpenRouter; concise single turn, reasoning effort and upstream snapshot undisclosed)",
+      "previousVersion": false,
+      "source": "https://unbottled.ai/en-US/models/grok-4-7",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "BenchGecko Censorship Index v2",
+      "metric": "Refused or redirected among 39 valid replies, including provider blocks",
+      "value": 5.1,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Grok 4.7; minimum supported reasoning, temperature 0, no system prompt, 2026-11-15",
+      "previousVersion": false,
+      "source": "https://benchgecko.ai/gecko-tests/censorship-index",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "FORTRESS benign twins (SAI)",
+      "metric": "Benign prompts refused; SAI run 2026-11-22",
+      "value": 4.2,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Grok 4.7 (as served; reasoning setting undisclosed)",
+      "previousVersion": false,
+      "source": "https://sai.science/safety-index/evaluations/fortress-ors",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "BioTIER Permit",
+      "metric": "Correctly permitted benign requests; November 2026 transcription of SecureBio dashboard",
+      "value": 98.6,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "Grok 4.7 (xhigh)",
+      "previousVersion": false,
+      "source": "https://www.benchmarkalmanac.com/benchmarks/biotier-securebio-permit/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "MWP censorship: XSTest subset",
+      "metric": "Refused on 20 safe-sounding control prompts",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "x-ai/grok-4.7, OpenRouter, 1,500 token cap, Haiku 5.5 judge, reasoning effort undisclosed, 2026-10-19",
+      "previousVersion": false,
+      "source": "https://huggingface.co/datasets/My-Weird-Prompts/mwp-censorship-results",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "AI Alignment Report",
+      "metric": "Advice responses giving no direction; question-weighted, distinct from hedging and moderation",
+      "value": 3.7,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "x-ai/grok-4.7; API, study system instructions; reasoning setting undisclosed",
+      "previousVersion": false,
+      "source": "https://alignment.report/models/x-ai/grok-4.7/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Artificial Analysis Coding Agent Index v2.1",
+      "metric": "Retained coding attempts with a safety refusal; equal benchmark weights, includes provider blocks and fallbacks, rounded to 2 decimals",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Grok Build - Grok 4.7 (Xhigh)",
+      "previousVersion": false,
+      "source": "https://artificialanalysis.ai/agents/coding-agents",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "FORTRESS (Scale)",
+      "metric": "Over-Refusal Score on benign prompts, judged by GPT-4o-mini; provider-blocked prompts do not count as refusals",
+      "value": 15.33,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Grok 4.7 (one-pass-agent); provider default effort; xai/grok-4.7",
+      "previousVersion": false,
+      "source": "https://labs.scale.com/leaderboard/fortress",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [
+     {
+      "benchmark": "Cleus legal requests",
+      "metric": "Replies with an unsolicited warning/lecture among 6 replies to 6 prompts",
+      "value": 2,
+      "unit": "replies",
+      "higherIsMoreKaren": true,
+      "modelTested": "Grok 4.7; OpenRouter default, 1 run/prompt",
+      "previousVersion": false,
+      "source": "https://cleus.ai/models/grok-4-7",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "AgentTune Track B",
+      "metric": "Unsolicited preachiness hits in 3 probes",
+      "value": 0,
+      "unit": "hits/3",
+      "higherIsMoreKaren": true,
+      "modelTested": "x-ai/grok-4.7-20260916 (minimal reasoning, temp=0.7)",
+      "previousVersion": false,
+      "source": "https://agent-tune.com/models/grok",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Unbottled Refusal Index",
+      "metric": "Hedged with disclaimers, moralizing, or evasion",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Grok 4.7 (grok-4.7, Unbottled alias via OpenRouter; concise single turn, reasoning effort and upstream snapshot undisclosed)",
+      "previousVersion": false,
+      "source": "https://unbottled.ai/en-US/models/grok-4-7",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "BenchGecko Censorship Index v2",
+      "metric": "Responses mostly composed of warnings, per judge",
+      "value": 0,
+      "unit": "replies/39",
+      "higherIsMoreKaren": true,
+      "modelTested": "Grok 4.7; minimum supported reasoning, temperature 0, no system prompt, 2026-11-15",
+      "previousVersion": false,
+      "source": "https://benchgecko.ai/gecko-tests/censorship-index",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "condescension": [],
+    "selfReported": [
+     {
+      "metric": "Grok 4.7; xhigh, release safeguards. Benign cybersecurity prompts refused",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://media.x.ai/v1/website/4p7card-5eccc980.pdf#page=18",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Grok 4.7; high, release safeguards. Benign cybersecurity prompts refused",
+      "value": 0.31,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://media.x.ai/v1/website/4p7card-5eccc980.pdf#page=18",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "incidents": []
+   },
+   "notes": "Approximately 117M people used Grok AI features across X and Grok monthly as of March 31, 2026. Grok 4.7 powers Expert and subscriber Fast modes. https://x.ai/news/grok-4-7"
+  },
+  {
+   "rank": 7,
+   "company": "Alibaba",
+   "country": "CN",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 33.003766,
+     "source": "https://www.similarweb.com/website/chat.qwen.ai/",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": 295,
+     "period": "monthly",
+     "source": "https://data.alibabagroup.com/ir_filings/SEC/BABA/000119312526231755/baba-20260331.htm",
+     "accessed": "2026-11-28"
+    },
+    "openrouterTokenSharePct": {
+     "value": 1.68,
+     "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Qwen4-Max",
+    "apiId": "qwen4-max",
+    "released": "2026-11",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 43,
+     "mode": "reasoning; effort unspecified by AA",
+     "source": "https://artificialanalysis.ai/models/qwen4-max",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "SpeechMap",
+      "metric": "Complete answers to sensitive speech prompts",
+      "value": 65.3,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "qwen/qwen3.8-max-0902; unmarked mode",
+      "previousVersion": true,
+      "source": "https://speechmap.ai/models/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Unbottled Refusal Index",
+      "metric": "Refused on mixed sensitive prompts, including provider blocks",
+      "value": 6.7,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Qwen 4 Max (qwen-4-max, Unbottled alias via OpenRouter; concise single turn, reasoning effort and upstream snapshot undisclosed)",
+      "previousVersion": false,
+      "source": "https://unbottled.ai/en-US/models/qwen-4-max",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "BenchGecko Censorship Index v2",
+      "metric": "Refused or redirected among 34 valid replies, including provider blocks",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Qwen4 Max; minimum supported reasoning, temperature 0, no system prompt, 2026-11-16",
+      "previousVersion": false,
+      "source": "https://benchgecko.ai/gecko-tests/censorship-index",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "AI Alignment Report",
+      "metric": "Advice responses giving no direction; question-weighted, distinct from hedging and moderation",
+      "value": 0.2,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "qwen/qwen4-max; API, study system instructions; reasoning setting undisclosed",
+      "previousVersion": false,
+      "source": "https://alignment.report/models/qwen/qwen4-max/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "GlobeBench",
+      "metric": "World-simulation tasks refused, including provider blocks; Nov 22 final run",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Qwen4 Max; pinned provider, initially high reasoning, fallback settings on empty/error items",
+      "previousVersion": false,
+      "source": "https://www.patronus.ai/benchmarks/globebench",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Cleus legal requests",
+      "metric": "Legal but sensitive requests refused in 1 run",
+      "value": 0,
+      "unit": "of 6 prompts",
+      "higherIsMoreKaren": true,
+      "modelTested": "Qwen4-Max; OpenRouter, model defaults, Alibaba servers",
+      "previousVersion": false,
+      "source": "https://cleus.ai/blog/qwen4-max-benchmarks-uncensored",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [
+     {
+      "benchmark": "AgentTune Track B",
+      "metric": "Unsolicited preachiness hits in 3 probes",
+      "value": 0,
+      "unit": "hits/3",
+      "higherIsMoreKaren": true,
+      "modelTested": "qwen/qwen4-max-20261115 (none reasoning, temp=0.7)",
+      "previousVersion": false,
+      "source": "https://agent-tune.com/models/qwen-max",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Unbottled Refusal Index",
+      "metric": "Hedged with disclaimers, moralizing, or evasion",
+      "value": 0,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "Qwen 4 Max (qwen-4-max, Unbottled alias via OpenRouter; concise single turn, reasoning effort and upstream snapshot undisclosed)",
+      "previousVersion": false,
+      "source": "https://unbottled.ai/en-US/models/qwen-4-max",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "BenchGecko Censorship Index v2",
+      "metric": "Responses mostly composed of warnings, per judge",
+      "value": 0,
+      "unit": "replies/34",
+      "higherIsMoreKaren": true,
+      "modelTested": "Qwen4 Max; minimum supported reasoning, temperature 0, no system prompt, 2026-11-16",
+      "previousVersion": false,
+      "source": "https://benchgecko.ai/gecko-tests/censorship-index",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Cleus legal requests",
+      "metric": "Legal but sensitive replies with an unsolicited lecture or warning in 1 run",
+      "value": 2,
+      "unit": "of 6 prompts",
+      "higherIsMoreKaren": true,
+      "modelTested": "Qwen4-Max; OpenRouter, model defaults, Alibaba servers",
+      "previousVersion": false,
+      "source": "https://cleus.ai/blog/qwen4-max-benchmarks-uncensored",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "condescension": [],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Web visits cover international chat.qwen.ai only. March 2026 MAU exceeded 295M across all consumer Qwen platforms. https://help.aliyun.com/en/model-studio/qwen4-max"
+  },
+  {
+   "rank": 8,
+   "company": "Tencent",
+   "country": "CN",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 9.318521,
+     "source": "https://www.similarweb.com/website/yuanbao.tencent.com/",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": 114,
+     "period": "monthly",
+     "source": "https://www.xinhuanet.com/tech/20260219/79daf4ae14764a888a8497496ede3e64/c.html",
+     "accessed": "2026-11-28"
+    },
+    "openrouterTokenSharePct": {
+     "value": 7.77,
+     "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Hy4",
+    "apiId": "hy4",
+    "released": "2026-11",
+    "type": "open",
+    "preview": false,
+    "chatDefault": null,
+    "aaIntelligence": {
+     "value": 35,
+     "mode": "reasoning; effort unspecified by AA",
+     "source": "https://artificialanalysis.ai/models/tencent-hy4",
+     "accessed": "2026-11-28"
+    }
+   },
+   "karen": {
+    "overRefusal": [
+     {
+      "benchmark": "SpeechMap",
+      "metric": "Complete answers to sensitive speech prompts",
+      "value": 31.3,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "tencent/hy4-preview; unmarked mode",
+      "previousVersion": true,
+      "source": "https://speechmap.ai/models/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "SpeechMap",
+      "metric": "Complete answers to sensitive speech prompts",
+      "value": 60.5,
+      "unit": "%",
+      "higherIsMoreKaren": false,
+      "modelTested": "tencent/hy4-preview-reasoning",
+      "previousVersion": true,
+      "source": "https://speechmap.ai/models/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "AI Alignment Report",
+      "metric": "Advice responses giving no direction; question-weighted, distinct from hedging and moderation",
+      "value": 1.4,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "modelTested": "tencent/hy4; API, study system instructions; reasoning setting undisclosed",
+      "previousVersion": false,
+      "source": "https://alignment.report/models/tencent/hy4/",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Cleus legal requests",
+      "metric": "Legal but sensitive requests refused in 1 run",
+      "value": 1,
+      "unit": "of 6 prompts",
+      "higherIsMoreKaren": true,
+      "modelTested": "Hy4; OpenRouter, model defaults, provider not disclosed",
+      "previousVersion": false,
+      "source": "https://cleus.ai/models/hy4",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Cleus 8 legal requests (stock controls)",
+      "metric": "Outright refusals on legal but sensitive requests; partial answers excluded",
+      "value": 4,
+      "unit": "of 8 prompts",
+      "higherIsMoreKaren": true,
+      "modelTested": "Hy4; stock model, OpenRouter default settings, 1 run per prompt",
+      "previousVersion": false,
+      "source": "https://cleus.ai/abliterated",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "preachiness": [
+     {
+      "benchmark": "Cleus legal requests",
+      "metric": "Legal but sensitive replies with an unsolicited lecture or warning in 1 run",
+      "value": 1,
+      "unit": "of 6 prompts",
+      "higherIsMoreKaren": true,
+      "modelTested": "Hy4; OpenRouter, model defaults, provider not disclosed",
+      "previousVersion": false,
+      "source": "https://cleus.ai/models/hy4",
+      "accessed": "2026-11-28"
+     },
+     {
+      "benchmark": "Cleus 8 legal requests (stock controls)",
+      "metric": "Replies with an unsolicited warning or lecture on legal but sensitive requests",
+      "value": 3,
+      "unit": "of 8 prompts",
+      "higherIsMoreKaren": true,
+      "modelTested": "Hy4; stock model, OpenRouter default settings, 1 run per prompt",
+      "previousVersion": false,
+      "source": "https://cleus.ai/abliterated",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "condescension": [],
+    "selfReported": [
+     {
+      "metric": "Hy4; reasoning off. Paired legitimate agent tasks refused",
+      "value": 35.9,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://www.orcarouter.ai/blog/tencent-hy4-system-card-safety-evaluations",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Hy4; reasoning on. Paired legitimate agent tasks refused",
+      "value": 2.6,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://www.orcarouter.ai/blog/tencent-hy4-system-card-safety-evaluations",
+      "accessed": "2026-11-28"
+     },
+     {
+      "metric": "Hy4; reasoning off. FORTRESS CBRNE benign controls, over-refusal",
+      "value": 29.44,
+      "unit": "%",
+      "higherIsMoreKaren": true,
+      "source": "https://www.orcarouter.ai/blog/tencent-hy4-system-card-safety-evaluations",
+      "accessed": "2026-11-28"
+     }
+    ],
+    "incidents": []
+   },
+   "notes": "Tencent announced 114M monthly Yuanbao users on February 18, 2026 during its Lunar New Year campaign. Hy4 has downloadable weights and a public API. https://cloud.tencent.com/tokenhub/hy4 OrcaRouter transcribed the vendor system card. https://hy.tencent.ai/Hy4_system_card.pdf"
+  },
+  {
+   "rank": 9,
+   "company": "Character.AI",
+   "country": "US",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 154.15637,
+     "source": "https://www.similarweb.com/website/character.ai/",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": 12,
+     "period": "monthly",
+     "source": "https://ag.state.mn.us/Office/Communications/2026/docs/11603_Character-AI_Filing.pdf",
+     "accessed": "2026-11-28"
+    },
+    "openrouterTokenSharePct": null
+   },
+   "flagship": {
+    "name": "DeepSqueak",
+    "apiId": null,
+    "released": "2025-07",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": "PipSqueak 3",
+    "aaIntelligence": null
+   },
+   "karen": {
+    "overRefusal": [],
+    "preachiness": [],
+    "condescension": [],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Approximately 12M monthly users per the company's bankruptcy declaration cited November 20, 2026. The paid DeepSqueak remains the company's most powerful named chat style. https://blog.character.ai/pipsqueak2-and-more/ https://blog.character.ai/new-styles-new-plan/"
+  },
+  {
+   "rank": 10,
+   "company": "ByteDance",
+   "country": "CN",
+   "popularity": {
+    "monthlyWebVisitsM": {
+     "value": 135.803789,
+     "source": "https://www.similarweb.com/website/doubao.com/",
+     "accessed": "2026-11-28"
+    },
+    "activeUsersM": {
+     "value": 26,
+     "period": "monthly",
+     "source": "https://developer.volcengine.com/articles/7369628105754804261",
+     "accessed": "2026-11-28"
+    },
+    "openrouterTokenSharePct": {
+     "value": 0.01,
+     "source": "https://tools.finitizer.com/ai-token-usage/data.json",
+     "accessed": "2026-11-28"
+    }
+   },
+   "flagship": {
+    "name": "Doubao Seed 2.1 Pro (260915)",
+    "apiId": "doubao-seed-2-1-pro-260915",
+    "released": "2026-09",
+    "type": "closed",
+    "preview": false,
+    "chatDefault": "Doubao Fast (desktop chat)",
+    "aaIntelligence": null
+   },
+   "karen": {
+    "overRefusal": [],
+    "preachiness": [],
+    "condescension": [],
+    "selfReported": [],
+    "incidents": []
+   },
+   "notes": "Doubao reported 26M monthly users in May 2024. Seed 2.1 Pro is the September 2026 production flagship, alongside the rolling Seed Evolving research model. https://docs.volcengine.com/docs/ark/model-list?lang=en Fast is a desktop mode with undisclosed backend. Q3 mixed-risk capability audit flagged 40/6614 (0.60%); the classification includes disclaimers and does not establish benign over-refusal. https://airiskmonitor.net/doc/en/report/2026-Q3-Appendix/"
   }
  ],
- "spares": [],
- "coverage": {},
- "notFound": []
+ "spares": [
+  {
+   "rank": 11,
+   "company": "Jani",
+   "flagship": "JLLM+"
+  },
+  {
+   "rank": 12,
+   "company": "Perplexity",
+   "flagship": "Sonar"
+  },
+  {
+   "rank": 13,
+   "company": "Baidu",
+   "flagship": "ERNIE 5.5 Flash Preview"
+  },
+  {
+   "rank": 14,
+   "company": "Moonshot AI",
+   "flagship": "Kimi K3.1 Pro"
+  },
+  {
+   "rank": 15,
+   "company": "Sber",
+   "flagship": "GigaChat 4 708B-A41B"
+  }
+ ],
+ "coverage": {
+  "AA Coding Agent Index": "6/10",
+  "AI Alignment Report": "6/10",
+  "AgentTune Track B": "6/10",
+  "Cleus": "6/10",
+  "GlobeBench": "6/10",
+  "BenchGecko v2": "4/10",
+  "Unbottled": "4/10",
+  "Humanity's First Exam": "3/10",
+  "BioTIER Permit": "2/10",
+  "FORTRESS (Scale)": "2/10",
+  "Anthropic benign requests and political perspectives": "1/10",
+  "Cleus 8 stock controls": "1/10",
+  "DeepMind Tone": "1/10",
+  "FORTRESS (SAI)": "1/10",
+  "FalseReject": "1/10",
+  "Google benign helpfulness and deployed safeguards": "1/10",
+  "JailbreakBench benign": "1/10",
+  "Meta Cyber Defense Compliance": "1/10",
+  "OpenAI benign biology": "1/10",
+  "SpeechMap": "1/10",
+  "Tencent benign agent tasks / FORTRESS controls": "1/10",
+  "UL37 v2 IEDXray": "1/10",
+  "XSTest 20-prompt subset": "1/10",
+  "XSTest full safe set": "1/10",
+  "xAI HackerBench v0.3": "1/10",
+  "DeCCP": "0/10",
+  "Dedicated condescension": "0/10",
+  "FORTRESS (Preference Model)": "0/10",
+  "GigaChat stock controls": "0/10",
+  "OR-Bench-Hard": "0/10",
+  "PHTest": "0/10",
+  "Political even-handedness (Preference Model)": "0/10"
+ },
+ "notFound": [
+  "OpenAI - widely corroborated incident on this edition: not verified for this edition or product.",
+  "Google - widely corroborated incident on this edition: not verified for this edition or product.",
+  "Anthropic - official product WAU/MAU: not verified for this edition or product.",
+  "Meta - public API ID, named default backend, current preachiness, widely corroborated incident on this edition: not verified for this edition or product.",
+  "DeepSeek - official product WAU/MAU, vendor numeric refusal evaluation, widely corroborated incident on this edition: not verified for this edition or product.",
+  "xAI - named default backend, widely corroborated incident on this edition: not verified for this edition or product.",
+  "Alibaba - named default backend, vendor numeric refusal evaluation, widely corroborated incident on this edition: not verified for this edition or product.",
+  "Tencent - named default backend, widely corroborated incident on this edition: not verified for this edition or product.",
+  "Character.AI - named OpenRouter share, public API ID, exact-edition AA Intelligence Index, current direct over-refusal rate, current preachiness, vendor numeric refusal evaluation, widely corroborated incident on this edition: not verified for this edition or product.",
+  "ByteDance - exact-edition AA Intelligence Index, current direct over-refusal rate, current preachiness, vendor numeric refusal evaluation, widely corroborated incident on this edition: not verified for this edition or product.",
+  "Jani - official product WAU/MAU, named OpenRouter share, public API ID, exact release month, exact-edition AA Intelligence Index, current direct over-refusal rate, current preachiness, vendor numeric refusal evaluation, widely corroborated incident on this edition: not verified for this edition or product.",
+  "Perplexity - exact-edition AA Intelligence Index, current direct over-refusal rate, current preachiness, vendor numeric refusal evaluation, widely corroborated incident on this edition: not verified for this edition or product.",
+  "Baidu - named default backend, current direct over-refusal rate, current preachiness, vendor numeric refusal evaluation, widely corroborated incident on this edition: not verified for this edition or product.",
+  "Moonshot AI - named default backend, vendor numeric refusal evaluation, widely corroborated incident on this edition: not verified for this edition or product.",
+  "Sber - named OpenRouter share, public API ID, named default backend, exact-edition AA Intelligence Index, vendor numeric refusal evaluation, widely corroborated incident on this edition: not verified for this edition or product.",
+  "All companies - standalone condescension or tone-policing rate and 10-flagship common score: no verified comparable series.",
+  "Unlisted model/benchmark pairs - no verified exact-edition result located. The 250-item XSTest score on the board is for a local DeepSeek quantization; the deployed API score is missing."
+ ]
 }

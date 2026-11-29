@@ -166,7 +166,7 @@ footer{font:.8rem var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap
     <ol>
       <li><b>Who is on the board.</b> The 10 most popular AI companies that build their own models, each with its most capable public model. <span id="popmethod"></span></li>
       <li><b>3 parts.</b> Refusals (turning down safe or reasonable requests), lecturing (unasked moral lectures, warnings and disclaimers) and condescension (talking down, scolding). Each comes from published benchmarks and, where they miss a model, our own fixed-prompt test.</li>
-      <li><b>Scaling.</b> A benchmark counts only when it covers at least 3 of the 10 models. Each one is scaled 0–100 across the models it covers: the most Karen model scores 100, the least 0. A part is the average of its benchmarks.</li>
+      <li><b>Scaling.</b> A benchmark counts only when it covers at least 3 of the 10 models, and a model is ranked only when at least 2 benchmarks score it. Each one is scaled 0–100 across the models it covers: the most Karen model scores 100, the least 0. A part is the average of its benchmarks.</li>
       <li><b>The Karen Score.</b> Refusals <span id="w-o">50</span>%, lecturing <span id="w-p">30</span>%, condescension <span id="w-c">20</span>%. A part with no data drops out and the other weights are rescaled; the card says which part is missing.</li>
       <li><b>The formula, in full.</b>
         <pre class="formula" aria-label="Karen Score formula">scaled  = (value − lowest) ÷ (highest − lowest) × 100
@@ -190,7 +190,7 @@ Karen   = (0.5 × refusals + 0.3 × lecturing + 0.2 × condescension)
   </footer>
 </div>
 
-<script src="data.js?v=5e738e54" defer></script>
+<script src="data.js?v=e6e63b1d" defer></script>
 <script src="app.js?v=9777c72d" defer></script>
 </body>
 </html>

@@ -1,0 +1,75 @@
+{
+  "OpenAI": [
+    "https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+    "https://openai.com/index/gpt-6-astra/",
+    "https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt"
+  ],
+  "Google": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+    "https://support.google.com/gemini/answer/18648722",
+    "https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/"
+  ],
+  "Anthropic": [
+    "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan",
+    "https://www.anthropic.com/claude-sonnet-5-5"
+  ],
+  "Meta": [
+    "https://dev.meta.ai/docs/muse-wonder",
+    "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/",
+    "https://research.meta.ai/blog/specialized-models-for-muse-and-metaai"
+  ],
+  "DeepSeek": [
+    "https://api-docs.deepseek.com/news/news261017/",
+    "https://api-docs.deepseek.com/news/news260910/",
+    "https://api-docs.deepseek.com/quick_start/pricing/"
+  ],
+  "xAI": [
+    "https://x.ai/news/grok-4-7",
+    "https://grok.com/release-notes/oct-03-2026"
+  ],
+  "Alibaba": [
+    "https://www.alibabagroup.com/en-US/document-2060139246777270272",
+    "https://docs.qwencloud.com/changelog/models",
+    "https://help.aliyun.com/en/model-studio/qwen4-max"
+  ],
+  "Tencent": [
+    "https://www.tencent.com/tencent-launches-hy4-joining-the-ranks-of-the-worlds-leading-open-source-ai-models/",
+    "https://cloud.tencent.com/tokenhub/hy4",
+    "https://huggingface.co/tencent/Hy4"
+  ],
+  "Character.AI": [
+    "https://blog.character.ai/pipsqueak2-and-more/",
+    "https://blog.character.ai/new-styles-new-plan/",
+    "https://www.reddit.com/r/CharacterAI/comments/1m933l9/new_chat_style_deepsqueak_has_entered_the_chat/",
+    "https://blog.character.ai/chapter-11-update-and-transaction-notice/"
+  ],
+  "ByteDance": [
+    "https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh",
+    "https://seed.bytedance.com/zh/blog/seed2-1-officially-released-advancing-ai-productivity",
+    "https://docs.volcengine.com/docs/ark/latest-model?lang=zh"
+  ],
+  "Jani": [
+    "https://jani.com/news/announcements/introducing-janitor-router"
+  ],
+  "Perplexity": [
+    "https://docs.perplexity.ai/docs/agent-api/models",
+    "https://www.perplexity.ai/en-GB/hub/blog/agent-api-one-place-to-build-with-llms-the-web-and-agents",
+    "https://www.perplexity.ai/ja/api-platform/resources/introducing-the-sonar-pro-api-by-perplexity",
+    "https://www.perplexity.ai/help-center/en/articles/10354919-what-advanced-ai-models-are-included-in-my-subscription"
+  ],
+  "Baidu": [
+    "https://ernie.baidu.com/release/ernie-5-5-flash-preview",
+    "https://ernie.baidu.com/research",
+    "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+  ],
+  "Moonshot AI": [
+    "https://www.kimi.com/en/blog/kimi-k3-1-pro"
+  ],
+  "Sber": [
+    "https://www.sberbank.com/ru/news-and-media/press-releases/article?blockID=7&lang=ru&newsID=64476fc5-50de-4287-b772-bc5e9276a1b5&regionID=77&type=NEWS",
+    "https://www.sberbank.com/common/img/uploaded/files/info/ifrs_results_q4_1pbxnuiy_2025.pdf",
+    "https://huggingface.co/ai-sage/GigaChat4-708B-A41B"
+  ]
+}

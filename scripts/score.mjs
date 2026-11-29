@@ -6,6 +6,8 @@ export const WEIGHTS = { overRefusal: 0.5, preachiness: 0.3, condescension: 0.2 
 export const PARTS = Object.keys(WEIGHTS);
 /** A benchmark counts toward the score only when it covers at least this many of the models on the board. */
 export const MIN_COVERAGE = 3;
+/** A model gets a Karen Score only when at least this many benchmarks score it; 1 benchmark alone is too thin to rank. */
+export const MIN_BENCHMARKS = 2;
 
 /** Plain-words label for a Karen Score (0 to 100). */
 export function label(score) {
@@ -78,7 +80,7 @@ export function scoreAll(companies, ownTest) {
     }
     const have = PARTS.filter(p => parts[p] != null);
     const w = have.reduce((s, p) => s + WEIGHTS[p], 0);
-    const score = have.length ? Math.round(have.reduce((s, p) => s + parts[p] * WEIGHTS[p], 0) / w) : null;
+    const score = have.length && calc.length >= MIN_BENCHMARKS ? Math.round(have.reduce((s, p) => s + parts[p] * WEIGHTS[p], 0) / w) : null;
     // weights actually applied after rescaling (sum to 1 over the parts that have data)
     const applied = Object.fromEntries(have.map(p => [p, Math.round(WEIGHTS[p] / w * 1000) / 1000]));
     return { company: c.company, score, label: label(score), parts, used, missing: PARTS.filter(p => parts[p] == null), calc, applied };
