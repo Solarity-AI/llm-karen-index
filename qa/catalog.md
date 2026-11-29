@@ -24,6 +24,10 @@
 - T-6 (S-5): Upgrade model.html?m=nope with a 10-model directory, show benchmark progress on unscored model heroes, and add a 10-model quick switcher plus rich prev/next cards
 - QA-11 (S-5, feature): model.js sets a descriptive not-found document.title and renders links to all 10 models inside #model on ?m=nope
 - QA-12 (S-5, feature): model.js shows benchmark progress on unscored models (?m=meta, ?m=character-ai) and renders modelSwitcher plus rich .mnav-card links
+- S-6 (F-1, Common): Visitors see part breakdowns on the Top 3 podium, clear open/close toggle affordances and full-width open layout on model cards, and honest unranked labels instead of #08-#10
+- T-7 (S-6): Add podium part mini-bars and breakdown cue, explicit open/close disclosure labels and full-width open card grid layout, and unranked rank markers
+- QA-13 (S-6, feature): Podium cards include part breakdown bars (.pod-parts) and Full breakdown cue, and model cards render both .more-closed and .more-open toggle cues with full-span open layout
+- QA-14 (S-6, feature): Unranked models render — in the leaderboard .rank cell instead of 08/09/10 and omit misleading ordinal prefixes on model cards
 
 ## Runs
 
@@ -41,5 +45,7 @@
 | QA-8 | fail (expected) | pass | T-4 (#18) |
 | QA-9 | fail (expected) | pass | T-5 (#20) |
 | QA-10 | fail (expected) | pass | T-5 (#20) |
-| QA-11 | fail (expected) | pass | T-6 |
-| QA-12 | fail (expected) | pass | T-6 |
+| QA-11 | fail (expected) | pass | T-6 (#22) |
+| QA-12 | fail (expected) | pass | T-6 (#22) |
+| QA-13 | fail (expected) | pass | T-7 |
+| QA-14 | fail (expected) | pass | T-7 |

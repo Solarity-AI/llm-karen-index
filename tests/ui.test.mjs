@@ -224,6 +224,50 @@ test("QA-12: model.html shows benchmark progress on unscored models and renders 
   assert.match(anth.els.model.innerHTML, /Next model[\s\S]*Hy4/);
 });
 
+const runIndexPage = (search = "") => {
+  const { BOARD, SAMPLE, ASOF, METHOD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const els = {};
+  const ths = ["score", "overRefusal", "preachiness", "condescension", "pop", "aa"].map(k => ({
+    dataset: { sort: k },
+    attrs: { "aria-sort": k === "score" ? "descending" : "none" },
+    setAttribute(name, val) { this.attrs[name] = val; },
+    btn: { textContent: k, parentElement: null, addEventListener() {} },
+  }));
+  ths.forEach(t => { t.btn.parentElement = t; });
+  const ctx = {
+    BOARD, SAMPLE, ASOF, METHOD, WEIGHTS, MIN_BENCHMARKS,
+    location: { search, pathname: "/", hash: "" },
+    history: { replaceState() {} },
+    URLSearchParams,
+    document: {
+      getElementById: id => els[id] || (els[id] = {}),
+      querySelectorAll: sel => sel === "th[data-sort]" ? ths : sel === "th[data-sort] button" ? ths.map(t => t.btn) : [],
+    },
+  };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + "\n" + read("app.js"), ctx);
+  return { els, BOARD };
+};
+
+test("QA-13: podium includes part breakdown bars and cards show explicit open/close disclosure cues with full-span open layout", () => {
+  const { els } = runIndexPage();
+  assert.match(els.podium.innerHTML, /\bpod-parts\b/, "podium cards should render part breakdown mini-bars");
+  assert.match(els.podium.innerHTML, /Full breakdown/, "podium cards should display a clear link cue");
+  assert.match(els.cards.innerHTML, /class="more-closed"/, "cards must include closed disclosure label");
+  assert.match(els.cards.innerHTML, /class="more-open"/, "cards must include open disclosure label");
+  const css = read("site.css");
+  assert.match(css, /details\.card\[open\]\{[^}]*grid-column:1\/-1/, "open card should span full grid width to prevent 4000px empty column void");
+});
+
+test("QA-14: unranked models show — in leaderboard .rank and omit misleading #8-#10 ordinal prefixes on cards", () => {
+  const { els } = runIndexPage();
+  // Muse Wonder Full is unranked (score: null) -> its row rank cell should be —, never 08
+  assert.doesNotMatch(els.rows.innerHTML, /<td class="rank">08<\/td>/, "unranked model must not display Karen rank 08");
+  assert.match(els.rows.innerHTML, /<td class="rank">—<\/td>/, "unranked model must display — in rank cell");
+  assert.doesNotMatch(els.cards.innerHTML, /8\.\s*Muse Wonder Full/, "unranked card must not prefix 8. before Muse Wonder Full");
+});
+
+
 
 
 
