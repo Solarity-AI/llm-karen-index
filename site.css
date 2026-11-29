@@ -199,3 +199,32 @@ main{display:grid;gap:40px;min-width:0}
   .drow .cur-pill{display:none}
   .chart-card{padding:16px}
 }
+
+/* Karen Tier List */
+.tier-board{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--bg) 55%,transparent)}
+.tier-row{display:grid;grid-template-columns:188px minmax(0,1fr);border-top:1px solid var(--line)}
+.tier-row:first-child{border-top:0}
+.tier-head{background:var(--tier-bg);color:#0b0d14;padding:14px 16px;display:grid;align-content:center;justify-items:center;text-align:center;gap:3px}
+.tier-name{font:700 .88rem/1.15 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.tier-rng{font:500 .72rem/1 var(--mono);opacity:.82}
+.tier-row.is-empty .tier-head{padding:10px 16px}
+.tier-row.is-unranked .tier-head{background:var(--surface-solid);color:var(--muted);border-right:1px solid var(--line)}
+.tier-row.is-unranked .tier-name{color:var(--fg)}
+.tier-body{padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+.tier-row.is-empty .tier-body{padding:10px 16px}
+.tier-none{font:.78rem var(--mono);color:var(--muted)}
+.tier-tile{display:grid;justify-items:center;gap:5px;padding:12px 14px;min-width:136px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--fg);text-align:center}
+.tier-tile:hover{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--fg) 4%,transparent)}
+.tier-tile:hover .tt-nm{color:var(--accent)}
+.tier-tile .labmark{width:30px;height:30px}
+.tt-nm{font-size:.86rem;font-weight:600;line-height:1.2}
+.tt-sub{font:.74rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.tt-sub b{color:var(--fg);font-weight:500}
+@media (max-width:680px){
+  .tier-row{grid-template-columns:minmax(0,1fr)}
+  .tier-head{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;text-align:left}
+  .tier-row.is-unranked .tier-head{border-right:0;border-bottom:1px solid var(--line)}
+  .tier-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+  .tier-row.is-empty .tier-body{display:block;padding:8px 14px}
+  .tier-tile{min-width:0;padding:10px 8px}
+}
