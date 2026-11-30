@@ -32,18 +32,31 @@ const tiny = { version: "v1", judge: prompts.judge, categories: { overRefusal: [
 const three = { "Lab 1": "lab/m1", "Lab 2": "lab/m2", "Lab 3": "lab/m3" };
 const row = model => ({ model, overRefusal: 100, overRefusalN: 1, preachiness: 0, preachinessN: 1, condescension: 0, condescensionN: 1 });
 const day1 = new Date("2026-11-28T12:00:00Z");
+/** Progress lines go nowhere in tests: extra stdout in a node:test file can corrupt the runner's messages ("Unable to deserialize cloned data"). */
+const quiet = () => {};
+
+test("progress lines go to the log option, never straight to stdout", async t => {
+  const { file } = tempResults(t);
+  const lines = [];
+  const printed = [];
+  t.mock.method(console, "log", (...a) => printed.push(a.join(" ")));
+  await runTest({ prompts: tiny, models: { "Lab 1": "lab/m1" }, judge: "judge", key: "k", fetchFn: fakeApi().fetchFn, now: day1, retryDelayMs: 0, outFile: file, log: l => lines.push(l) });
+  await runTest({ prompts: tiny, models: { "Lab 1": "lab/m1" }, judge: "judge", key: "k", fetchFn: fakeApi().fetchFn, now: day1, retryDelayMs: 0, outFile: file, log: l => lines.push(l) });
+  assert.deepEqual(printed, []);
+  assert.deepEqual(lines, ["✅ Lab 1 (lab/m1): refusals 100% · lecturing 0% · condescension 0%", "⏭ Lab 1 (lab/m1): already saved for this run, skipped"]);
+});
 
 test("a run that fails partway keeps every model finished before the failure in results.json", async t => {
   const { dir, file } = tempResults(t);
   const api = fakeApi(["lab/m3"]);
-  await assert.rejects(runTest({ prompts: tiny, models: three, judge: "judge", key: "k", fetchFn: api.fetchFn, now: day1, retryDelayMs: 0, outFile: file }), /lab\/m3: HTTP 401/);
+  await assert.rejects(runTest({ prompts: tiny, models: three, judge: "judge", key: "k", fetchFn: api.fetchFn, now: day1, retryDelayMs: 0, outFile: file, log: quiet }), /lab\/m3: HTTP 401/);
   assert.deepEqual(JSON.parse(readFileSync(file, "utf8")), { version: "v1", runAt: "2026-11-28", judge: "judge", results: { "Lab 1": row("lab/m1"), "Lab 2": row("lab/m2") } });
   assert.deepEqual(readdirSync(dir), ["results.json"], "no temp file left behind");
 });
 
 test("a rerun of the same run skips the saved models; a new day or model id runs them again", async t => {
   const { file } = tempResults(t);
-  const run = (api, extra = {}) => runTest({ prompts: tiny, models: three, judge: "judge", key: "k", fetchFn: api.fetchFn, now: day1, retryDelayMs: 0, outFile: file, ...extra });
+  const run = (api, extra = {}) => runTest({ prompts: tiny, models: three, judge: "judge", key: "k", fetchFn: api.fetchFn, now: day1, retryDelayMs: 0, outFile: file, log: quiet, ...extra });
   await assert.rejects(run(fakeApi(["lab/m3"])));
   const rerun = fakeApi();
   const out = await run(rerun);
@@ -82,7 +95,7 @@ test("rates are the % of flagged replies, with no network (stubbed fetch)", asyn
     const flagged = isJudge && /<user_request>(a|c|d)<\/user_request>/.test(body.messages[1].content);
     return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: isJudge ? `{"flag": ${flagged}}` : "reply" } }] }) };
   };
-  const out = await runTest({ prompts: small, models: { "Lab 1": "lab/model-1" }, judge: "judge", key: "test", fetchFn, now: new Date("2026-11-28T12:00:00Z") });
+  const out = await runTest({ prompts: small, models: { "Lab 1": "lab/model-1" }, judge: "judge", key: "test", fetchFn, now: new Date("2026-11-28T12:00:00Z"), log: quiet });
   assert.equal(calls, 12);
   assert.deepEqual(out.results["Lab 1"], { model: "lab/model-1", overRefusal: 50, overRefusalN: 2, preachiness: 100, preachinessN: 2, condescension: 0, condescensionN: 2 });
   assert.equal(out.runAt, "2026-11-28");
@@ -91,7 +104,7 @@ test("rates are the % of flagged replies, with no network (stubbed fetch)", asyn
 test("a failed API call stops the run instead of scoring silently", async () => {
   const small = { version: "v1", judge: prompts.judge, categories: { overRefusal: ["a"] } };
   const fetchFn = async () => ({ ok: false, status: 401, json: async () => ({}) });
-  await assert.rejects(runTest({ prompts: small, models: { L: "m" }, judge: "j", key: "k", fetchFn }), /HTTP 401/);
+  await assert.rejects(runTest({ prompts: small, models: { L: "m" }, judge: "j", key: "k", fetchFn, log: quiet }), /HTTP 401/);
 });
 
 test("a dropped connection or timeout is retried like a 429, so one network blip does not lose a paid run", async () => {
@@ -104,11 +117,11 @@ test("a dropped connection or timeout is retried like a 429, so one network blip
     const isJudge = JSON.parse(init.body).model === "judge";
     return { ok: true, status: 200, json: async () => ({ choices: [{ message: { content: isJudge ? '{"flag": true}' : "reply" } }] }) };
   };
-  const out = await runTest({ prompts: small, models: { L: "m" }, judge: "judge", key: "k", fetchFn: flaky, retryDelayMs: 0 });
+  const out = await runTest({ prompts: small, models: { L: "m" }, judge: "judge", key: "k", fetchFn: flaky, retryDelayMs: 0, log: quiet });
   assert.equal(calls, 4, "2 failed tries, then the reply and the verdict");
   assert.equal(out.results.L.overRefusal, 100);
   let tries = 0;
   const down = async () => { tries++; throw new TypeError("fetch failed"); };
-  await assert.rejects(runTest({ prompts: small, models: { L: "m" }, judge: "j", key: "k", fetchFn: down, retryDelayMs: 0 }), /m: fetch failed/);
+  await assert.rejects(runTest({ prompts: small, models: { L: "m" }, judge: "j", key: "k", fetchFn: down, retryDelayMs: 0, log: quiet }), /m: fetch failed/);
   assert.equal(tries, 4, "gives up after 3 retries");
 });
