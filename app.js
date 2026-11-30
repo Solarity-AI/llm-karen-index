@@ -9,7 +9,7 @@ document.getElementById("w-o").textContent=Math.round(WEIGHTS.overRefusal*100);
 document.getElementById("w-p").textContent=Math.round(WEIGHTS.preachiness*100);
 document.getElementById("w-c").textContent=Math.round(WEIGHTS.condescension*100);
 
-document.getElementById("podium").innerHTML=BOARD.slice(0,3).map((b,i)=>`<a class="pod" href="${modelHref(b)}"><span class="rk">No. ${i+1}</span><span class="score" style="color:${heat(b.score)}">${show(b.score)}</span><span class="nm has-icon">${labIcon(b.slug)}<span>${esc(b.model)}</span></span><span class="md">${esc(b.company)}</span>${lbl(b)}<div class="parts pod-parts">${partRows(b)}</div><span class="pod-cta">Full breakdown →</span></a>`).join("");
+document.getElementById("podium").innerHTML=BOARD.slice(0,3).map((b,i)=>`<a class="pod" href="${modelHref(b)}" style="--pod-c:${heat(b.score)}"><span class="rk">No. ${i+1}</span><span class="score" style="color:${heat(b.score)}">${show(b.score)}</span><span class="nm has-icon">${labIcon(b.slug)}<span>${esc(b.model)}</span></span><span class="md">${esc(b.company)}</span>${lbl(b)}<div class="parts pod-parts">${partRows(b)}</div><span class="pod-cta">Full breakdown →</span></a>`).join("");
 document.getElementById("tiers").innerHTML=tierBoard(BOARD);
 document.getElementById("v-chart").innerHTML=scoreChart(BOARD)+divergenceChart(BOARD)+profileChart(BOARD);
 document.getElementById("coverage").innerHTML=coverageMatrix(BOARD);

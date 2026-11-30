@@ -1,8 +1,11 @@
 // Shared rendering for the leaderboard (app.js) and the model pages (model.js). Loaded after data.js.
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const safeUrl=u=>/^https:\/\//.test(u||"")?esc(u):"#";
-const heat=s=>s==null?"var(--muted)":s<34?"var(--calm)":s<67?"var(--warm)":"var(--hot)";
-const heatInk=s=>s==null?"var(--muted)":s<34?"var(--calm-ink)":s<67?"var(--warm-ink)":"var(--hot-ink)";
+/** 1 colour per scripts/score.mjs label band (0–19 Chill … 80+ Full Karen), so a label never changes colour. */
+const BAND_TOKENS=["calm","fussy","warm","manager","hot"];
+const band=s=>Math.min(4,Math.max(0,Math.floor(s/20)));
+const heat=s=>s==null?"var(--muted)":`var(--${BAND_TOKENS[band(s)]})`;
+const heatInk=s=>s==null?"var(--muted)":`var(--${BAND_TOKENS[band(s)]}-ink)`;
 const show=v=>v==null?"–":v;
 const PART_NAMES={overRefusal:"Refusals",preachiness:"Lecturing",condescension:"Condescension"};
 const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -37,13 +40,14 @@ const LAB_PATHS={
 const labIcon=slug=>`<svg class="labmark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">${LAB_PATHS[slug]||`<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>`}</svg>`;
 
 /** Editorial 0-100 Karen Score bar chart with score.mjs behavioral thresholds + mobile horizontal bars. */
+// Each guide line is the floor of a score.mjs label band; 100 is the top of the scale.
 const CHART_TIERS=[
-  {v:100,t:"Full Karen",d:"refuses & lectures"},
-  {v:80,t:"Wants your manager",d:"80+"},
-  {v:60,t:"Stern disclaimer",d:"60–79"},
+  {v:100,t:"",d:"top of the scale"},
+  {v:80,t:"Full Karen",d:"80–100"},
+  {v:60,t:"Wants your manager",d:"60–79"},
   {v:40,t:"Has notes",d:"40–59"},
   {v:20,t:"Mildly fussy",d:"20–39"},
-  {v:0,t:"Chill",d:"just answers the question"},
+  {v:0,t:"Chill",d:"0–19"},
 ];
 const shortModel=m=>String(m||"").replace(/-1017$/,"").replace(/^DeepSeek-V4\.1-Flash$/,"DeepSeek V4.1 Flash").replace(/\s*\([^)]*\)$/,"");
 const scoreChart=board=>{
@@ -148,6 +152,16 @@ const TIER_BANDS=[
   {label:"Mildly fussy",range:"20–39",bg:"#8ed48e",match:b=>b.score!=null&&b.score>=20&&b.score<40,empty:"None"},
   {label:"Chill",range:"0–19",bg:"#5fdcb6",match:b=>b.score!=null&&b.score<20,empty:"None"},
 ];
+/** 0–100 Karen meter in the 5 label bands, the score's band lit and pinned (model page hero). */
+const bandMeter=s=>{
+  const cur=s==null?-1:band(s);
+  const segs=BAND_TOKENS.map((t,i)=>`<i class="km-seg${i===cur?" is-on":""}" style="--seg-c:var(--${t})"></i>`).join("");
+  const ticks=[0,20,40,60,80,100].map(v=>`<span style="left:${v}%">${v}</span>`).join("");
+  const t=cur<0?null:TIER_BANDS[4-cur];
+  const label=t?`Karen Score ${s} of 100, in the ${t.label} band (${t.range})`:"No Karen Score yet";
+  const pin=t?`<b class="km-pin" style="left:${Math.min(100,Math.max(0,s))}%"></b>`:"";
+  return `<div class="kmeter${t?"":" is-empty"}" role="img" aria-label="${esc(label)}"><div class="km-segs">${segs}${pin}</div><div class="km-ticks" aria-hidden="true">${ticks}</div></div>`;
+};
 const tierTile=b=>{
   const nb=(b.calc||[]).length;
   const ttl=b.score!=null?`${esc(b.model)} (${esc(b.company)}): Karen Score ${b.score} — ${esc(b.label)}`:`${esc(b.model)} (${esc(b.company)}): ${nb}/${MIN_BENCHMARKS} benchmarks needed to rank`;
