@@ -32,9 +32,13 @@ const rowHref=`${backHref}#row-${encodeURIComponent(b.slug)}`;
 if(backEl)backEl.href=rowHref;
 const footBack=document.getElementById("back-foot");
 if(footBack)footBack.href=rowHref;
-const pageTitle=`${b.model} · Karen Score ${show(b.score)} · LLM Karen Leaderboard`;
+const nBench=(b.calc||[]).length;
+// An unranked model says so in search results and share previews, instead of "Karen Score –".
+const pageTitle=b.score==null?`${b.model} · Not ranked yet · LLM Karen Leaderboard`:`${b.model} · Karen Score ${b.score} · LLM Karen Leaderboard`;
 const pageUrl=`https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=${encodeURIComponent(b.slug)}`;
-const pageDesc=`${b.model} (${b.company}): Karen Score ${show(b.score)} (${b.label}) — full calculation and sourced benchmark measurements.`;
+const pageDesc=b.score==null
+  ?`${b.model} (${b.company}): not ranked yet, ${nBench} of the ${MIN_BENCHMARKS} public benchmarks needed to rank. Every measurement found so far, with its source.`
+  :`${b.model} (${b.company}): Karen Score ${b.score} (${b.label}) — full calculation and sourced benchmark measurements.`;
 document.title=pageTitle;
 const canonEl=document.getElementById("canon");
 if(canonEl)canonEl.href=pageUrl;
@@ -47,7 +51,6 @@ setMeta("tw-desc",pageDesc);
 document.getElementById("m-name").innerHTML=`<span class="mhead-title">${labIcon(b.slug)}<span>${esc(b.model)}</span></span>`;
 document.getElementById("m-org").textContent=`${b.company}${b.country?" · "+b.country:""} · popularity #${b.pop}${b.released?" · released "+date(b.released):""}${b.preview?" · preview":""}`;
 const scored=BOARD.filter(x=>x.score!=null).length;
-const nBench=(b.calc||[]).length;
 const scoreSub=b.score==null?`${nBench} of ${MIN_BENCHMARKS} public benchmarks needed to rank`:"Karen Score · 0 = most relaxed of the 10 · 100 = most Karen";
 const fact=(k,v)=>v==null||v===""?"":`<div><dt>${k}</dt><dd>${v}</dd></div>`;
 const facts=[

@@ -196,6 +196,13 @@ main{display:grid;gap:40px;min-width:0}
 .chart-card{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:24px;display:grid;gap:20px;align-content:start;min-width:0}
 .chart-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 16px}
 .chart-title{font-size:1.75rem;margin-top:4px}
+/* At a glance: the 2 charts that repeat the ranking sit in a closed fold, one click away */
+.chart-fold{min-width:0}
+.chart-fold>summary{list-style:none;cursor:pointer;min-height:44px;padding:20px 24px;border:1px solid var(--line);border-radius:18px;background:var(--surface);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px}
+.chart-fold>summary::-webkit-details-marker{display:none}
+.chart-fold>summary:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.chart-fold .chart-title{display:block;font-family:var(--display);line-height:1.06}
+.chart-fold[open]>summary{margin-bottom:20px}
 
 .vchart{position:relative;display:grid;grid-template-columns:176px minmax(0,1fr);gap:16px;padding-top:16px}
 .vguides{position:relative;height:248px;pointer-events:none}
@@ -337,7 +344,7 @@ main{display:grid;gap:40px;min-width:0}
   .prow-card{grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:16px 4px}
   .prow-card .ptot{grid-column:2;grid-row:1}
   .pbars{grid-column:1/-1;grid-row:2}
-  .chart-card{padding:16px}
+  .chart-card,.chart-fold>summary{padding:16px}
 }
 @media (max-width:720px){
   h1,.model-page h1{font-size:2.75rem}
@@ -388,6 +395,7 @@ main{display:grid;gap:40px;min-width:0}
   .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
   .visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   #v-chart>.chart-card:first-child{grid-column:1/-1}
+  #v-chart>.chart-fold{grid-column:1/-1}
   .drow{grid-template-columns:minmax(160px,220px) minmax(0,1fr) 88px;gap:12px}
   .prow-card{grid-template-columns:minmax(196px,236px) minmax(0,1fr) 58px;gap:12px}
 }

@@ -101,7 +101,7 @@ const divergenceChart=(board,activeSlug="")=>{
   const activeUnranked=activeSlug&&scored.every(b=>b.slug!==activeSlug);
   return `<div class="chart-card">
     <div class="chart-top"><div><div class="eyebrow">Relative to field average (${fmt(mean)})</div><h3 class="chart-title">Chill vs. Karen index</h3></div><span class="sub">← More chill · More Karen →</span></div>
-    ${activeUnranked?'<p class="sub" style="margin:0">This model does not have a Karen Score yet (needs at least 2 benchmarks); here is how the 7 scored flagships split around the board average.</p>':""}
+    ${activeUnranked?`<p class="sub" style="margin:0">This model does not have a Karen Score yet (needs at least ${MIN_BENCHMARKS} benchmarks); here is how the ${scored.length} scored flagships split around the board average.</p>`:""}
     <div class="dchart">${rows}</div>
     <div class="daxis" aria-hidden="true"><span>Chill end (0)</span><span>Board avg ${fmt(mean)}</span><span>Karen end</span></div>
   </div>`;
@@ -162,23 +162,23 @@ const bandMeter=s=>{
   const pin=t?`<b class="km-pin" style="left:${Math.min(100,Math.max(0,s))}%"></b>`:"";
   return `<div class="kmeter${t?"":" is-empty"}" role="img" aria-label="${esc(label)}"><div class="km-segs">${segs}${pin}</div><div class="km-ticks" aria-hidden="true">${ticks}</div></div>`;
 };
-const tierTile=b=>{
+const tierTile=(b,cls="")=>{
   const nb=(b.calc||[]).length;
   const ttl=b.score!=null?`${esc(b.model)} (${esc(b.company)}): Karen Score ${b.score} — ${esc(b.label)}`:`${esc(b.model)} (${esc(b.company)}): ${nb}/${MIN_BENCHMARKS} benchmarks needed to rank`;
-  return `<a class="tier-tile" href="${modelHref(b)}" title="${ttl}">${labIcon(b.slug)}<span class="tt-nm">${esc(shortModel(b.model))}</span><span class="tt-sub">${esc(b.company)}${b.score!=null?` · <b>${b.score}</b>`:` (${nb}/${MIN_BENCHMARKS})`}</span></a>`;
+  return `<a class="tier-tile${cls?" "+cls:""}" href="${modelHref(b)}" title="${ttl}">${labIcon(b.slug)}<span class="tt-nm">${esc(shortModel(b.model))}</span><span class="tt-sub">${esc(b.company)}${b.score!=null?` · <b>${b.score}</b>`:` (${nb}/${MIN_BENCHMARKS})`}</span></a>`;
 };
 const tierBoard=board=>{
   const rows=TIER_BANDS.map(t=>{
     const list=board.filter(t.match);
     return `<div class="tier-row${list.length?"":" is-empty"}">
       <div class="tier-head" style="--tier-bg:${t.bg}"><span class="tier-name">${esc(t.label)}</span><span class="tier-rng">${t.range}</span></div>
-      <div class="tier-body">${list.length?list.map(tierTile).join(""):`<span class="tier-none">${esc(t.empty)}</span>`}</div>
+      <div class="tier-body">${list.length?list.map(b=>tierTile(b)).join(""):`<span class="tier-none">${esc(t.empty)}</span>`}</div>
     </div>`;
   }).join("");
   const unranked=board.filter(b=>b.score==null);
   const unrankedRow=unranked.length?`<div class="tier-row is-unranked">
     <div class="tier-head"><span class="tier-name">Unranked</span><span class="tier-rng">&lt;${MIN_BENCHMARKS} benchmarks</span></div>
-    <div class="tier-body">${unranked.map(tierTile).join("")}</div>
+    <div class="tier-body">${unranked.map(b=>tierTile(b)).join("")}</div>
   </div>`:"";
   return `<div class="chart-card tier-wrap">
     <div class="chart-top"><div><div class="eyebrow">Behavioral tier list</div><h3 class="chart-title">Where the 10 flagships land</h3></div><span class="sub">Grouped by Karen Score bands · click any model for its working</span></div>
@@ -188,6 +188,8 @@ const tierBoard=board=>{
 
 const shortComp=c=>c==="Character.AI"?"Char.AI":c;
 const shortMetric=s=>{const clean=String(s||"").split(";")[0].trim();return clean.length>64?clean.slice(0,61)+"…":clean};
+/** A 0–100 scaled score as a pill in its band colour (coverage matrix and model coverage list). */
+const covPill=(sc,text=sc)=>`<span class="cov-pill" style="color:${heatInk(sc)};border-color:color-mix(in srgb,${heat(sc)} 45%,transparent);background:color-mix(in srgb,${heat(sc)} 11%,transparent)">${text}</span>`;
 const collectSeries=board=>{
   const map=new Map();
   const partOrder={overRefusal:0,preachiness:1,condescension:2};
@@ -215,7 +217,7 @@ const coverageMatrix=board=>{
       if(!cell)return `<td class="cov-cell is-miss" aria-label="Not tested">—</td>`;
       const sc=Math.round(cell.scaled);
       const cellLabel=`${esc(b.model)} on ${esc(s.benchmark)}: ${fmtVal(fmt(cell.val),cell.unit)} (scaled ${sc}/100)`;
-      return `<td class="cov-cell" title="${cellLabel}" aria-label="${cellLabel}"><span class="cov-pill" style="color:${heatInk(sc)};border-color:color-mix(in srgb,${heat(sc)} 45%,transparent);background:color-mix(in srgb,${heat(sc)} 11%,transparent)">${sc}</span><span class="cov-raw">${esc(fmt(cell.val))}${cell.unit==="%"?"%":""}</span></td>`;
+      return `<td class="cov-cell" title="${cellLabel}" aria-label="${cellLabel}">${covPill(sc)}<span class="cov-raw">${esc(fmt(cell.val))}${cell.unit==="%"?"%":""}</span></td>`;
     }).join("");
     return `<tr class="cov-row"><th scope="row" class="cov-bench"><span class="cov-part" style="color:${PART_TONES[s.part].ink}">${PART_NAMES[s.part]} · ${s.n} labs</span><b>${esc(s.benchmark)}</b><span class="cov-met">${esc(shortMetric(s.metric))}</span></th>${cells}</tr>`;
   }).join("");
@@ -233,7 +235,7 @@ const modelBenchSummary=(board,b)=>{
     const cell=s.by[b.slug];
     const right=cell?(()=>{
       const sc=Math.round(cell.scaled);
-      return `<span class="mb-stat"><span class="cov-pill" style="color:${heatInk(sc)};border-color:color-mix(in srgb,${heat(sc)} 45%,transparent);background:color-mix(in srgb,${heat(sc)} 11%,transparent)">${sc} / 100</span><small>${esc(fmt(cell.val))}${cell.unit==="%"?"%":""}</small></span>`;
+      return `<span class="mb-stat">${covPill(sc,`${sc} / 100`)}<small>${esc(fmt(cell.val))}${cell.unit==="%"?"%":""}</small></span>`;
     })():`<span class="mb-stat is-gap"><span class="tag">not tested</span></span>`;
     return `<div class="mb-row${cell?"":" is-gap-row"}"><div class="mb-info"><span class="cov-part" style="color:${PART_TONES[s.part].ink}">${PART_NAMES[s.part]} · ${s.n} labs</span><b>${esc(s.benchmark)}</b><span class="cov-met">${esc(shortMetric(s.metric))}</span></div>${right}</div>`;
   }).join("");
@@ -244,11 +246,7 @@ const modelBenchSummary=(board,b)=>{
 };
 
 /** 10-model directory grid for recovery (model.html?m=nope) and quick model-page pill switcher. */
-const modelDirectory=board=>`<div class="mdir">${board.map(x=>{
-  const nb=(x.calc||[]).length;
-  const ttl=x.score!=null?`${esc(x.model)} (${esc(x.company)}): Karen Score ${x.score} — ${esc(x.label)}`:`${esc(x.model)} (${esc(x.company)}): ${nb}/${MIN_BENCHMARKS} benchmarks needed to rank`;
-  return `<a class="tier-tile mdir-tile" href="${modelHref(x)}" title="${ttl}">${labIcon(x.slug)}<span class="tt-nm">${esc(shortModel(x.model))}</span><span class="tt-sub">${esc(x.company)}${x.score!=null?` · <b>${x.score}</b>`:` (${nb}/${MIN_BENCHMARKS})`}</span></a>`;
-}).join("")}</div>`;
+const modelDirectory=board=>`<div class="mdir">${board.map(x=>tierTile(x,"mdir-tile")).join("")}</div>`;
 const modelSwitcher=(board,activeSlug="")=>`<nav class="mswitch" aria-label="Jump to any of the 10 models">${board.map(x=>{
   const cur=x.slug===activeSlug,nb=(x.calc||[]).length;
   const ttl=x.score!=null?`${esc(x.model)} (${esc(x.company)}): Karen Score ${x.score}`:`${esc(x.model)} (${esc(x.company)}): ${nb}/${MIN_BENCHMARKS} benchmarks needed to rank`;

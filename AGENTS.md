@@ -48,8 +48,8 @@ copy step in `.github/workflows/site.yml` and the list in `tests/privacy.test.mj
 `data.js` is 1 generated line of ~69 KB: query it with the command above instead of reading it.
 
 Tests (`tests/`, `node:test`, no browser): `score` (formula), `ingest`, `guard`, `karen-test` (fake fetch), `data`
-(the built `data.js`), `security` (CSP, no inline script), `privacy` (no third-party loads, `Site` workflow file list)
-and `ui` (1 test per `QA-<n>` case; reads the page files as text and runs `data.js` in `node:vm` via
+(the built `data.js`), `security` (CSP, no inline script), `privacy` (no third-party loads, `Site` workflow file list),
+`serve` (the local server on a free port) and `ui` (1 test per `QA-<n>` case; reads the page files as text and runs `data.js` in `node:vm` via
 `tests/helpers.mjs`).
 
 ## Changing a page
