@@ -84,6 +84,13 @@
 - T-21 (S-20): Add #m-self and #m-inc anchors + conditional jump pills in model.js, and add (n/2) progress + title attributes to modelDirectory and modelSwitcher
 - QA-41 (S-20, feature): evidence(b) renders id="m-self" and id="m-inc" anchors and model.js renders self-reported and incident jump pills in #m-jumps when non-empty
 - QA-42 (S-20, feature): modelDirectory and modelSwitcher render descriptive title attributes and (n/2) unranked benchmark progress cues
+- S-21 (F-1, Common): Visitors read one colour per Karen label everywhere (podium, table, tier list, charts, cards, model hero), see No. 1 lead the podium, read a model's band on a 0–100 meter, and read full-width divergence and profile bars on phones
+- T-22 (S-21): Move heat/heatInk onto the 5 score.mjs bands with --fussy and --manager tokens, fix score-chart guide labels, add bandMeter on the model hero, lead the podium with a larger No. 1 card, and give phone divergence and profile rows a full-width track
+- QA-43 (S-21, feature): heat/heatInk return the band token for every score (0–19 calm, 20–39 fussy, 40–59 warm, 60–79 manager, 80–100 hot), every scored model's colour matches its label, and dark and light themes define the new tokens (light inks ≥4.5:1 via QA-7)
+- QA-44 (S-21, feature): scoreChart guide labels read 80 Full Karen, 60 Wants your manager, 40 Has notes, 20 Mildly fussy, 0 Chill, with no stale Stern disclaimer label
+- QA-45 (S-21, feature): model.js renders a 5-segment .kmeter with 1 lit segment, a pin at the score and a descriptive aria-label for scored models, and an .is-empty meter without a pin for unscored models
+- QA-46 (S-21, feature): the podium's No. 1 card carries --pod-c in its band colour, sits in a 1.3fr lead column and shows a 5.75rem score (the h1 size, so the page keeps 8 font sizes)
+- QA-47 (S-21, feature): at ≤760px .drow .dtrack and .pbars take their own full-width row and .prow-card .ptot sits beside the model name
 
 ## Runs
 
@@ -133,3 +140,14 @@
 | QA-40 | fail (expected) | pass | T-20 (#50) |
 | QA-41 | fail (expected) | pass | T-21 |
 | QA-42 | fail (expected) | pass | T-21 |
+
+### Run 2026-11-30-10-40-k5bd
+
+| Case | Before | After | Work item |
+| --- | --- | --- | --- |
+| QA-7 | fail (expected) | pass | T-22 |
+| QA-43 | fail (expected) | pass | T-22 |
+| QA-44 | fail (expected) | pass | T-22 |
+| QA-45 | fail (expected) | pass | T-22 |
+| QA-46 | fail (expected) | pass | T-22 |
+| QA-47 | fail (expected) | pass | T-22 |

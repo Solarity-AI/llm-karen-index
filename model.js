@@ -67,7 +67,7 @@ const prev=BOARD[i-1],next=BOARD[i+1];
 const navCard=(x,dir)=>`<a class="mnav-card${dir>0?" is-next":""}" href="${modelHref(x)}"><span class="mn-dir">${dir<0?"← Previous model":"Next model →"}</span><span class="mn-who">${labIcon(x.slug)}<b>${esc(x.model)}</b></span><span class="mn-meta">${esc(x.company)} · ${x.score!=null?`Karen Score ${x.score}`:"Unranked"}</span></a>`;
 const nav=`<nav class="mnav" aria-label="Other models">${prev?navCard(prev,-1):'<span aria-hidden="true"></span>'}${next?navCard(next,1):""}</nav>`;
 main.innerHTML=`<section class="mtop">
-    <div class="mscore"><span class="big" style="color:${heat(b.score)}">${show(b.score)}</span>${lbl(b)}<span class="sub">${esc(scoreSub)}</span></div>
+    <div class="mscore"><span class="big" style="color:${heat(b.score)}">${show(b.score)}</span>${lbl(b)}${bandMeter(b.score)}<span class="sub">${esc(scoreSub)}</span></div>
     <div class="parts">${partRows(b)}</div>
     <dl class="facts">${facts}</dl>
   </section>

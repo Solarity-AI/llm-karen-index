@@ -140,7 +140,7 @@ test("QA-7: site.css uses a 16px body scale with zero rules <0.75rem and WCAG AA
   // Extract light-mode custom properties and verify WCAG AA >= 4.5:1 on --bg (#f6f4ee) and --bg2 (#ece8de)
   const lightBlock = css.match(/@media\s*\(prefers-color-scheme:light\)\{:root\{([^}]+)\}\}/)?.[1] || "";
   const vars = Object.fromEntries([...lightBlock.matchAll(/--([a-z0-9-]+):(#[0-9a-f]{6})/gi)].map(m => [m[1], m[2]]));
-  for (const k of ["fg", "muted", "accent", "calm-ink", "warm-ink", "hot-ink"]) {
+  for (const k of ["fg", "muted", "accent", "calm-ink", "fussy-ink", "warm-ink", "manager-ink", "hot-ink"]) {
     assert.ok(vars[k], `missing light token --${k}`);
     for (const bgKey of ["bg", "bg2"]) {
       const c = ratio(parseHex(vars[k]), parseHex(vars[bgKey]));
@@ -635,6 +635,74 @@ test("QA-42: modelDirectory and modelSwitcher show (n/2) unranked progress and d
   assert.match(nope.els.model.innerHTML, /ByteDance \(0\/2\)/);
   const g = runModelPage("?m=google");
   assert.match(g.els.model.innerHTML, /class="uchip"[^>]*title="Muse Wonder Full \(Meta\): 1\/2 benchmarks/);
+});
+
+const BAND_OF_LABEL = { "Chill": "calm", "Mildly fussy": "fussy", "Has notes": "warm", "Wants your manager": "manager", "Full Karen": "hot" };
+const loadRender = expose => {
+  const { BOARD, WEIGHTS, MIN_BENCHMARKS } = loadData();
+  const ctx = { BOARD, WEIGHTS, MIN_BENCHMARKS };
+  vm.createContext(ctx);
+  vm.runInContext(read("render.js") + `;${expose}`, ctx);
+  return { ctx, BOARD };
+};
+
+test("QA-43: heat/heatInk colour every score by its score.mjs label band (20/40/60/80), so one label never shows two colours", () => {
+  const { ctx, BOARD } = loadRender("this.heat=heat;this.heatInk=heatInk;");
+  for (const [s, tok] of [[0, "calm"], [19, "calm"], [20, "fussy"], [30, "fussy"], [39, "fussy"], [40, "warm"], [59, "warm"], [60, "manager"], [79, "manager"], [80, "hot"], [100, "hot"]]) {
+    assert.equal(ctx.heat(s), `var(--${tok})`, `heat(${s})`);
+    assert.equal(ctx.heatInk(s), `var(--${tok}-ink)`, `heatInk(${s})`);
+  }
+  assert.equal(ctx.heat(null), "var(--muted)");
+  for (const b of BOARD.filter(x => x.score != null)) {
+    assert.equal(ctx.heat(b.score), `var(--${BAND_OF_LABEL[b.label]})`, `${b.company} (${b.score}, ${b.label}) colour must match its label band`);
+  }
+  const css = read("site.css");
+  for (const t of ["fussy", "manager"]) {
+    assert.match(css, new RegExp(`:root\\{[^}]*--${t}:#[0-9a-f]{6};[^}]*--${t}-ink:#[0-9a-f]{6}`), `dark theme must define --${t} and --${t}-ink`);
+  }
+});
+
+test("QA-44: score chart guide labels match the score.mjs bands (80 Full Karen, 60 Wants your manager, 40 Has notes, 20 Mildly fussy)", () => {
+  const { ctx, BOARD } = loadRender("this.scoreChart=scoreChart;");
+  const html = ctx.scoreChart(BOARD);
+  const guides = Object.fromEntries([...html.matchAll(/class="vg-lbl"><b>(\d+)<\/b> ([^<]*)<\/span>/g)].map(m => [m[1], m[2].trim()]));
+  assert.deepEqual(guides, { "100": "", "80": "Full Karen", "60": "Wants your manager", "40": "Has notes", "20": "Mildly fussy", "0": "Chill" });
+  assert.doesNotMatch(html, /Stern disclaimer/);
+});
+
+test("QA-45: model hero shows a 5-band Karen meter: scored models light their band and pin the score, unscored models show an empty meter", () => {
+  const g = runModelPage("?m=google");
+  const gb = g.BOARD.find(b => b.slug === "google");
+  const meter = g.els.model.innerHTML.match(/<div class="kmeter"[\s\S]*?<\/div><\/div>/)?.[0] || "";
+  assert.ok(meter, "scored model page must render .kmeter");
+  assert.match(meter, new RegExp(`role="img" aria-label="Karen Score ${gb.score} of 100, in the ${gb.label} band`));
+  assert.equal((meter.match(/class="km-seg(?: is-on)?"/g) || []).length, 5);
+  assert.equal((meter.match(/km-seg is-on/g) || []).length, 1);
+  assert.match(meter, new RegExp(`class="km-pin" style="left:${gb.score}%"`));
+  const u = runModelPage("?m=bytedance");
+  assert.match(u.els.model.innerHTML, /class="kmeter is-empty" role="img" aria-label="No Karen Score yet"/);
+  assert.doesNotMatch(u.els.model.innerHTML, /km-pin|km-seg is-on/);
+});
+
+test("QA-46: podium leads with a larger No. 1 card tinted by its band colour", () => {
+  const { els, BOARD } = runIndexPage();
+  const pods = [...els.podium.innerHTML.matchAll(/<a class="pod" [^>]*style="--pod-c:([^"]+)"/g)].map(m => m[1]);
+  assert.equal(pods.length, 3);
+  assert.equal(pods[0], `var(--${BAND_OF_LABEL[BOARD[0].label]})`);
+  const css = read("site.css");
+  assert.match(css, /\.podium\{[^}]*grid-template-columns:minmax\(0,1\.3fr\) repeat\(2,minmax\(0,1fr\)\)/);
+  assert.match(css, /\.pod:first-child\{[^}]*var\(--pod-c/);
+  assert.match(css, /\.pod:first-child \.score\{font-size:5\.75rem\}/, "No. 1 score reuses the h1 size so the page keeps 8 font sizes");
+});
+
+test("QA-47: on phones the divergence track and profile bars take a full row instead of a squeezed middle column", () => {
+  const css = read("site.css");
+  const start = css.indexOf("@media (max-width:760px){");
+  assert.ok(start >= 0, "site.css must keep the 760px phone block");
+  const phone = css.slice(start, css.indexOf("@media", start + 10));
+  assert.match(phone, /\.drow\{grid-template-columns:minmax\(0,1fr\) auto;/);
+  assert.match(phone, /\.drow \.dtrack\{grid-column:1\/-1;grid-row:2\}/);
+  assert.match(phone, /\.prow-card \.ptot\{grid-column:2;grid-row:1\}/);
 });
 
 

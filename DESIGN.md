@@ -10,22 +10,31 @@ dark "observatory readout" base, with a warm warning accent instead of gold so t
 | `--bg` / `--bg2` | `#0b0d14` / `#11141e` | `#f6f4ee` / `#ece8de` | page background gradient |
 | `--fg` / `--muted` | `#ecebe6` / `#9a9cab` | `#16171d` / `#5d5f6b` | text |
 | `--accent` | `#f0a04b` | `#9a5410` | links, eyebrows, focus ring, No. 1 |
-| `--calm` → `--hot` | `#5fdcb6` → `#ef5a3c` | `#0d8a68` → `#c2381c` | Karen meter, low to high |
+| `--calm` | `#5fdcb6` | `#0d8a68` | band 0–19, Chill |
+| `--fussy` | `#8ed48e` | `#3f8a2e` | band 20–39, Mildly fussy |
+| `--warm` | `#f0c24b` | `#8a5600` | band 40–59, Has notes |
+| `--manager` | `#f08c42` | `#b5520f` | band 60–79, Wants your manager |
+| `--hot` | `#ef5a3c` | `#c2381c` | band 80–100, Full Karen |
+| `--<band>-ink` | same as fill | darker, ≥4.5:1 on `--bg`/`--bg2` | small text and badges in that band |
 
-- Never pink or magenta (owner rule). The meter runs teal → amber → red-orange.
+- Never pink or magenta (owner rule). The meter runs teal → green → amber → orange → red-orange.
+- 1 colour per label: `heat()`/`heatInk()` in `render.js` pick the band by the same 20/40/60/80 cuts as `scripts/score.mjs`,
+  so every view (podium, table, tier list, charts, cards, coverage, model hero) shows a label in the same colour.
 - Fonts (self-hosted): Instrument Serif for display and big numbers, Manrope for body, IBM Plex Mono for labels and data.
 
 ## Layout
 
 1. Header: eyebrow with the data date, serif `h1` with the accent word in italics, 1-sentence lede, meta line.
 2. Sample banner, only while `SAMPLE` is true.
-3. Podium: "Top 3 Karens", 3 cards; 1 column under 720 px.
+3. Podium: "Top 3 Karens", 3 cards; No. 1 leads in a wider column (1.3fr) with a larger score and a wash in its band
+   colour; 1 column under 720 px.
 4. Board: 1 table of 10, sortable column buttons; no search or paging (10 rows).
 5. Model cards: 1 `<details>` per model. Closed: Karen Score, label, the 3 part scores. Open: every measurement with
    its source link, incidents (marked anecdotal), self-reported numbers, notes.
 6. Method, then footer with sources.
 7. Model page (`model.html?m=<company slug>`), opened from the podium, the table's model name and each card: back
-   link, model name, score with label, the 3 part bars, a facts list (rank, type, web visits, OpenRouter share, smarts),
+   link, model name, score with label and a 0–100 band meter (5 segments, its band lit, a pin at the score; dashed
+   when unscored), the 3 part bars, a facts list (rank, type, web visits, OpenRouter share, smarts),
    the full calculation, every measurement by part with its source, self-reported numbers, incidents, then links to
    the previous and next model. 1 column under 720 px.
 
