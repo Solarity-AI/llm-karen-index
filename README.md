@@ -9,8 +9,8 @@ Sister site: [LLM IQ Leaderboard](https://solarity-ai.github.io/llm-iq-leaderboa
 
 ## What's on the site
 
-- **`index.html`**: Top 3 podium, behavioral tier board (`Full Karen` down to `Chill` + `Unranked`), `0–100` Karen Score bar chart with behavioral reference lines, board-average divergence chart, paired Refusals-vs-Lecturing profile, sortable 10-flagship table (`?sort=<col>&dir=<asc|desc>` persisted in the URL), 9-series cross-benchmark coverage matrix, and expandable model cards.
-- **`model.html?m=<slug>`**: One page per flagship with its 10-model quick switcher, relative divergence and failure-mode profile, step-by-step hand-checkable Karen Score working, shared-benchmark coverage & gap summary, and every sourced measurement, self-reported figure, and incident.
+- **`index.html`**: Top 3 podium, then the sortable 10-flagship table (`?sort=<col>&dir=<asc|desc>` persisted in the URL), then the behavioral tier board (`Full Karen` down to `Chill` + `Unranked`), `0–100` Karen Score bar chart with behavioral reference lines, board-average divergence chart, paired Refusals-vs-Lecturing profile, 9-series cross-benchmark coverage matrix, and expandable model cards.
+- **`model.html?m=<slug>`**: One page per flagship with its 10-model quick switcher, step-by-step hand-checkable Karen Score working, shared-benchmark coverage & gap summary, relative divergence and failure-mode profile, and every sourced measurement, self-reported figure, and incident. "← All 10 models" returns to that model's row in the table.
 
 ## How scores are made
 

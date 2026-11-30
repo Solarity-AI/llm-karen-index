@@ -246,7 +246,7 @@ const runIndexPage = (search = "") => {
   };
   vm.createContext(ctx);
   vm.runInContext(read("render.js") + "\n" + read("app.js"), ctx);
-  return { els, BOARD };
+  return { els, BOARD, ths };
 };
 
 test("QA-13: podium includes part breakdown bars and cards show explicit open/close disclosure cues with full-span open layout", () => {
@@ -271,7 +271,7 @@ test("QA-15: sort state persists across index.html -> model.html -> back link ro
   const sortedIdx = runIndexPage("?sort=pop&dir=asc");
   assert.match(sortedIdx.els.rows.innerHTML, /href="model\.html\?m=openai&amp;sort=pop&amp;dir=asc"|href="model\.html\?m=openai&sort=pop&dir=asc"/);
   const mp = runModelPage("?m=google&sort=pop&dir=asc");
-  assert.equal(mp.els.back.href, "./?sort=pop&dir=asc");
+  assert.equal(mp.els.back.href, "./?sort=pop&dir=asc#row-google", "back keeps the sort and lands on the model's row (QA-50)");
   assert.match(read("model.html"), /id="back"/, "model.html back link must carry id=back");
 });
 
@@ -705,22 +705,48 @@ test("QA-47: on phones the divergence track and profile bars take a full row ins
   assert.match(phone, /\.prow-card \.ptot\{grid-column:2;grid-row:1\}/);
 });
 
+test("QA-48: the leaderboard table comes right after the Top 3 podium, before the at-a-glance charts", () => {
+  const html = read("index.html");
+  const order = ["h-top", "h-board", "h-visuals", "h-cov", "h-models"].map(id => html.indexOf(`<section aria-labelledby="${id}"`));
+  order.forEach((pos, i) => assert.ok(pos > 0, `section ${i} missing`));
+  assert.deepEqual([...order].sort((a, b) => a - b), order, "sections must read podium, leaderboard, at a glance, coverage, models");
+  assert.match(html, /class="skip-link" href="#h-board"/, "the skip link still targets the leaderboard");
+});
 
+test("QA-49: a model page shows its own score math and benchmark coverage before the field comparison charts", () => {
+  for (const slug of ["anthropic", "meta"]) {
+    const html = runModelPage(`?m=${slug}`).els.model.innerHTML;
+    const pos = ['class="mswitch"', 'id="m-calc"', 'id="m-cov"', 'aria-label="Field comparison"', 'id="h-ev"', 'class="mnav"'].map(s => html.indexOf(s));
+    pos.forEach(p => assert.ok(p > 0, `?m=${slug} is missing a section`));
+    assert.deepEqual([...pos].sort((a, b) => a - b), pos, `?m=${slug} must read switcher, score math, coverage, field charts, evidence, prev/next`);
+  }
+});
 
+test("QA-50: back to the board lands on the model's own row, highlighted, with the sort kept", () => {
+  const { els, BOARD } = runIndexPage();
+  for (const b of BOARD) assert.match(els.rows.innerHTML, new RegExp(`<tr id="row-${b.slug}"`), `row id missing for ${b.slug}`);
+  const mp = runModelPage("?m=tencent");
+  assert.equal(mp.els.back.href, "./#row-tencent");
+  assert.equal(mp.els["back-foot"].href, "./#row-tencent", "the footer link lands on the row too");
+  assert.match(read("model.html"), /<a href="\.\/" id="back-foot">All 10 models<\/a>/);
+  assert.equal(runModelPage("?m=nope").els.back.href, "./", "the not-found page keeps the plain board link");
+  const css = read("site.css");
+  assert.match(css, /#rows tr\{scroll-margin-top:35vh\}/, "the row lands a third of the way down, with rows above it in view");
+  assert.match(css, /#rows tr:target td\{background:/, "the landed row is highlighted");
+});
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+test("QA-51: a part no model has data for yet cannot be sorted and says why, derived from BOARD", () => {
+  const { ths, BOARD } = runIndexPage();
+  const empty = ["overRefusal", "preachiness", "condescension"].filter(p => BOARD.every(b => b.parts[p] == null));
+  assert.ok(empty.includes("condescension"), "fixture: no model has condescension data yet");
+  for (const th of ths) {
+    const isEmpty = empty.includes(th.dataset.sort);
+    assert.equal(!!th.btn.disabled, isEmpty, `${th.dataset.sort} disabled should be ${isEmpty}`);
+    if (isEmpty) assert.match(th.btn.innerHTML, /<span class="nodata">no data yet<\/span>/);
+  }
+  const forced = runIndexPage("?sort=condescension&dir=asc");
+  assert.match(forced.els.rows.innerHTML, /^[\s\S]*?Gemini 4 Carbon[\s\S]*?Claude Fable 5\.2/, "a stale ?sort=condescension link falls back to the Karen Score order");
+  assert.equal(forced.ths.find(t => t.dataset.sort === "score").attrs["aria-sort"], "descending");
+  assert.match(read("app.js"), /EMPTY_PARTS=new Set\(Object\.keys\(PART_NAMES\)\.filter\(p=>BOARD\.every/, "the rule comes from the data, so the column sorts again once data arrives");
+  assert.match(read("site.css"), /\.sortbtn:disabled\{cursor:default;/);
+});

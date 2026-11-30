@@ -69,6 +69,11 @@ tr.is-unranked-row td{opacity:.88}
 .bar i{display:block;height:100%;border-radius:3px}
 .sortbtn{all:unset;cursor:pointer;display:inline-flex;gap:6px;align-items:center;min-height:28px;padding-block:2px}
 .sortbtn:hover{color:var(--fg)}
+.sortbtn:disabled{cursor:default;flex-direction:column;align-items:flex-end;gap:2px}.sortbtn:disabled:hover{color:inherit}.sortbtn:disabled .arr{display:none}
+.nodata{font:400 .75rem var(--mono);letter-spacing:.02em;text-transform:none}
+#rows tr{scroll-margin-top:35vh}
+#rows tr:target td{background:color-mix(in srgb,var(--accent) 10%,var(--surface-solid))}
+#rows tr:target td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 th[aria-sort="none"] .arr::after{content:"↕";opacity:.45;font-size:.9em}
 .sortbtn:hover .arr::after{opacity:.9}
 th[aria-sort="descending"] .arr::after{content:"↓"}th[aria-sort="ascending"] .arr::after{content:"↑"}

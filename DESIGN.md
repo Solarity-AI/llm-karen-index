@@ -28,15 +28,22 @@ dark "observatory readout" base, with a warm warning accent instead of gold so t
 2. Sample banner, only while `SAMPLE` is true.
 3. Podium: "Top 3 Karens", 3 cards; No. 1 leads in a wider column (1.3fr) with a larger score and a wash in its band
    colour; 1 column under 720 px.
-4. Board: 1 table of 10, sortable column buttons; no search or paging (10 rows).
-5. Model cards: 1 `<details>` per model. Closed: Karen Score, label, the 3 part scores. Open: every measurement with
+4. Board, straight after the podium so the full ranking is the first thing after the top 3: 1 table of 10,
+   sortable column buttons; no search or paging (10 rows). Each row has `id="row-<slug>"`. A part no model has
+   data for yet (condescension today) shows "no data yet" under its header and cannot be sorted; this is derived
+   from the data, so the column sorts again once a benchmark covers it.
+5. At a glance: tier list, 0–100 score chart, average split and refusals-vs-lecturing profile.
+6. Benchmark coverage matrix.
+7. Model cards: 1 `<details>` per model. Closed: Karen Score, label, the 3 part scores. Open: every measurement with
    its source link, incidents (marked anecdotal), self-reported numbers, notes.
-6. Method, then footer with sources.
-7. Model page (`model.html?m=<company slug>`), opened from the podium, the table's model name and each card: back
+8. Method, then footer with sources.
+9. Model page (`model.html?m=<company slug>`), opened from the podium, the table's model name and each card: back
    link, model name, score with label and a 0–100 band meter (5 segments, its band lit, a pin at the score; dashed
-   when unscored), the 3 part bars, a facts list (rank, type, web visits, OpenRouter share, smarts),
-   the full calculation, every measurement by part with its source, self-reported numbers, incidents, then links to
-   the previous and next model. 1 column under 720 px.
+   when unscored), the 3 part bars, a facts list (rank, type, web visits, OpenRouter share, smarts), the 10-model
+   switcher, then this model's own answer first: the full calculation and its shared-benchmark coverage, then the
+   field comparison (average split and profile), every measurement by part with its source, self-reported numbers,
+   incidents, then links to the previous and next model. 1 column under 720 px. Its back links ("← All 10 models"
+   and the footer) land on the model's row in the board (`./?sort…#row-<slug>`), highlighted by `:target`.
 
 ## Voice
 
