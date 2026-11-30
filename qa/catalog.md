@@ -105,9 +105,17 @@
 - S-24 (F-1, Common): Visitors on a model page narrow its evidence (up to 35 items) by part, source type and text, see how many items show, clear a dead end in 1 click, and share or return to the same filtered view by its link
 - T-25 (S-24): Add the evidence filter above the model page's evidence list: evItems/evMatch/evCounts/evParse/evSearch/evFilterBar in render.js, evidence(b,f) filtering with anchors kept, wiring and replaceState in model.js, .evf styles in site.css
 - QA-55 (S-24, feature): evItems turns every measurement, self-reported number and incident into 1 item; part, source type and multi-word, case-insensitive search narrow them; a part filter leaves out part-less items; each chip counts what picking it shows
-- QA-56 (S-24, feature): evSearch and evParse round-trip ?part=&type=&q= while keeping m, sort and dir, drop unknown values and defaults, cap the search at 100 characters; a shared link opens with its chip pressed and its search filled, and back links and other models' links ignore the filter
-- QA-57 (S-24, feature): the model page renders the filter bar between the Evidence heading and the list with 6 chips, "N of N items" and a hidden Clear filters; unfiltered the list equals evidence(b); a filter hides other groups but keeps #m-self/#m-inc; in-score tags stay on their rows; no match shows the empty state with Clear filters; no evidence, no bar
+- QA-56 (S-24, feature): evSearch and evParse round-trip ?part=&type=&score=&q= while keeping m, sort and dir, drop unknown values and defaults, cap the search at 100 characters; a shared link opens with its chip pressed and its search filled, the back links drop the filter and links to other models carry it (T-27)
+- QA-57 (S-24, feature): the model page renders the filter bar between the Evidence heading and the list with 8 chips (6 before T-28), "N of N items" and a hidden Clear filters; unfiltered the list equals evidence(b); a filter hides other groups but keeps #m-self/#m-inc; in-score tags stay on their rows; no match shows the empty state with Clear filters; no evidence, no bar
 - QA-58 (S-24, feature): clicking a chip, typing and Clear filters re-render the list, count and chips in place and replaceState the address (m, sort, dir and hash kept, blank search not written); a second click unpresses a chip; a header pill to a hidden group clears the filter
+- S-25 (F-1, Common): Visitors see every arrow (back links, previous and next model, the divergence key, the podium and card links, the unsorted column mark) in the site's own fonts and colours, never a system fallback glyph, and screen readers still hear its direction
+- T-26 (S-25): Draw the left, right and up-down arrows in CSS (.arrow-l and .arrow-r masks of --arrow, --arrow-ud for the unsorted mark) instead of typing characters the self-hosted fonts lack, with the direction kept in screen-reader text or the link's words
+- QA-59 (S-25, regression): no page file (index.html, model.html, app.js, model.js, render.js, site.css, data.js, og-template.html) contains a character the self-hosted fonts' unicode-range lacks, and the back, previous/next and divergence-key arrows use the drawn classes with their direction kept for screen readers
+- S-26 (F-1, Common): Visitors compare models on the same evidence: the filter they set on one model page goes with them to the previous and next model, the switcher and the field charts, and they can split the evidence into what the score uses and what it does not
+- T-27 (S-26): Carry the evidence filter (part, type, score, q) on every link to another model page, rewritten live as the filter changes (evCarry, evCarried, carryLinks), while the back links to the board drop it
+- QA-60 (S-26, feature): evCarry adds, replaces and removes the filter on a model link with m, sort and dir kept; model page links to other models carry it from the address and live after a chip or search, the back links never do, the board's links never do, and a model with no evidence ignores a carried filter but keeps it
+- T-28 (S-26): Add In score / Not in score chips (evInScore: a measurement is in score when the calculation used it, the same rule as the "in score" tag) with live counts, kept in the address as &score=in|out
+- QA-61 (S-26, feature): for every model the In score count equals calc.length and In plus Not in equals all items; ?score=in and ?score=out list only those items; picking the chip writes &score=in into the address
 
 ## Runs
 
@@ -195,3 +203,13 @@
 | QA-56 | fail (expected) | pass | T-25 |
 | QA-57 | fail (expected) | pass | T-25 |
 | QA-58 | fail (expected) | pass | T-25 |
+
+### Run 2026-11-30-arrows-carry-score
+
+| Case | Before | After | Work item |
+| --- | --- | --- | --- |
+| QA-56 | fail (expected, assertion updated: links to other models now carry the filter) | pass | T-27 |
+| QA-57 | fail (expected, assertion updated: 8 chips) | pass | T-28 |
+| QA-59 | fail (expected) | pass | T-26 |
+| QA-60 | fail (expected) | pass | T-27 |
+| QA-61 | fail (expected) | pass | T-28 |

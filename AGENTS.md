@@ -73,6 +73,8 @@ Tests (`tests/`, `node:test`, no browser): `score` (formula), `ingest`, `guard`,
 - Do not run `npm run karen-test` (it costs money) and never read or print `OPENROUTER_API_KEY`.
 - The `Site` workflow deploys only on demand; dispatch it only when the owner asks for a deploy.
 - Keep fonts and scripts self-hosted and the Content-Security-Policy free of inline script (tests enforce both).
+- Never type an arrow character in a page file: the self-hosted fonts lack them, so draw it with `.arrow-l` /
+  `.arrow-r` (DESIGN.md Rules; test QA-59).
 - No npm dependencies: Node built-ins only, in the app, the scripts and the tests.
 
 ## Shipping

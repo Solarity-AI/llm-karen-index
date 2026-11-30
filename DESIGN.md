@@ -43,15 +43,20 @@ dark "observatory readout" base, with a warm warning accent instead of gold so t
    when unscored), the 3 part bars, a facts list (rank, type, web visits, OpenRouter share, smarts), the 10-model
    switcher, then this model's own answer first: the full calculation and its shared-benchmark coverage, then the
    field comparison (average split and profile), every measurement by part with its source, self-reported numbers,
-   incidents, then links to the previous and next model. 1 column under 720 px. Its back links ("← All 10 models"
-   and the footer) land on the model's row in the board (`./?sort…#row-<slug>`), highlighted by `:target`.
+   incidents, then links to the previous and next model. 1 column under 720 px. Its back links ("All 10 models" with
+   a drawn left arrow, and the footer) land on the model's row in the board (`./?sort…#row-<slug>`), highlighted by
+   `:target`.
 10. Evidence filter (model page), between the Evidence heading and its list: a search box (benchmark, metric, test,
-   source; every word must match), Part chips (Refusals, Lecturing, Condescension; only measurements have a part) and
-   Source chips (Benchmark, Self-reported, Incident), each with the count picking it would show, then "<shown> of
-   <total> items" and Clear filters. No match shows an empty state with its own Clear filters. Chips are the `.uchip`
-   pill, pressed in the current-model accent; on phones each chip row scrolls inside itself. The filter lives in the
-   address (`&part=&type=&q=`, replaced, not pushed), so a shared link opens the same view; the back links and links to
-   other models ignore it. Unfiltered, the list is the same as before. A model with no evidence shows no filter.
+   source; every word must match), Part chips (Refusals, Lecturing, Condescension; only measurements have a part),
+   Source chips (Benchmark, Self-reported, Incident) and Score chips (In score, Not in score: the measurements the
+   calculation uses, the same rule as the "in score" tag; self-reported and incidents are never in it), each with the
+   count picking it would show, then "<shown> of <total> items" and Clear filters. No match shows an empty state with
+   its own Clear filters. Chips are the `.uchip` pill, pressed in the current-model accent; on phones each chip row
+   scrolls inside itself. The filter lives in the address (`&part=&type=&score=&q=`, replaced, not pushed), so a shared
+   link opens the same view. Links to other models (previous and next, the switcher, the field charts) carry it, live,
+   so the next model opens on the same evidence; the back links go to the board and drop it. A model with no evidence
+   shows no filter and ignores a carried one, but keeps it in the address and passes it on. Unfiltered, the list is the
+   same as before.
 
 ## Voice
 
@@ -63,3 +68,6 @@ behaviour only, and the method section says so.
 - No third-party loads; Content-Security-Policy without inline script (tests enforce both).
 - Fits a 360 px phone with no sideways page scroll; the table scrolls inside its own box.
 - Respect `prefers-reduced-motion` and `prefers-color-scheme`.
+- Arrows are drawn, never typed: the self-hosted fonts lack the left, right and up-down arrow characters, so a typed one
+  falls back to a system font. Use `.arrow-l` / `.arrow-r` (a `currentColor` mask of `--arrow`) and `--arrow-ud` for
+  the unsorted column mark, with the direction in screen-reader text or the link's words (test QA-59).

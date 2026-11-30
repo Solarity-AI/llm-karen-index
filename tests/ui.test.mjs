@@ -819,12 +819,18 @@ const runModelPageLive = (search, hash = "") => {
   const location = { pathname: "/model.html", search, hash };
   const urls = [];
   const history = { state: null, replaceState(_s, _t, url) { urls.push(url); const u = new URL(url, "https://x.test"); location.search = u.search; location.hash = u.hash; } };
-  const document = { title: "", getElementById: id => els[id] || (els[id] = {}) };
-  // The chip stubs mirror the first render's buttons, so the test can read their pressed, disabled and count state.
+  const links = [];
+  const document = { title: "", getElementById: id => els[id] || (els[id] = {}), querySelectorAll: sel => (sel === 'a[href^="model.html?"]' ? links : []) };
+  // The chip stubs mirror the first render's buttons, so the test can read their pressed, disabled and count state;
+  // the link stubs mirror its links to model pages (previous/next, switcher, charts), so the test can read their hrefs.
   const seedChips = () => {
     for (const m of (els.model.innerHTML || "").matchAll(/data-ev-key="(\w+)" data-ev-val="(\w+)" aria-pressed="(\w+)"/g)) {
       const small = { textContent: "" }, attrs = { "aria-pressed": m[3] };
       chips.push({ dataset: { evKey: m[1], evVal: m[2] }, disabled: false, attrs, setAttribute(n, v) { attrs[n] = v; }, querySelector: () => small, small });
+    }
+    for (const m of (els.model.innerHTML || "").matchAll(/<a class="([^"]*)" href="(model\.html\?[^"]*)"/g)) {
+      const a = { cls: m[1], href: m[2], getAttribute: () => a.href, setAttribute(_n, v) { a.href = v; } };
+      links.push(a);
     }
   };
   const ctx = { BOARD, ASOF, WEIGHTS, MIN_BENCHMARKS, URLSearchParams, location, history, document, seedChips, setTimeout: fn => fn(), clearTimeout() {} };
@@ -836,7 +842,7 @@ const runModelPageLive = (search, hash = "") => {
   const clickChip = (key, val) => on["bar:click"]({ target: { closest: sel => (sel === "[data-ev-key]" ? chip(key, val) : null) } });
   const clickClear = () => on["bar:click"]({ target: { closest: sel => (sel === "[data-ev-clear]" ? {} : null) } });
   const type = value => on["bar:input"]({ target: { id: "ev-q", value } });
-  return { els, on, urls, location, BOARD, chip, clickChip, clickClear, type };
+  return { els, on, urls, location, BOARD, chip, clickChip, clickClear, type, links };
 };
 const loadEv = () => loadRender("this.evItems=evItems;this.evMatch=evMatch;this.evCounts=evCounts;this.evParse=evParse;this.evSearch=evSearch;this.evidence=evidence;this.EV_TYPES=EV_TYPES;");
 
@@ -869,21 +875,22 @@ test("QA-55: the evidence filter narrows a model's items by part, source type an
   assert.ok(items.some(it => it.type === "self" && ctx.evMatch(it, { ...none, q: host })), "search reads the source's site");
 });
 
-test("QA-56: the evidence filter round-trips through the address and keeps m, sort and dir; back links and other models' links ignore it", () => {
+test("QA-56: the evidence filter round-trips through the address and keeps m, sort and dir; back links drop it", () => {
   const { ctx } = loadEv();
   ctx.URLSearchParams = URLSearchParams;
   const base = "?m=anthropic&sort=pop&dir=asc";
-  for (const f of [{ part: "preachiness", type: "", q: "" }, { part: "", type: "self", q: "" }, { part: "overRefusal", type: "benchmark", q: "a&b=c ü" }, { part: "", type: "", q: "" }]) {
+  for (const f of [{ part: "preachiness", type: "", score: "", q: "" }, { part: "", type: "self", score: "", q: "" }, { part: "", type: "", score: "in", q: "" },
+    { part: "overRefusal", type: "benchmark", score: "out", q: "a&b=c ü" }, { part: "", type: "", score: "", q: "" }]) {
     const s = ctx.evSearch(base, f);
     const p = new URLSearchParams(s);
     assert.equal(p.get("m"), "anthropic");
     assert.equal(p.get("sort"), "pop");
     assert.equal(p.get("dir"), "asc");
     assert.deepEqual({ ...ctx.evParse(s) }, f, `round trip of ${JSON.stringify(f)} via ${s}`);
-    for (const k of ["part", "type", "q"]) assert.equal(p.has(k), !!f[k], `${k} is written only when set`);
+    for (const k of ["part", "type", "score", "q"]) assert.equal(p.has(k), !!f[k], `${k} is written only when set`);
   }
   assert.equal(ctx.evSearch(base, { part: "", type: "", q: "  " }), base, "no filter leaves the address as it was");
-  assert.deepEqual({ ...ctx.evParse("?m=google&part=nope&type=rumour&q=%20hi%20") }, { part: "", type: "", q: "hi" }, "unknown values are dropped, the search is trimmed");
+  assert.deepEqual({ ...ctx.evParse("?m=google&part=nope&type=rumour&score=maybe&q=%20hi%20") }, { part: "", type: "", score: "", q: "hi" }, "unknown values are dropped, the search is trimmed");
   assert.equal(ctx.evParse(`?q=${"x".repeat(150)}`).q.length, 100, "the search is capped at 100 characters");
 
   const shared = runModelPage("?m=anthropic&sort=pop&dir=asc&part=preachiness&q=refus");
@@ -891,7 +898,8 @@ test("QA-56: the evidence filter round-trips through the address and keeps m, so
   assert.match(loaded, /data-ev-key="part" data-ev-val="preachiness" aria-pressed="true"/, "a shared link opens with its chip pressed");
   assert.match(loaded, /id="ev-q" value="refus"/, "and its search filled in");
   assert.equal(shared.els.back.href, "./?sort=pop&dir=asc#row-anthropic", "the back link still lands on the row with the sort kept");
-  assert.doesNotMatch(loaded, /href="model\.html\?m=[^"]*(?:part|type|q)=/, "links to other models do not carry this model's filter");
+  assert.equal(shared.els["back-foot"].href, "./?sort=pop&dir=asc#row-anthropic", "so does the footer link");
+  assert.match(loaded, /href="model\.html\?m=tencent&sort=pop&dir=asc&part=preachiness&q=refus"/, "links to other models carry the filter (QA-60)");
 });
 
 test("QA-57: a model page shows the filter bar, a count, an empty state with Clear filters, and the full list when unfiltered", () => {
@@ -904,7 +912,7 @@ test("QA-57: a model page shows the filter bar, a count, an empty state with Cle
   assert.match(plain, /<input type="search" class="evf-q" id="ev-q" value=""/);
   assert.ok(plain.includes(`<p class="evf-count" id="ev-count" aria-live="polite"><b>${total}</b> of ${total} items</p>`), "count reads N of N");
   assert.match(plain, /id="ev-clear" data-ev-clear hidden>Clear filters</, "Clear filters hides while nothing is filtered");
-  assert.equal((plain.match(/class="uchip evf-chip"/g) || []).length, 6, "3 part chips and 3 source chips");
+  assert.equal((plain.match(/class="uchip evf-chip"/g) || []).length, 8, "3 part chips, 3 source chips and 2 score chips");
   assert.ok(plain.includes(`<div class="detail mdetail" id="ev-list">${ctx.evidence(anth)}</div>`), "unfiltered, the list is the same as before");
   assert.ok(plain.indexOf('id="ev-filter"') > plain.indexOf('id="h-ev"') && plain.indexOf('id="ev-filter"') < plain.indexOf('id="ev-list"'), "the bar sits between the Evidence heading and the list");
 
@@ -971,4 +979,111 @@ test("QA-58: picking a chip, typing and Clear filters update the list, count, ch
   pg.on["jumps:click"]({ target: { closest: () => ({ getAttribute: () => "#m-self" }) } });
   assert.equal(pg.urls.at(-1), "/model.html?m=anthropic&sort=pop&dir=asc#h-ev", "a header pill to a hidden group clears the filter so the jump lands");
   assert.match(read("model.js"), /history\.replaceState\(/, "the address is replaced, not pushed, so Back still leaves the page");
+});
+
+test("QA-59: arrows are drawn in CSS, never typed: no page file uses a character the self-hosted fonts lack (regression: fell back to Consolas and Segoe UI)", () => {
+  // Every face's unicode-range in fonts.css; a character the page shows must be inside all of them (they share 1 range).
+  const faces = [...read("fonts.css").matchAll(/unicode-range:([^;]+);/g)].map(m => m[1].split(",").map(r => {
+    const [a, b = a] = r.trim().slice(2).split("-");
+    return [parseInt(a, 16), parseInt(b, 16)];
+  }));
+  assert.ok(faces.length >= 5, "fonts.css declares every face's range");
+  const covered = cp => faces.every(f => f.some(([a, b]) => cp >= a && cp <= b));
+  const ARROWS = ["←", "→", "↕"];
+  for (const f of ["index.html", "model.html", "app.js", "model.js", "render.js", "site.css", "data.js", "scripts/og-template.html"]) {
+    const text = read(f);
+    assert.deepEqual(ARROWS.filter(a => text.includes(a)).map(a => `U+${a.codePointAt(0).toString(16).toUpperCase()}`), [], `${f} types a left, right or up-down arrow`);
+    const missing = [...new Set([...text].filter(ch => ch.codePointAt(0) > 0x7e && !covered(ch.codePointAt(0))))];
+    assert.deepEqual(missing.map(ch => `U+${ch.codePointAt(0).toString(16).toUpperCase()}`), [], `${f} shows characters the fonts lack`);
+  }
+  const css = read("site.css");
+  assert.match(css, /--arrow:url\("data:image\/svg\+xml,/, "the arrow is an inline shape, so the CSP's img-src 'self' data: allows it");
+  assert.match(css, /--arrow-ud:url\("data:image\/svg\+xml,/);
+  assert.match(css, /\.arrow-l::before,\.arrow-r::after\{content:"";display:inline-block;flex:none;width:1em;height:1em;[^}]*background:currentColor;[^}]*mask:var\(--arrow\)/, "1 shape in the link's colour, also inside plain text");
+  assert.match(css, /\.arrow-l::before\{[^}]*transform:scaleX\(-1\)/, "back arrows point left");
+  assert.match(css, /th\[aria-sort="none"\] \.arr::after\{content:"";[^}]*background:currentColor;[^}]*mask:var\(--arrow-ud\)/, "the unsorted column's up-down arrow is drawn too");
+  // Every former arrow site carries the class, and screen readers still get what the arrow meant.
+  assert.match(read("model.html"), /<a class="back arrow-l" id="back" href="\.\/"><span class="sr-only">Back to <\/span>All 10 models<\/a>/);
+  const page = runModelPage("?m=anthropic").els.model.innerHTML;
+  assert.match(page, /<span class="mn-dir arrow-l">Previous model<\/span>/);
+  assert.match(page, /<span class="mn-dir arrow-r">Next model<\/span>/);
+  assert.match(page, /<span class="arrow-l"><span class="sr-only">Left: <\/span>More chill<\/span> · <span class="arrow-r"><span class="sr-only">right: <\/span>More Karen<\/span>/, "the chart key still says which side is which");
+  assert.match(runModelPage("?m=nope").els.model.innerHTML, /<a class="pagelink arrow-l" href="\.\/">See all 10 models on the leaderboard<\/a>/);
+  const { els } = runIndexPage();
+  assert.equal((els.podium.innerHTML.match(/<span class="pod-cta arrow-r">Full breakdown<\/span>/g) || []).length, 3);
+  assert.match(els.cards.innerHTML, /<a class="pagelink arrow-r" href="model\.html\?m=google">Open the full page for Gemini 4 Carbon<\/a>/);
+});
+
+test("QA-60: the evidence filter goes with the reader to other models (previous/next, switcher, charts); the back links drop it", () => {
+  const { ctx } = loadRender("this.evCarry=evCarry;");
+  ctx.URLSearchParams = URLSearchParams;
+  const f = { part: "preachiness", type: "benchmark", score: "in", q: `a&b "x" <y>` };
+  const built = ctx.evCarry("model.html?m=xai&sort=aa&dir=asc", f);
+  assert.equal(built, "model.html?m=xai&sort=aa&dir=asc&part=preachiness&type=benchmark&score=in&q=a%26b+%22x%22+%3Cy%3E", "m, sort and dir kept; the search is encoded");
+  assert.doesNotMatch(built, /[ "<>]/, "nothing in the link can break out of its href attribute");
+  assert.equal(ctx.evCarry(built, { part: "overRefusal", type: "", score: "", q: "" }), "model.html?m=xai&sort=aa&dir=asc&part=overRefusal", "a new filter replaces the old one");
+  assert.equal(ctx.evCarry(built, null), "model.html?m=xai&sort=aa&dir=asc", "no filter takes it out");
+
+  // A page opened with a filter: every link to a model page carries it; the back links do not.
+  const search = "?m=anthropic&sort=pop&dir=asc&part=overRefusal&type=benchmark&score=in&q=globe";
+  const mp = runModelPage(search);
+  const html = mp.els.model.innerHTML;
+  const hrefs = [...html.matchAll(/href="(model\.html\?[^"]+)"/g)].map(m => m[1]);
+  assert.ok(hrefs.length >= 10 + 2, "switcher, previous/next and chart links");
+  for (const h of hrefs) assert.match(h, /&sort=pop&dir=asc&part=overRefusal&type=benchmark&score=in&q=globe$/, h);
+  for (const [cls, slug] of [["mnav-card", "google"], ["mnav-card is-next", "tencent"]]) assert.ok(html.includes(`<a class="${cls}" href="model.html?m=${slug}&sort=pop&dir=asc&part=overRefusal&type=benchmark&score=in&q=globe">`), `${cls} carries it`);
+  assert.match(html, /<nav class="mswitch"[^>]*><a class="uchip" href="model\.html\?m=google&sort=pop&dir=asc&part=overRefusal&type=benchmark&score=in&q=globe"/, "the switcher carries it");
+  assert.equal(mp.els.back.href, "./?sort=pop&dir=asc#row-anthropic");
+  assert.equal(mp.els["back-foot"].href, "./?sort=pop&dir=asc#row-anthropic");
+
+  // The board never adds a filter to its links, even with one in its address.
+  const board = runIndexPage("?sort=aa&dir=asc&part=preachiness");
+  assert.doesNotMatch(board.els.rows.innerHTML + board.els.podium.innerHTML + board.els.cards.innerHTML, /part=/);
+
+  // A model with no evidence shows no filter and no dead-end empty state, but passes the filter on to the next model.
+  const bare = runModelPage("?m=character-ai&part=preachiness").els.model.innerHTML;
+  assert.doesNotMatch(bare, /id="ev-filter"|No evidence matches/);
+  assert.match(bare, /<a class="mnav-card is-next" href="model\.html\?m=bytedance&part=preachiness">/);
+
+  // Picking a chip, typing and Clear filters rewrite the links at once.
+  const pg = runModelPageLive("?m=anthropic&sort=pop&dir=asc");
+  assert.ok(pg.links.length >= 12 && pg.links.every(a => !/part=|q=/.test(a.href)));
+  pg.clickChip("part", "preachiness");
+  pg.type("xs test");
+  for (const a of pg.links) assert.match(a.href, /^model\.html\?m=[\w-]+&sort=pop&dir=asc&part=preachiness&q=xs\+test$/, a.href);
+  assert.equal(pg.els.back.href, "./?sort=pop&dir=asc#row-anthropic", "the back link stays on the board row");
+  pg.clickClear();
+  for (const a of pg.links) assert.match(a.href, /^model\.html\?m=[\w-]+&sort=pop&dir=asc$/, a.href);
+});
+
+test("QA-61: In score / Not in score chips split a model's evidence by whether scripts/score.mjs used it, with live counts kept in the address", () => {
+  const { ctx, BOARD } = loadRender("this.evItems=evItems;this.evCounts=evCounts;this.evInScore=evInScore;this.EV_SCORE=EV_SCORE;");
+  assert.deepEqual({ ...ctx.EV_SCORE }, { in: "In score", out: "Not in score" });
+  const none = { part: "", type: "", score: "", q: "" };
+  for (const b of BOARD) {
+    const items = ctx.evItems(b);
+    const c = ctx.evCounts(items, none);
+    assert.equal(c.score.in, b.calc.length, `${b.slug}: In score counts exactly its rows in the score math`);
+    assert.equal(c.score.in + c.score.out, items.length, `${b.slug}: every item is in or out`);
+    assert.ok(items.filter(it => it.type !== "benchmark").every(it => it.score === "out"), "self-reported numbers and incidents never count");
+    assert.ok(b.meas.every((m, i) => !m.prev || !ctx.evInScore(b)[i]), "a previous version never counts");
+  }
+  const anth = BOARD.find(b => b.slug === "anthropic");
+  const plain = runModelPage("?m=anthropic").els.model.innerHTML;
+  const total = anth.meas.length + anth.self.length + anth.incidents.length;
+  assert.match(plain, /<span class="evf-lbl" id="evf-score">Score<\/span><button type="button" class="uchip evf-chip" data-ev-key="score" data-ev-val="in" aria-pressed="false">In score <small>6<\/small><\/button><button type="button" class="uchip evf-chip" data-ev-key="score" data-ev-val="out" aria-pressed="false">Not in score <small>29<\/small><\/button>/);
+  assert.equal(anth.calc.length + 29, total);
+  const inList = runModelPage("?m=anthropic&score=in").els.model.innerHTML;
+  assert.ok(inList.includes(`<b>${anth.calc.length}</b> of ${total} items`));
+  const listOf = h => h.slice(h.indexOf('id="ev-list"'));
+  assert.equal((listOf(inList).match(/<li>/g) || []).length, anth.calc.length, "only the measurements in the score show");
+  assert.equal((listOf(inList).match(/tag tag-scored/g) || []).length, anth.calc.length, "each of them carries the in-score tag");
+  const outList = listOf(runModelPage("?m=anthropic&score=out").els.model.innerHTML);
+  assert.equal((outList.match(/tag tag-scored/g) || []).length, 0, "Not in score shows no in-score row");
+  assert.equal((outList.match(/<li>/g) || []).length, total - anth.calc.length);
+  const pg = runModelPageLive("?m=anthropic");
+  pg.clickChip("score", "in");
+  assert.equal(pg.urls.at(-1), "/model.html?m=anthropic&score=in");
+  assert.equal(pg.chip("type", "self").small.textContent, "0", "counts follow: no self-reported number is in the score");
+  assert.equal(pg.chip("score", "out").small.textContent, "29", "a chip's own group is not narrowed by itself");
 });
