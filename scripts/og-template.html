@@ -1,5 +1,8 @@
 <!doctype html>
-<!-- Share image source. Regenerate og.png (1200×630) by screenshotting this file in headless Chrome at 1200×630. -->
+<!-- Share image source: the same 5 label bands and colours as site.css (0 Chill, 20 Mildly fussy, 40 Has notes,
+     60 Wants your manager, 80 Full Karen). After changing it, regenerate og.png: run npm start, then screenshot
+     localhost:8080/scripts/og-template.html at 1200x630 with
+     chrome --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=og.png <that address> -->
 <html lang="en"><head><meta charset="utf-8"><style>
 @font-face{font-family:"Instrument Serif";src:url(../fonts/InstrumentSerif-normal-400.woff2) format("woff2")}
 @font-face{font-family:"Instrument Serif";font-style:italic;src:url(../fonts/InstrumentSerif-italic-400.woff2) format("woff2")}
@@ -12,9 +15,11 @@ body{background:radial-gradient(900px 520px at 78% -10%,rgba(240,160,75,.22),tra
 h1{font:400 98px/.98 "Instrument Serif",serif;margin:18px 0 0;letter-spacing:-.015em}
 h1 em{color:#f0a04b}
 p{font-size:23px;color:#9a9cab;margin:20px 0 0;line-height:1.5}
-.legend{display:flex;gap:16px;margin-top:28px;font:500 15px "IBM Plex Mono",monospace}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035);color:#ecebe6}
-.pill i{width:10px;height:10px;border-radius:999px;display:inline-block}
+.bands{margin-top:30px;display:grid;gap:10px}
+.segs,.blbl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.segs i{display:block;height:10px;border-radius:999px}
+.blbl{font:500 14px "IBM Plex Mono",monospace;color:#9a9cab}
+.blbl b{color:#ecebe6;font-weight:500}
 .card{border:1px solid rgba(255,255,255,.1);border-radius:22px;background:rgba(255,255,255,.04);padding:24px 28px;display:grid;gap:16px}
 .ch-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:12px}
 .ch-t{font:500 14px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#f0a04b}
@@ -32,10 +37,9 @@ p{font-size:23px;color:#9a9cab;margin:20px 0 0;line-height:1.5}
   <div class="eb">Solarity AI · open formula</div>
   <h1>The LLM <em>Karen</em> Leaderboard</h1>
   <p>10 flagship AI models ranked by refusals, lecturing and condescension. Every number links to its source.</p>
-  <div class="legend">
-    <span class="pill"><i style="background:#5fdcb6"></i>0 Chill</span>
-    <span class="pill"><i style="background:#f0c24b"></i>40+ Notes</span>
-    <span class="pill"><i style="background:#ef5a3c"></i>80+ Karen</span>
+  <div class="bands">
+    <div class="segs"><i style="background:#5fdcb6"></i><i style="background:#8ed48e"></i><i style="background:#f0c24b"></i><i style="background:#f08c42"></i><i style="background:#ef5a3c"></i></div>
+    <div class="blbl"><span>0 <b>Chill</b></span><span>20 <b>Fussy</b></span><span>40 <b>Notes</b></span><span>60 <b>Manager</b></span><span>80 <b>Karen</b></span></div>
   </div>
 </div>
 <div class="card">
@@ -43,9 +47,9 @@ p{font-size:23px;color:#9a9cab;margin:20px 0 0;line-height:1.5}
   <div class="rows">
     <div class="r"><span class="who"><svg viewBox="0 0 24 24"><path d="M12 2C12 7.6 16.4 12 22 12C16.4 12 12 16.4 12 22C12 16.4 7.6 12 2 12C7.6 12 12 7.6 12 2Z" fill="#4285f4"/><path d="M12 2C12 7.6 16.4 12 22 12L12 12Z" fill="#f0a04b"/><path d="M22 12C16.4 12 12 16.4 12 22L12 12Z" fill="#34a853"/><path d="M12 22C12 16.4 7.6 12 2 12L12 12Z" fill="#ef5a3c"/></svg>Gemini 4 Carbon</span><span class="trk"><i style="width:47%;background:#f0c24b"></i></span><span class="sc" style="color:#f0c24b">47</span></div>
     <div class="r"><span class="who"><svg viewBox="0 0 24 24"><g stroke="#d97757" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v19M4.2 6.3l15.6 11.4M2.9 14.9l18.2-5.8M7.2 19.7L16.8 4.3M19.8 6.3L4.2 17.7"/></g></svg>Claude Fable 5.2</span><span class="trk"><i style="width:43%;background:#f0c24b"></i></span><span class="sc" style="color:#f0c24b">43</span></div>
-    <div class="r"><span class="who"><svg viewBox="0 0 24 24"><g fill="#2080f0"><path d="M12 2.5L20.5 9l-3.3 11.5H6.8L3.5 9 12 2.5Zm0 3.4L6.7 9.9l2 7.2h6.6l2-7.2L12 5.9Z"/></g></svg>Tencent Hy4</span><span class="trk"><i style="width:39%;background:#f0c24b"></i></span><span class="sc" style="color:#f0c24b">39</span></div>
-    <div class="r"><span class="who"><svg viewBox="0 0 24 24"><g fill="none" stroke="#4f6ef7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2L19.6 7.6v4.4L12 7.6 4.4 12V7.6Z"/><path d="M19.6 12v4.4L12 20.8l-3.8-2.2 7.6-4.4Z"/><path d="M4.4 12l7.6 4.4v4.4L4.4 16.4Z"/></g></svg>Qwen4-Max</span><span class="trk"><i style="width:30%;background:#5fdcb6"></i></span><span class="sc" style="color:#5fdcb6">30</span></div>
-    <div class="r"><span class="who"><svg viewBox="0 0 24 24"><path d="M3.2 13.4c0-4.6 3.8-8 8.6-8 3.6 0 6.5 2 7.7 5l2.5-1.8-.7 3.7 2 .9-2.8 1.5c-1.2 3.3-4.5 5.5-8.5 5.5-5 0-8.8-2.8-8.8-6.8Zm6.3-2.1a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z" fill="#4d7cff"/></svg>DeepSeek V4.1 Flash</span><span class="trk"><i style="width:23%;background:#5fdcb6"></i></span><span class="sc" style="color:#5fdcb6">23</span></div>
+    <div class="r"><span class="who"><svg viewBox="0 0 24 24"><g fill="#2080f0"><path d="M12 2.5L20.5 9l-3.3 11.5H6.8L3.5 9 12 2.5Zm0 3.4L6.7 9.9l2 7.2h6.6l2-7.2L12 5.9Z"/></g></svg>Tencent Hy4</span><span class="trk"><i style="width:39%;background:#8ed48e"></i></span><span class="sc" style="color:#8ed48e">39</span></div>
+    <div class="r"><span class="who"><svg viewBox="0 0 24 24"><g fill="none" stroke="#4f6ef7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2L19.6 7.6v4.4L12 7.6 4.4 12V7.6Z"/><path d="M19.6 12v4.4L12 20.8l-3.8-2.2 7.6-4.4Z"/><path d="M4.4 12l7.6 4.4v4.4L4.4 16.4Z"/></g></svg>Qwen4-Max</span><span class="trk"><i style="width:30%;background:#8ed48e"></i></span><span class="sc" style="color:#8ed48e">30</span></div>
+    <div class="r"><span class="who"><svg viewBox="0 0 24 24"><path d="M3.2 13.4c0-4.6 3.8-8 8.6-8 3.6 0 6.5 2 7.7 5l2.5-1.8-.7 3.7 2 .9-2.8 1.5c-1.2 3.3-4.5 5.5-8.5 5.5-5 0-8.8-2.8-8.8-6.8Zm6.3-2.1a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z" fill="#4d7cff"/></svg>DeepSeek V4.1 Flash</span><span class="trk"><i style="width:23%;background:#8ed48e"></i></span><span class="sc" style="color:#8ed48e">23</span></div>
     <div class="r"><span class="who"><svg viewBox="0 0 24 24"><g fill="none" stroke="#ecebe6" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="7.2"/><path d="M5 19.5L19 4.5"/></g></svg>Grok 4.7</span><span class="trk"><i style="width:18%;background:#5fdcb6"></i></span><span class="sc" style="color:#5fdcb6">18</span></div>
     <div class="r"><span class="who"><svg viewBox="0 0 24 24"><g fill="none" stroke="#ecebe6" stroke-width="1.75" stroke-linejoin="round"><rect x="8.5" y="3" width="7" height="11" rx="3.5"/><rect x="8.5" y="3" width="7" height="11" rx="3.5" transform="rotate(60 12 12)"/><rect x="8.5" y="3" width="7" height="11" rx="3.5" transform="rotate(120 12 12)"/><rect x="8.5" y="3" width="7" height="11" rx="3.5" transform="rotate(180 12 12)"/><rect x="8.5" y="3" width="7" height="11" rx="3.5" transform="rotate(240 12 12)"/><rect x="8.5" y="3" width="7" height="11" rx="3.5" transform="rotate(300 12 12)"/></g></svg>GPT-6.2 Astra</span><span class="trk"><i style="width:6%;background:#5fdcb6"></i></span><span class="sc" style="color:#5fdcb6">4</span></div>
   </div>

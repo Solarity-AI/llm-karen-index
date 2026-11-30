@@ -32,7 +32,8 @@ dark "observatory readout" base, with a warm warning accent instead of gold so t
    sortable column buttons; no search or paging (10 rows). Each row has `id="row-<slug>"`. A part no model has
    data for yet (condescension today) shows "no data yet" under its header and cannot be sorted; this is derived
    from the data, so the column sorts again once a benchmark covers it.
-5. At a glance: tier list, 0–100 score chart, average split and refusals-vs-lecturing profile.
+5. At a glance: tier list and refusals-vs-lecturing profile, open. The 0–100 score chart and the average split only
+   repeat the table's order, so they are folded into 1 closed `<details>` ("Same ranking, 2 more ways") below them.
 6. Benchmark coverage matrix.
 7. Model cards: 1 `<details>` per model. Closed: Karen Score, label, the 3 part scores. Open: every measurement with
    its source link, incidents (marked anecdotal), self-reported numbers, notes.

@@ -750,3 +750,57 @@ test("QA-51: a part no model has data for yet cannot be sorted and says why, der
   assert.match(read("app.js"), /EMPTY_PARTS=new Set\(Object\.keys\(PART_NAMES\)\.filter\(p=>BOARD\.every/, "the rule comes from the data, so the column sorts again once data arrives");
   assert.match(read("site.css"), /\.sortbtn:disabled\{cursor:default;/);
 });
+
+test("QA-52: the share card (og-template.html) colours every score by its label band and shows all 5 bands", () => {
+  const og = read("scripts/og-template.html");
+  const root = read("site.css").match(/:root\{[^}]*\}/)[0];
+  const bands = ["calm", "fussy", "warm", "manager", "hot"].map(t => root.match(new RegExp(`--${t}:(#[0-9a-f]{6})`))[1]);
+  const rows = [...og.matchAll(/<i style="width:\d+%;background:(#[0-9a-f]{6})"><\/i><\/span><span class="sc" style="color:(#[0-9a-f]{6})">(\d+)<\/span>/g)];
+  assert.ok(rows.length >= 5, "the card lists the scored models");
+  for (const [, barC, numC, s] of rows) {
+    const want = bands[Math.min(4, Math.floor(Number(s) / 20))];
+    assert.equal(barC, want, `bar for score ${s}`);
+    assert.equal(numC, want, `number for score ${s}`);
+  }
+  const legend = og.match(/<div class="bands"[\s\S]*?<\/div>\s*<\/div>/)?.[0] || "";
+  assert.deepEqual([...legend.matchAll(/background:(#[0-9a-f]{6})/g)].map(m => m[1]), bands, "legend shows the 5 bands in order");
+  assert.deepEqual([...legend.matchAll(/<span>(\d+) /g)].map(m => Number(m[1])), [0, 20, 40, 60, 80]);
+  for (const page of ["index.html", "model.html"]) {
+    const html = read(page);
+    const alt = html.match(/<meta property="og:image:alt" content="([^"]+)">/)?.[1] || "";
+    assert.match(alt, /from 0 \(chill\) to 100 \(full Karen\)/, `${page}: the image alt says what the card shows`);
+    assert.ok(html.includes(`<meta name="twitter:image:alt" content="${alt}">`), `${page}: X/Twitter gets the same alt text`);
+  }
+});
+
+test("QA-53: an unranked model page says 'not ranked yet' in its title and share text, and the field note counts from the data", () => {
+  const meta = runModelPage("?m=meta");
+  const mb = meta.BOARD.find(b => b.slug === "meta");
+  const n = (mb.calc || []).length;
+  assert.equal(meta.doc.title, `${mb.model} · Not ranked yet · LLM Karen Leaderboard`);
+  assert.equal(meta.els["og-title"].content, meta.doc.title);
+  assert.equal(meta.els["og-desc"].content, `${mb.model} (Meta): not ranked yet, ${n} of the 2 public benchmarks needed to rank. Every measurement found so far, with its source.`);
+  for (const id of ["og-desc", "tw-desc", "m-desc"]) assert.doesNotMatch(meta.els[id].content, /Karen Score –/);
+  const g = runModelPage("?m=google");
+  assert.equal(g.doc.title, "Gemini 4 Carbon · Karen Score 47 · LLM Karen Leaderboard", "scored pages keep their score in the title");
+  const { ctx, BOARD } = loadRender("this.divergenceChart=divergenceChart;");
+  const five = [...BOARD.filter(b => b.score != null).slice(0, 5), BOARD.find(b => b.slug === "meta")];
+  ctx.MIN_BENCHMARKS = 3;
+  const note = ctx.divergenceChart(five, "meta");
+  assert.match(note, /needs at least 3 benchmarks\); here is how the 5 scored flagships split/);
+});
+
+test("QA-54: At a glance keeps the tier list and profile open and folds the 2 charts that repeat the ranking into a closed <details>", () => {
+  const { els } = runIndexPage();
+  const html = els["v-chart"].innerHTML;
+  const fold = html.indexOf('<details class="chart-fold">');
+  assert.ok(fold > 0, "the fold follows the profile chart");
+  assert.ok(html.indexOf("Refusals vs. lecturing profile") < fold, "the profile chart stays open, before the fold");
+  assert.doesNotMatch(html, /<details class="chart-fold" open/, "closed by default");
+  const inside = html.slice(fold);
+  assert.match(inside, /<summary[^>]*>[\s\S]*Show both charts[\s\S]*<\/summary>/);
+  assert.ok(inside.includes('class="vchart"') && inside.includes('class="dchart"'), "score readout and average split live inside the fold");
+  assert.match(els["v-chart"].innerHTML, /Meta \(1\/2\)/, "nothing is removed: unranked chips still render");
+  assert.match(read("site.css"), /\.chart-fold>summary\{[^}]*min-height:44px/);
+  assert.match(read("DESIGN.md"), /folded/);
+});

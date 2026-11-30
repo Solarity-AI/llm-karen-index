@@ -11,7 +11,8 @@ document.getElementById("w-c").textContent=Math.round(WEIGHTS.condescension*100)
 
 document.getElementById("podium").innerHTML=BOARD.slice(0,3).map((b,i)=>`<a class="pod" href="${modelHref(b)}" style="--pod-c:${heat(b.score)}"><span class="rk">No. ${i+1}</span><span class="score" style="color:${heat(b.score)}">${show(b.score)}</span><span class="nm has-icon">${labIcon(b.slug)}<span>${esc(b.model)}</span></span><span class="md">${esc(b.company)}</span>${lbl(b)}<div class="parts pod-parts">${partRows(b)}</div><span class="pod-cta">Full breakdown →</span></a>`).join("");
 document.getElementById("tiers").innerHTML=tierBoard(BOARD);
-document.getElementById("v-chart").innerHTML=scoreChart(BOARD)+divergenceChart(BOARD)+profileChart(BOARD);
+// The score readout and the average split repeat the table's order, so they sit in a closed fold after the profile.
+document.getElementById("v-chart").innerHTML=profileChart(BOARD)+`<details class="chart-fold"><summary><span><span class="eyebrow">Same ranking, 2 more ways</span><span class="chart-title">0–100 readout and split around the average</span></span><span class="more"><span class="more-closed">Show both charts ↓</span><span class="more-open">Hide both charts ↑</span></span></summary><div class="visual-grid">${scoreChart(BOARD)}${divergenceChart(BOARD)}</div></details>`;
 document.getElementById("coverage").innerHTML=coverageMatrix(BOARD);
 
 const SORTS={score:b=>b.score??-1,overRefusal:b=>b.parts.overRefusal??-1,preachiness:b=>b.parts.preachiness??-1,condescension:b=>b.parts.condescension??-1,pop:b=>b.pop,aa:b=>b.aa??-1};

@@ -97,6 +97,11 @@
 - QA-49 (S-22, feature): model.js renders switcher, #m-calc, #m-cov, the field comparison charts, #h-ev and prev/next in that order for scored and unscored models
 - QA-50 (S-22, feature): every board row carries id="row-<slug>", #back and #back-foot link to ./?sort…#row-<slug> (plain ./ on ?m=nope), and site.css highlights the :target row with a 35vh scroll margin
 - QA-51 (S-22, feature): a part no model has data for (condescension) gets a disabled sort button reading "no data yet", derived from BOARD, and a stale ?sort=condescension falls back to the Karen Score order
+- S-23 (F-1, Common): Visitors see the 5 label colours on the share card, read "not ranked yet" in an unranked model's title and share text, and scroll a shorter At a glance whose 2 charts that repeat the ranking sit in a closed fold
+- T-24 (S-23): Recolour og-template.html and og.png to the 5 bands with a 5-band legend and alt text, word the unranked model page's title and description, derive the divergence note's numbers, and fold scoreChart and divergenceChart into a closed details after the profile
+- QA-52 (S-23, feature): og-template.html colours every score by its label band (no 3-colour legend), shows all 5 bands, and index.html and model.html carry og:image:alt and twitter:image:alt
+- QA-53 (S-23, feature): an unranked model page's title reads "Not ranked yet" and its description counts n of MIN_BENCHMARKS, and the divergence note's numbers come from the data
+- QA-54 (S-23, feature): #v-chart renders the profile open, then a closed details.chart-fold holding scoreChart and divergenceChart, with nothing removed
 
 ## Runs
 
@@ -167,3 +172,11 @@
 | QA-49 | fail (expected) | pass | T-23 |
 | QA-50 | fail (expected) | pass | T-23 |
 | QA-51 | fail (expected) | pass | T-23 |
+
+### Run 2026-11-30-quick-wins
+
+| Case | Before | After | Work item |
+| --- | --- | --- | --- |
+| QA-52 | fail (expected) | pass | T-24 |
+| QA-53 | fail (expected) | pass | T-24 |
+| QA-54 | fail (expected) | pass | T-24 |
