@@ -9,7 +9,7 @@ document.getElementById("w-o").textContent=Math.round(WEIGHTS.overRefusal*100);
 document.getElementById("w-p").textContent=Math.round(WEIGHTS.preachiness*100);
 document.getElementById("w-c").textContent=Math.round(WEIGHTS.condescension*100);
 
-document.getElementById("podium").innerHTML=BOARD.slice(0,3).map((b,i)=>`<a class="pod" href="${modelHref(b)}" style="--pod-c:${heat(b.score)}"><span class="rk">No. ${i+1}</span><span class="score" style="color:${heat(b.score)}">${show(b.score)}</span><span class="nm has-icon">${labIcon(b.slug)}<span>${esc(b.model)}</span></span><span class="md">${esc(b.company)}</span>${lbl(b)}<div class="parts pod-parts">${partRows(b)}</div><span class="pod-cta">Full breakdown →</span></a>`).join("");
+document.getElementById("podium").innerHTML=BOARD.slice(0,3).map((b,i)=>`<a class="pod" href="${modelHref(b)}" style="--pod-c:${heat(b.score)}"><span class="rk">No. ${i+1}</span><span class="score" style="color:${heat(b.score)}">${show(b.score)}</span><span class="nm has-icon">${labIcon(b.slug)}<span>${esc(b.model)}</span></span><span class="md">${esc(b.company)}</span>${lbl(b)}<div class="parts pod-parts">${partRows(b)}</div><span class="pod-cta arrow-r">Full breakdown</span></a>`).join("");
 document.getElementById("tiers").innerHTML=tierBoard(BOARD);
 // The score readout and the average split repeat the table's order, so they sit in a closed fold after the profile.
 document.getElementById("v-chart").innerHTML=profileChart(BOARD)+`<details class="chart-fold"><summary><span><span class="eyebrow">Same ranking, 2 more ways</span><span class="chart-title">0–100 readout and split around the average</span></span><span class="more"><span class="more-closed">Show both charts ↓</span><span class="more-open">Hide both charts ↑</span></span></summary><div class="visual-grid">${scoreChart(BOARD)}${divergenceChart(BOARD)}</div></details>`;
@@ -90,7 +90,7 @@ render();
 document.getElementById("cards").innerHTML=withSortLinks(BOARD.map((b,i)=>`<details class="card" id="card-${esc(b.slug)}"><summary>
     <div class="row"><div><div class="nm has-icon">${labIcon(b.slug)}<span>${b.score!=null?`${i+1}. `:""}${esc(b.model)}</span></div><div class="org">${esc(b.company)} · ${b.score!=null?`Karen rank #${i+1}`:"unranked"} · popularity #${b.pop}${b.released?" · "+date(b.released):""}</div></div><div class="big" style="color:${heat(b.score)}">${show(b.score)}</div></div>
     ${lbl(b)}<div class="parts">${partRows(b)}</div><span class="more"><span class="more-closed">Show the math and sources ↓</span><span class="more-open">Hide math and sources ↑</span></span></summary>
-    <div class="detail"><div class="card-links"><a class="pagelink" href="${modelHref(b)}">Open the full page for ${esc(b.model)} →</a><a class="card-anchor" href="#card-${esc(b.slug)}"># Direct card link</a></div>${calcBlock(b)}${evidence(b)}</div></details>`).join(""));
+    <div class="detail"><div class="card-links"><a class="pagelink arrow-r" href="${modelHref(b)}">Open the full page for ${esc(b.model)}</a><a class="card-anchor" href="#card-${esc(b.slug)}"># Direct card link</a></div>${calcBlock(b)}${evidence(b)}</div></details>`).join(""));
 syncSortUrl();
 const openHashCard=()=>{
   if(typeof location==="undefined"||!location.hash)return;

@@ -22,13 +22,15 @@ if(i<0){
     <div><div class="eyebrow">Not on the board</div><h2 class="chart-title">Open one of the 10 flagship models</h2>
     <p class="sub" style="margin-top:8px">${slug?`No company slug matches “${esc(slug)}”. `:"No model slug was specified. "}Pick a flagship directly below, or go back to the full leaderboard.</p></div>
     ${modelDirectory(BOARD)}
-    <div><a class="pagelink" href="${backHref}">← See all 10 models on the leaderboard</a></div>
+    <div><a class="pagelink arrow-l" href="${backHref}">See all 10 models on the leaderboard</a></div>
   </section>`;
   return;
 }
 const b=BOARD[i];
-// The evidence filter from the address (?part=&type=&q=), so a shared link opens the same view.
-let evf=evParse(location.search);
+// The evidence filter from the address (?part=&type=&score=&q=), so a shared link opens the same view and the previous,
+// next and other model links open the next model on the same evidence. A model with no evidence shows no filter, so it
+// ignores one brought from another model; the address keeps it, so its own links pass it on.
+let evf=evItems(b).length?evParse(location.search):evNoFilter();
 // Back to the board lands on this model's row (highlighted by :target), not the top of the page.
 const rowHref=`${backHref}#row-${encodeURIComponent(b.slug)}`;
 if(backEl)backEl.href=rowHref;
@@ -74,7 +76,7 @@ if(jumpsEl){
   jumpsEl.innerHTML=`<a class="meta-link" href="#m-calc">Score math</a><a class="meta-link" href="#m-cov"><b>${hitSeries}</b> of <b>${allSeries.length}</b> shared benchmarks</a><a class="meta-link" href="#h-ev"><b>${b.meas.length}</b> measurements</a>${selfLink}${incLink}`;
 }
 const prev=BOARD[i-1],next=BOARD[i+1];
-const navCard=(x,dir)=>`<a class="mnav-card${dir>0?" is-next":""}" href="${modelHref(x)}"><span class="mn-dir">${dir<0?"← Previous model":"Next model →"}</span><span class="mn-who">${labIcon(x.slug)}<b>${esc(x.model)}</b></span><span class="mn-meta">${esc(x.company)} · ${x.score!=null?`Karen Score ${x.score}`:"Unranked"}</span></a>`;
+const navCard=(x,dir)=>`<a class="mnav-card${dir>0?" is-next":""}" href="${modelHref(x)}"><span class="mn-dir ${dir<0?"arrow-l":"arrow-r"}">${dir<0?"Previous model":"Next model"}</span><span class="mn-who">${labIcon(x.slug)}<b>${esc(x.model)}</b></span><span class="mn-meta">${esc(x.company)} · ${x.score!=null?`Karen Score ${x.score}`:"Unranked"}</span></a>`;
 const nav=`<nav class="mnav" aria-label="Other models">${prev?navCard(prev,-1):'<span aria-hidden="true"></span>'}${next?navCard(next,1):""}</nav>`;
 main.innerHTML=`<section class="mtop">
     <div class="mscore"><span class="big" style="color:${heat(b.score)}">${show(b.score)}</span>${lbl(b)}${bandMeter(b.score)}<span class="sub">${esc(scoreSub)}</span></div>
@@ -90,7 +92,7 @@ main.innerHTML=`<section class="mtop">
 wireEvidenceFilter();
 
 // The evidence filter: chips and search re-render only the list, the count and the chips (so the search box keeps focus),
-// and write ?part=&type=&q= into the address with replaceState, keeping m, sort, dir and the hash.
+// and write ?part=&type=&score=&q= into the address with replaceState, keeping m, sort, dir and the hash.
 function wireEvidenceFilter(){
   const bar=document.getElementById("ev-filter"),list=document.getElementById("ev-list");
   if(!bar||!list||typeof bar.addEventListener!=="function")return;
@@ -100,8 +102,15 @@ function wireEvidenceFilter(){
     if(typeof history==="undefined"||!history.replaceState||typeof location==="undefined")return;
     try{history.replaceState(history.state,"",`${location.pathname||""}${evSearch(location.search,evf)}${location.hash||""}`)}catch{}
   };
+  // Every link to a model page (previous/next, the switcher, the field charts) takes the new filter at once; the back
+  // links go to the board, so they never match and drop it.
+  const carryLinks=()=>{
+    if(typeof document.querySelectorAll!=="function")return;
+    document.querySelectorAll('a[href^="model.html?"]').forEach(a=>a.setAttribute("href",evCarry(a.getAttribute("href"),evf)));
+  };
   const apply=(urlDelay=0)=>{
     list.innerHTML=evidence(b,evf);
+    carryLinks();
     const c=evCounts(items,evf);
     const countEl=document.getElementById("ev-count");
     if(countEl)countEl.innerHTML=evCountHtml(c);

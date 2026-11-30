@@ -22,7 +22,11 @@ const sortSuffix=()=>{
   if(!s||!ALLOWED_SORTS.includes(s))return "";
   return `&sort=${encodeURIComponent(s)}${d==="asc"||d==="desc"?`&dir=${d}`:""}`;
 };
-const modelHref=b=>`model.html?m=${encodeURIComponent(b.slug)}${sortSuffix()}`;
+/** On a model page, the link also carries the evidence filter (evCarried, below), so the next model opens on the same evidence. */
+const modelHref=b=>{
+  const href=`model.html?m=${encodeURIComponent(b.slug)}${sortSuffix()}`,f=evCarried();
+  return f?evCarry(href,f):href;
+};
 
 /** Self-hosted geometric inline SVG mark for each of the 10 AI companies (no external loads, no duplicate ids). */
 const LAB_PATHS={
@@ -100,7 +104,7 @@ const divergenceChart=(board,activeSlug="")=>{
   }).join("");
   const activeUnranked=activeSlug&&scored.every(b=>b.slug!==activeSlug);
   return `<div class="chart-card">
-    <div class="chart-top"><div><div class="eyebrow">Relative to field average (${fmt(mean)})</div><h3 class="chart-title">Chill vs. Karen index</h3></div><span class="sub">← More chill · More Karen →</span></div>
+    <div class="chart-top"><div><div class="eyebrow">Relative to field average (${fmt(mean)})</div><h3 class="chart-title">Chill vs. Karen index</h3></div><span class="sub dkey"><span class="arrow-l"><span class="sr-only">Left: </span>More chill</span> · <span class="arrow-r"><span class="sr-only">right: </span>More Karen</span></span></div>
     ${activeUnranked?`<p class="sub" style="margin:0">This model does not have a Karen Score yet (needs at least ${MIN_BENCHMARKS} benchmarks); here is how the ${scored.length} scored flagships split around the board average.</p>`:""}
     <div class="dchart">${rows}</div>
     <div class="daxis" aria-hidden="true"><span>Chill end (0)</span><span>Board avg ${fmt(mean)}</span><span>Karen end</span></div>
@@ -303,44 +307,76 @@ const calcBlock=b=>{
     <p class="sub">Scaled = (value − lowest) ÷ (highest − lowest) × 100${(b.calc||[]).some(c=>c.flipped)?"; flipped = 100 − scaled, because a higher value means less Karen":""}.${b.score!=null&&b.missing.length?` No data for ${b.missing.map(p=>PART_NAMES[p].toLowerCase()).join(" or ")}, so the weights are divided by ${fmt(w)}.`:""}</p></div>`;
 };
 
-/* Evidence filter on the model page: by part, by source type and by text, kept in the address as ?part=&type=&q=.
-   Only measurements carry a part; self-reported numbers and incidents have none, so a part filter leaves them out. */
+/* Evidence filter on the model page: by part, by source type, by whether it counts toward the Karen Score and by text,
+   kept in the address as ?part=&type=&score=&q=. Only measurements carry a part; self-reported numbers and incidents
+   have none, so a part filter leaves them out, and they never count toward the score. */
 const EV_TYPES={benchmark:"Benchmark",self:"Self-reported",incident:"Incident"};
+const EV_SCORE={in:"In score",out:"Not in score"};
 const EV_Q_MAX=100;
-const evNoFilter=()=>({part:"",type:"",q:""});
-const evMeasItem=m=>({type:"benchmark",part:m.part,text:[PART_NAMES[m.part],m.benchmark,m.metric,fmtVal(m.value,m.unit),m.tested,date(m.accessed),shortUrl(m.source)].join(" ")});
-const evSelfItem=s=>({type:"self",part:"",text:[s.metric,fmtVal(s.value,s.unit||""),shortUrl(s.source)].join(" ")});
-const evIncItem=x=>({type:"incident",part:"",text:[x.summary,date(x.date),shortUrl(x.source)].join(" ")});
-/** Every evidence item of a model, flat: its source type, its part (measurements only) and the text search reads. */
-const evItems=b=>[...(b.meas||[]).map(evMeasItem),...(b.self||[]).map(evSelfItem),...(b.incidents||[]).map(evIncItem)];
-const evActive=f=>!!(f&&(f.part||f.type||String(f.q||"").trim()));
+const evNoFilter=()=>({part:"",type:"",score:"",q:""});
+/** Per measurement of b, whether scripts/score.mjs used it: its part, benchmark and metric have a b.calc row, it is not a
+    previous version, and it is the first such row (score.mjs counts a model once per benchmark). Same rule as the in-score tag. */
+const evInScore=b=>{
+  const calcKeys=new Set((b.calc||[]).map(c=>`${c.part}|${c.benchmark}|${c.metric}`));
+  const seen=new Set();
+  return (b.meas||[]).map(m=>{
+    const k=`${m.part}|${m.benchmark}|${m.metric}`;
+    const on=!m.prev&&calcKeys.has(k)&&!seen.has(k);
+    if(on)seen.add(k);
+    return on;
+  });
+};
+const evMeasItem=(m,inScore=false)=>({type:"benchmark",part:m.part,score:inScore?"in":"out",text:[PART_NAMES[m.part],m.benchmark,m.metric,fmtVal(m.value,m.unit),m.tested,date(m.accessed),shortUrl(m.source)].join(" ")});
+const evSelfItem=s=>({type:"self",part:"",score:"out",text:[s.metric,fmtVal(s.value,s.unit||""),shortUrl(s.source)].join(" ")});
+const evIncItem=x=>({type:"incident",part:"",score:"out",text:[x.summary,date(x.date),shortUrl(x.source)].join(" ")});
+/** Every evidence item of a model, flat: its source type, its part (measurements only), in or out of the score, and the text search reads. */
+const evItems=b=>{
+  const ins=evInScore(b);
+  return [...(b.meas||[]).map((m,i)=>evMeasItem(m,ins[i])),...(b.self||[]).map(evSelfItem),...(b.incidents||[]).map(evIncItem)];
+};
+const evActive=f=>!!(f&&(f.part||f.type||f.score||String(f.q||"").trim()));
 const evTextHit=(text,q)=>{
   const terms=String(q||"").toLowerCase().split(/\s+/).filter(Boolean);
   const t=String(text||"").toLowerCase();
   return terms.every(w=>t.includes(w));
 };
 /** True when an item passes the filter; `skip` ignores 1 key, for the counts on that key's own chips. */
-const evMatch=(it,f,skip="")=>(skip==="part"||!f.part||it.part===f.part)&&(skip==="type"||!f.type||it.type===f.type)&&evTextHit(it.text,f.q);
+const evMatch=(it,f,skip="")=>(skip==="part"||!f.part||it.part===f.part)&&(skip==="type"||!f.type||it.type===f.type)&&(skip==="score"||!f.score||it.score===f.score)&&evTextHit(it.text,f.q);
 /** Items shown, items in total and, per chip, how many items picking it would show with the other filters kept. */
 const evCounts=(items,f)=>({
   shown:items.filter(it=>evMatch(it,f)).length,
   total:items.length,
   part:Object.fromEntries(Object.keys(PART_NAMES).map(p=>[p,items.filter(it=>it.part===p&&evMatch(it,f,"part")).length])),
   type:Object.fromEntries(Object.keys(EV_TYPES).map(t=>[t,items.filter(it=>it.type===t&&evMatch(it,f,"type")).length])),
+  score:Object.fromEntries(Object.keys(EV_SCORE).map(s=>[s,items.filter(it=>it.score===s&&evMatch(it,f,"score")).length])),
 });
 /** Reads the filter from a query string; unknown values are dropped. */
 const evParse=search=>{
   const p=new URLSearchParams(search||"");
-  const part=p.get("part"),type=p.get("type");
-  return {part:part&&Object.hasOwn(PART_NAMES,part)?part:"",type:type&&Object.hasOwn(EV_TYPES,type)?type:"",q:String(p.get("q")||"").trim().slice(0,EV_Q_MAX)};
+  const part=p.get("part"),type=p.get("type"),score=p.get("score");
+  return {part:part&&Object.hasOwn(PART_NAMES,part)?part:"",type:type&&Object.hasOwn(EV_TYPES,type)?type:"",
+    score:score&&Object.hasOwn(EV_SCORE,score)?score:"",q:String(p.get("q")||"").trim().slice(0,EV_Q_MAX)};
 };
 /** Writes the filter into a query string, keeping every other parameter (m, sort, dir) and leaving defaults out. */
 const evSearch=(search,f)=>{
   const p=new URLSearchParams(search||"");
   const q=String(f.q||"").trim().slice(0,EV_Q_MAX);
-  for(const [k,v] of [["part",f.part],["type",f.type],["q",q]]){if(v)p.set(k,v);else p.delete(k)}
+  for(const [k,v] of [["part",f.part],["type",f.type],["score",f.score],["q",q]]){if(v)p.set(k,v);else p.delete(k)}
   const s=p.toString();
   return s?`?${s}`:"";
+};
+/** A link to a model page with the evidence filter f written in, or taken out when f is empty; m, sort and dir are kept. */
+const evCarry=(href,f)=>{
+  const i=String(href).indexOf("?");
+  return i<0?href:href.slice(0,i)+evSearch(href.slice(i),f||evNoFilter());
+};
+/** The filter a model page passes on to other models' pages, read from its address (model.js keeps the address current).
+    None off a model page (no ?m=), so the board never adds one to its links. */
+const evCarried=()=>{
+  if(typeof location==="undefined"||!location.search||typeof URLSearchParams==="undefined")return null;
+  if(!new URLSearchParams(location.search).has("m"))return null;
+  const f=evParse(location.search);
+  return evActive(f)?f:null;
 };
 const evChip=(key,val,label,n,f)=>{
   const on=f[key]===val;
@@ -361,6 +397,7 @@ const evFilterBar=(b,f)=>{
     <div class="evf-groups">
       <div class="evf-group" role="group" aria-labelledby="evf-part"><span class="evf-lbl" id="evf-part">Part</span>${Object.keys(PART_NAMES).map(p=>evChip("part",p,PART_NAMES[p],c.part[p],f)).join("")}</div>
       <div class="evf-group" role="group" aria-labelledby="evf-type"><span class="evf-lbl" id="evf-type">Source</span>${Object.keys(EV_TYPES).map(t=>evChip("type",t,EV_TYPES[t],c.type[t],f)).join("")}</div>
+      <div class="evf-group" role="group" aria-labelledby="evf-score"><span class="evf-lbl" id="evf-score">Score</span>${Object.keys(EV_SCORE).map(s=>evChip("score",s,EV_SCORE[s],c.score[s],f)).join("")}</div>
     </div>
   </div>`;
 };
@@ -370,18 +407,13 @@ const evFilterBar=(b,f)=>{
 const evidence=(b,f)=>{
   const on=evActive(f);
   const keep=it=>!on||evMatch(it,f);
-  const calcKeys=new Set((b.calc||[]).map(c=>`${c.part}|${c.benchmark}|${c.metric}`));
-  const seen=new Set();
+  // The in-score tag is worked out on the full list first, so filtering never moves it to another row.
+  const ins=evInScore(b);
+  const rows=(b.meas||[]).map((m,i)=>[m,ins[i]]);
   let shown=0;
   const byPart=Object.keys(PART_NAMES).map(p=>{
-    const l=b.meas.filter(m=>m.part===p);
-    // The in-score tag is worked out on the full list first, so filtering never moves it to another row.
-    const lis=l.map(m=>{
-      const k=`${p}|${m.benchmark}|${m.metric}`;
-      const inScore=!m.prev&&calcKeys.has(k)&&!seen.has(k);
-      if(inScore)seen.add(k);
-      return keep(evMeasItem(m))?measLi(m,inScore):"";
-    }).filter(Boolean);
+    const l=rows.filter(([m])=>m.part===p);
+    const lis=l.filter(([m,inScore])=>keep(evMeasItem(m,inScore))).map(([m,inScore])=>measLi(m,inScore));
     shown+=lis.length;
     if(on&&!lis.length)return "";
     const cnt=on?`${lis.length} of ${l.length} ${l.length===1?"measurement":"measurements"}`:`${l.length} ${l.length===1?"measurement":"measurements"}`;

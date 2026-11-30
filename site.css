@@ -5,6 +5,10 @@
   --display:"Instrument Serif",Georgia,"Times New Roman",serif;
   --body:"Manrope",ui-sans-serif,system-ui,-apple-system,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  /* Arrow shapes, used as masks so they take the text colour: forward (flipped for back) and up-down (unsorted column).
+     The self-hosted fonts have no left, right or up-down arrow glyph, so typed ones fell back to a system font. */
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M2 8h11.5M9 3.75 13.25 8 9 12.25'/%3E%3C/svg%3E");
+  --arrow-ud:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.5'%3E%3Cpath d='M8 1.75v12.5M4.25 5.5 8 1.75l3.75 3.75M4.25 10.5 8 14.25l3.75-3.75'/%3E%3C/svg%3E");
   color-scheme:dark;
 }
 @media (prefers-color-scheme:light){:root{--bg:#f6f4ee;--bg2:#ece8de;--surface:rgba(255,255,255,.7);--surface-solid:#f9f7f2;--fg:#16171d;--muted:#5d5f6b;--line:rgba(20,20,30,.1);--accent:#9a5410;--calm:#0d8a68;--warm:#8a5600;--hot:#c2381c;--calm-ink:#08664c;--warm-ink:#7a4b00;--hot-ink:#a52a12;--fussy:#3f8a2e;--manager:#b5520f;--fussy-ink:#2f6a1f;--manager-ink:#8f4208;--track:rgba(20,20,30,.08);--glow:rgba(154,84,16,.12);color-scheme:light}}
@@ -74,7 +78,7 @@ tr.is-unranked-row td{opacity:.88}
 #rows tr{scroll-margin-top:35vh}
 #rows tr:target td{background:color-mix(in srgb,var(--accent) 10%,var(--surface-solid))}
 #rows tr:target td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
-th[aria-sort="none"] .arr::after{content:"↕";opacity:.45;font-size:.9em}
+th[aria-sort="none"] .arr::after{content:"";display:inline-block;width:.9em;height:.9em;vertical-align:-.1em;background:currentColor;-webkit-mask:var(--arrow-ud) center/contain no-repeat;mask:var(--arrow-ud) center/contain no-repeat;opacity:.45}
 .sortbtn:hover .arr::after{opacity:.9}
 th[aria-sort="descending"] .arr::after{content:"↓"}th[aria-sort="ascending"] .arr::after{content:"↑"}
 th[aria-sort="descending"],th[aria-sort="ascending"]{color:var(--accent);border-bottom-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
@@ -148,6 +152,10 @@ a.model{display:inline-flex;align-items:center;min-height:24px;color:var(--fg);t
 a.model:hover{color:var(--accent);text-decoration:underline}
 .pagelink{display:inline-flex;align-items:center;min-height:32px;font-weight:600}
 .back{display:inline-flex;align-items:center;min-height:32px;font:500 .875rem var(--mono);text-decoration:none}
+/* Arrows are drawn, not typed (see --arrow): .arrow-l points back before the text, .arrow-r forward after it. 1 shape,
+   1em, in the text colour; inline-block, so it also shows inside plain text (podium cue, chart key), not only in flex links. */
+.arrow-l::before,.arrow-r::after{content:"";display:inline-block;flex:none;width:1em;height:1em;vertical-align:-.15em;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
+.arrow-l::before{margin-right:.4em;transform:scaleX(-1)}.arrow-r::after{margin-left:.4em}
 .src-link{display:inline-flex;align-items:center;min-height:24px;padding-inline:4px;border-radius:4px}
 .method a,footer a{display:inline-flex;align-items:center;min-height:24px}
 
