@@ -34,6 +34,8 @@
       "Write(./data.js)",
       "Edit(./sitemap.xml)",
       "Write(./sitemap.xml)",
+      "Edit(./data/reports/**)",
+      "Write(./data/reports/**)",
       "Bash(npm run karen-test:*)",
       "Bash(node scripts/karen-test.mjs:*)",
       "Bash(gh workflow run:*)",

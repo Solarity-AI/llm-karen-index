@@ -39,7 +39,7 @@ then rename); a rerun on the same UTC day with the same prompts version and judg
 | `render.js` | helpers both pages share: `heat()`/`heatInk()` band colours, charts, tier board, coverage, switcher |
 | `site.css`, `fonts.css`, `fonts/` | all styles; self-hosted fonts |
 | `data/models.json` | the source data, written by `npm run ingest` (~1,900 lines: search it, don't read it whole) |
-| `data/reports/<date>/` | the research reports the data came from: add a new dated folder, never edit an old one |
+| `data/reports/<date>/` | the research reports the data came from: add a new dated folder (unzip or copy it in with the shell), never edit an old one; `.claude/settings.json` denies Edit and Write there |
 | `data/karen-test/` | the own test's prompts and its OpenRouter model ids |
 | `scripts/` | score, build, ingest, guard, serve, karen-test; `og-template.html` is the share image source |
 | `og.png` | share image: a 1200×630 headless Chrome screenshot of `scripts/og-template.html` |
