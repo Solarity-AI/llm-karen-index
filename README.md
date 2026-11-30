@@ -31,7 +31,8 @@ Sister site: [LLM IQ Leaderboard](https://solarity-ai.github.io/llm-iq-leaderboa
    version) and writes `data/models.json`.
 3. `npm run build`, commit, open a pull request.
 4. Optional: fill `data/karen-test/models.json` with OpenRouter model ids, set `OPENROUTER_API_KEY` and
-   `KAREN_JUDGE_MODEL`, run `npm run karen-test` (costs roughly $5–15), then `npm run build`.
+   `KAREN_JUDGE_MODEL`, run `npm run karen-test` (costs roughly $5–15), then `npm run build`. If it stops partway, the
+   finished models are already saved: run it again the same UTC day and it continues with the rest.
 5. Deploy: Actions → Site → Run workflow. It refuses sample data.
 
 ## Develop
