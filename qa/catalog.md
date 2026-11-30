@@ -91,6 +91,12 @@
 - QA-45 (S-21, feature): model.js renders a 5-segment .kmeter with 1 lit segment, a pin at the score and a descriptive aria-label for scored models, and an .is-empty meter without a pin for unscored models
 - QA-46 (S-21, feature): the podium's No. 1 card carries --pod-c in its band colour, sits in a 1.3fr lead column and shows a 5.75rem score (the h1 size, so the page keeps 8 font sizes)
 - QA-47 (S-21, feature): at ≤760px .drow .dtrack and .pbars take their own full-width row and .prow-card .ptot sits beside the model name
+- S-22 (F-1, Common): Visitors reach the full sortable ranking right after the Top 3, read a model's own score math before the field charts, return from a model page to that model's row, and never hit a sort that does nothing
+- T-23 (S-22): Move the leaderboard section above At a glance, render #m-calc and #m-cov before the field comparison charts on model.html, give each board row id="row-<slug>" with a :target highlight and point both model-page back links at it, and disable sorting on a part no model has data for
+- QA-48 (S-22, feature): index.html sections read podium, leaderboard, at a glance, coverage, models, and the skip link still targets #h-board
+- QA-49 (S-22, feature): model.js renders switcher, #m-calc, #m-cov, the field comparison charts, #h-ev and prev/next in that order for scored and unscored models
+- QA-50 (S-22, feature): every board row carries id="row-<slug>", #back and #back-foot link to ./?sort…#row-<slug> (plain ./ on ?m=nope), and site.css highlights the :target row with a 35vh scroll margin
+- QA-51 (S-22, feature): a part no model has data for (condescension) gets a disabled sort button reading "no data yet", derived from BOARD, and a stale ?sort=condescension falls back to the Karen Score order
 
 ## Runs
 
@@ -151,3 +157,13 @@
 | QA-45 | fail (expected) | pass | T-22 |
 | QA-46 | fail (expected) | pass | T-22 |
 | QA-47 | fail (expected) | pass | T-22 |
+
+### Run 2026-11-30-ux
+
+| Case | Before | After | Work item |
+| --- | --- | --- | --- |
+| QA-15 | fail (expected, back-href assertion updated) | pass | T-23 |
+| QA-48 | fail (expected) | pass | T-23 |
+| QA-49 | fail (expected) | pass | T-23 |
+| QA-50 | fail (expected) | pass | T-23 |
+| QA-51 | fail (expected) | pass | T-23 |

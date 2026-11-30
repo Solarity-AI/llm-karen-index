@@ -27,6 +27,11 @@ if(i<0){
   return;
 }
 const b=BOARD[i];
+// Back to the board lands on this model's row (highlighted by :target), not the top of the page.
+const rowHref=`${backHref}#row-${encodeURIComponent(b.slug)}`;
+if(backEl)backEl.href=rowHref;
+const footBack=document.getElementById("back-foot");
+if(footBack)footBack.href=rowHref;
 const pageTitle=`${b.model} · Karen Score ${show(b.score)} · LLM Karen Leaderboard`;
 const pageUrl=`https://solarity-ai.github.io/llm-karen-leaderboard/model.html?m=${encodeURIComponent(b.slug)}`;
 const pageDesc=`${b.model} (${b.company}): Karen Score ${show(b.score)} (${b.label}) — full calculation and sourced benchmark measurements.`;
@@ -72,9 +77,9 @@ main.innerHTML=`<section class="mtop">
     <dl class="facts">${facts}</dl>
   </section>
   ${modelSwitcher(BOARD,b.slug)}
-  <section class="visual-grid" aria-label="Field comparison">${divergenceChart(BOARD,b.slug)}${profileChart(BOARD,b.slug)}</section>
   <section class="detail mdetail" id="m-calc">${calcBlock(b)}</section>
   ${modelBenchSummary(BOARD,b)}
+  <section class="visual-grid" aria-label="Field comparison">${divergenceChart(BOARD,b.slug)}${profileChart(BOARD,b.slug)}</section>
   <section aria-labelledby="h-ev"><h2 id="h-ev">Evidence</h2><div class="detail mdetail">${evidence(b)}</div></section>
   ${nav}`;
 })();

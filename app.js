@@ -16,10 +16,21 @@ document.getElementById("coverage").innerHTML=coverageMatrix(BOARD);
 
 const SORTS={score:b=>b.score??-1,overRefusal:b=>b.parts.overRefusal??-1,preachiness:b=>b.parts.preachiness??-1,condescension:b=>b.parts.condescension??-1,pop:b=>b.pop,aa:b=>b.aa??-1};
 const SORT_LABELS={score:"Karen Score",overRefusal:"Refusals",preachiness:"Lecturing",condescension:"Condescension",pop:"Popularity",aa:"Smarts"};
+// A part no model has data for yet (condescension today) can't be sorted: its header says so instead of a no-op sort.
+const EMPTY_PARTS=new Set(Object.keys(PART_NAMES).filter(p=>BOARD.every(b=>b.parts[p]==null)));
+document.querySelectorAll("th[data-sort] button").forEach(btn=>{
+  const k=btn.parentElement.dataset.sort;
+  if(!EMPTY_PARTS.has(k))return;
+  btn.disabled=true;
+  btn.title=`No model has ${PART_NAMES[k].toLowerCase()} data yet, so there is nothing to sort`;
+  btn.setAttribute?.("aria-label",`${PART_NAMES[k]}: no data yet, not sortable`);
+  btn.innerHTML=`${PART_NAMES[k]}<span class="nodata">no data yet</span>`;
+});
 const qp=new URLSearchParams(typeof location!=="undefined"?location.search:"");
 const qSort=qp.get("sort");
-let sortKey=qSort&&Object.hasOwn(SORTS,qSort)?qSort:"score";
-let sortDir=qp.get("dir")==="asc"?1:qp.get("dir")==="desc"?-1:(sortKey==="pop"?1:-1);
+let sortKey=qSort&&Object.hasOwn(SORTS,qSort)&&!EMPTY_PARTS.has(qSort)?qSort:"score";
+const qDir=sortKey===qSort?qp.get("dir"):null;
+let sortDir=qDir==="asc"?1:qDir==="desc"?-1:(sortKey==="pop"?1:-1);
 const colCls=(k,base)=>sortKey===k?`${base?base+" ":""}sorted-col`:base||"";
 const activeSortSuffix=()=>sortKey==="score"&&sortDir===-1?"":`&sort=${encodeURIComponent(sortKey)}&dir=${sortDir>0?"asc":"desc"}`;
 const withSortLinks=html=>String(html||"").replace(/href="model\.html\?m=([^"&]+)(?:&[^"]*)?"/g,(_m,s)=>`href="model.html?m=${s}${activeSortSuffix()}"`);
@@ -40,7 +51,7 @@ function syncSortUrl(){
 function render(){
   const ranked=BOARD.map((b,i)=>[b,i+1]);
   if(sortKey!=="score"||sortDir!==-1){const f=SORTS[sortKey];ranked.sort(([a],[b])=>((f(a)<f(b)?-1:f(a)>f(b)?1:0)*sortDir)||(b.score??-1)-(a.score??-1))}
-  document.getElementById("rows").innerHTML=withSortLinks(ranked.map(([b,n])=>`<tr class="${b.score!=null&&n<=3?"top3":b.score==null?"is-unranked-row":""}">
+  document.getElementById("rows").innerHTML=withSortLinks(ranked.map(([b,n])=>`<tr id="row-${esc(b.slug)}" class="${b.score!=null&&n<=3?"top3":b.score==null?"is-unranked-row":""}">
     <td class="rank">${b.score!=null?String(n).padStart(2,"0"):"—"}</td>
     <td><span class="mcell">${labIcon(b.slug)}<span><a class="model" href="${modelHref(b)}">${esc(b.model)}</a><span class="sub">${esc(b.company)}${b.preview?" · preview":""}</span></span></span></td>
     <td class="${colCls("score")}"><span class="ks" style="color:${heat(b.score)}">${show(b.score)}</span><span class="sub">${b.score==null?`${(b.calc||[]).length}/${MIN_BENCHMARKS} benchmarks`:esc(b.label)}</span></td>
