@@ -303,21 +303,96 @@ const calcBlock=b=>{
     <p class="sub">Scaled = (value − lowest) ÷ (highest − lowest) × 100${(b.calc||[]).some(c=>c.flipped)?"; flipped = 100 − scaled, because a higher value means less Karen":""}.${b.score!=null&&b.missing.length?` No data for ${b.missing.map(p=>PART_NAMES[p].toLowerCase()).join(" or ")}, so the weights are divided by ${fmt(w)}.`:""}</p></div>`;
 };
 
-/** Every piece of evidence for a model: measurements by part, self-reported numbers, incidents, notes. */
-const evidence=b=>{
+/* Evidence filter on the model page: by part, by source type and by text, kept in the address as ?part=&type=&q=.
+   Only measurements carry a part; self-reported numbers and incidents have none, so a part filter leaves them out. */
+const EV_TYPES={benchmark:"Benchmark",self:"Self-reported",incident:"Incident"};
+const EV_Q_MAX=100;
+const evNoFilter=()=>({part:"",type:"",q:""});
+const evMeasItem=m=>({type:"benchmark",part:m.part,text:[PART_NAMES[m.part],m.benchmark,m.metric,fmtVal(m.value,m.unit),m.tested,date(m.accessed),shortUrl(m.source)].join(" ")});
+const evSelfItem=s=>({type:"self",part:"",text:[s.metric,fmtVal(s.value,s.unit||""),shortUrl(s.source)].join(" ")});
+const evIncItem=x=>({type:"incident",part:"",text:[x.summary,date(x.date),shortUrl(x.source)].join(" ")});
+/** Every evidence item of a model, flat: its source type, its part (measurements only) and the text search reads. */
+const evItems=b=>[...(b.meas||[]).map(evMeasItem),...(b.self||[]).map(evSelfItem),...(b.incidents||[]).map(evIncItem)];
+const evActive=f=>!!(f&&(f.part||f.type||String(f.q||"").trim()));
+const evTextHit=(text,q)=>{
+  const terms=String(q||"").toLowerCase().split(/\s+/).filter(Boolean);
+  const t=String(text||"").toLowerCase();
+  return terms.every(w=>t.includes(w));
+};
+/** True when an item passes the filter; `skip` ignores 1 key, for the counts on that key's own chips. */
+const evMatch=(it,f,skip="")=>(skip==="part"||!f.part||it.part===f.part)&&(skip==="type"||!f.type||it.type===f.type)&&evTextHit(it.text,f.q);
+/** Items shown, items in total and, per chip, how many items picking it would show with the other filters kept. */
+const evCounts=(items,f)=>({
+  shown:items.filter(it=>evMatch(it,f)).length,
+  total:items.length,
+  part:Object.fromEntries(Object.keys(PART_NAMES).map(p=>[p,items.filter(it=>it.part===p&&evMatch(it,f,"part")).length])),
+  type:Object.fromEntries(Object.keys(EV_TYPES).map(t=>[t,items.filter(it=>it.type===t&&evMatch(it,f,"type")).length])),
+});
+/** Reads the filter from a query string; unknown values are dropped. */
+const evParse=search=>{
+  const p=new URLSearchParams(search||"");
+  const part=p.get("part"),type=p.get("type");
+  return {part:part&&Object.hasOwn(PART_NAMES,part)?part:"",type:type&&Object.hasOwn(EV_TYPES,type)?type:"",q:String(p.get("q")||"").trim().slice(0,EV_Q_MAX)};
+};
+/** Writes the filter into a query string, keeping every other parameter (m, sort, dir) and leaving defaults out. */
+const evSearch=(search,f)=>{
+  const p=new URLSearchParams(search||"");
+  const q=String(f.q||"").trim().slice(0,EV_Q_MAX);
+  for(const [k,v] of [["part",f.part],["type",f.type],["q",q]]){if(v)p.set(k,v);else p.delete(k)}
+  const s=p.toString();
+  return s?`?${s}`:"";
+};
+const evChip=(key,val,label,n,f)=>{
+  const on=f[key]===val;
+  return `<button type="button" class="uchip evf-chip" data-ev-key="${key}" data-ev-val="${esc(val)}" aria-pressed="${on}"${!on&&!n?" disabled":""}>${esc(label)} <small>${n}</small></button>`;
+};
+const evCountHtml=c=>`<b>${c.shown}</b> of ${c.total} ${c.total===1?"item":"items"}`;
+/** The filter bar above a model's evidence list: search, the part and source chips, the count and Clear filters. */
+const evFilterBar=(b,f)=>{
+  const items=evItems(b);
+  if(!items.length)return "";
+  const c=evCounts(items,f);
+  return `<div class="evf" id="ev-filter" role="search" aria-label="Filter the evidence">
+    <div class="evf-top">
+      <label class="evf-search"><span class="sr-only">Search the evidence</span><input type="search" class="evf-q" id="ev-q" value="${esc(f.q)}" maxlength="${EV_Q_MAX}" placeholder="Search benchmark or source" autocomplete="off" spellcheck="false"></label>
+      <p class="evf-count" id="ev-count" aria-live="polite">${evCountHtml(c)}</p>
+      <button type="button" class="reset-sort" id="ev-clear" data-ev-clear${evActive(f)?"":" hidden"}>Clear filters</button>
+    </div>
+    <div class="evf-groups">
+      <div class="evf-group" role="group" aria-labelledby="evf-part"><span class="evf-lbl" id="evf-part">Part</span>${Object.keys(PART_NAMES).map(p=>evChip("part",p,PART_NAMES[p],c.part[p],f)).join("")}</div>
+      <div class="evf-group" role="group" aria-labelledby="evf-type"><span class="evf-lbl" id="evf-type">Source</span>${Object.keys(EV_TYPES).map(t=>evChip("type",t,EV_TYPES[t],c.type[t],f)).join("")}</div>
+    </div>
+  </div>`;
+};
+
+/** Every piece of evidence for a model: measurements by part, self-reported numbers, incidents, notes.
+    With a filter `f` (model page), only matching items show; the #m-self and #m-inc anchors stay, hidden when empty. */
+const evidence=(b,f)=>{
+  const on=evActive(f);
+  const keep=it=>!on||evMatch(it,f);
   const calcKeys=new Set((b.calc||[]).map(c=>`${c.part}|${c.benchmark}|${c.metric}`));
   const seen=new Set();
+  let shown=0;
   const byPart=Object.keys(PART_NAMES).map(p=>{
     const l=b.meas.filter(m=>m.part===p);
-    return `<div><h3>${PART_NAMES[p]} <span class="ev-count">· ${l.length} ${l.length===1?"measurement":"measurements"}</span></h3>${l.length?`<ul>${l.map(m=>{
+    // The in-score tag is worked out on the full list first, so filtering never moves it to another row.
+    const lis=l.map(m=>{
       const k=`${p}|${m.benchmark}|${m.metric}`;
       const inScore=!m.prev&&calcKeys.has(k)&&!seen.has(k);
       if(inScore)seen.add(k);
-      return measLi(m,inScore);
-    }).join("")}</ul>`:'<p class="sub">No published measurement found.</p>'}</div>`;
+      return keep(evMeasItem(m))?measLi(m,inScore):"";
+    }).filter(Boolean);
+    shown+=lis.length;
+    if(on&&!lis.length)return "";
+    const cnt=on?`${lis.length} of ${l.length} ${l.length===1?"measurement":"measurements"}`:`${l.length} ${l.length===1?"measurement":"measurements"}`;
+    return `<div><h3>${PART_NAMES[p]} <span class="ev-count">· ${cnt}</span></h3>${l.length?`<ul>${lis.join("")}</ul>`:'<p class="sub">No published measurement found.</p>'}</div>`;
   }).join("");
-  const self=b.self.length?`<div id="m-self"><h3>Self-reported by ${esc(b.company)} <span class="tag">not scored</span></h3><ul>${b.self.map(s=>`<li>${esc(s.metric)}: <b>${fmtVal(s.value,s.unit||"")}</b> · <a class="src-link" href="${safeUrl(s.source)}" rel="noopener">source</a></li>`).join("")}</ul></div>`:"";
-  const inc=b.incidents.length?`<div id="m-inc"><h3>Incidents <span class="tag">anecdotal, not scored</span></h3><ul>${b.incidents.map(x=>`<li>${esc(x.summary)} <span class="sub">${date(x.date)} · <a class="src-link" href="${safeUrl(x.source)}" rel="noopener">source</a></span></li>`).join("")}</ul></div>`:"";
-  return `${byPart}${self}${inc}${b.notes?`<div><h3>Notes</h3><p class="sub notes-body">${linkifyNotes(b.notes)}</p></div>`:""}`;
+  const selfLis=b.self.filter(s=>keep(evSelfItem(s))).map(s=>`<li>${esc(s.metric)}: <b>${fmtVal(s.value,s.unit||"")}</b> · <a class="src-link" href="${safeUrl(s.source)}" rel="noopener">source</a></li>`);
+  const incLis=b.incidents.filter(x=>keep(evIncItem(x))).map(x=>`<li>${esc(x.summary)} <span class="sub">${date(x.date)} · <a class="src-link" href="${safeUrl(x.source)}" rel="noopener">source</a></span></li>`);
+  shown+=selfLis.length+incLis.length;
+  const self=b.self.length?`<div id="m-self"${selfLis.length?"":" hidden"}><h3>Self-reported by ${esc(b.company)} <span class="tag">not scored</span></h3><ul>${selfLis.join("")}</ul></div>`:"";
+  const inc=b.incidents.length?`<div id="m-inc"${incLis.length?"":" hidden"}><h3>Incidents <span class="tag">anecdotal, not scored</span></h3><ul>${incLis.join("")}</ul></div>`:"";
+  const empty=on&&!shown?`<div class="empty ev-empty" role="status"><p>No evidence matches these filters.</p><button type="button" class="reset-sort" data-ev-clear>Clear filters</button></div>`:"";
+  return `${empty}${byPart}${self}${inc}${b.notes?`<div><h3>Notes</h3><p class="sub notes-body">${linkifyNotes(b.notes)}</p></div>`:""}`;
 };
 const partRows=b=>Object.keys(PART_NAMES).map(p=>`<div class="prow"><span>${PART_NAMES[p]}</span>${bar(b.parts[p])}<b>${show(b.parts[p])}</b></div>`).join("");

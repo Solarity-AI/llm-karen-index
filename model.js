@@ -27,6 +27,8 @@ if(i<0){
   return;
 }
 const b=BOARD[i];
+// The evidence filter from the address (?part=&type=&q=), so a shared link opens the same view.
+let evf=evParse(location.search);
 // Back to the board lands on this model's row (highlighted by :target), not the top of the page.
 const rowHref=`${backHref}#row-${encodeURIComponent(b.slug)}`;
 if(backEl)backEl.href=rowHref;
@@ -83,6 +85,64 @@ main.innerHTML=`<section class="mtop">
   <section class="detail mdetail" id="m-calc">${calcBlock(b)}</section>
   ${modelBenchSummary(BOARD,b)}
   <section class="visual-grid" aria-label="Field comparison">${divergenceChart(BOARD,b.slug)}${profileChart(BOARD,b.slug)}</section>
-  <section aria-labelledby="h-ev"><h2 id="h-ev">Evidence</h2><div class="detail mdetail">${evidence(b)}</div></section>
+  <section aria-labelledby="h-ev" aria-live="off"><h2 id="h-ev">Evidence</h2>${evFilterBar(b,evf)}<div class="detail mdetail" id="ev-list">${evidence(b,evf)}</div></section>
   ${nav}`;
+wireEvidenceFilter();
+
+// The evidence filter: chips and search re-render only the list, the count and the chips (so the search box keeps focus),
+// and write ?part=&type=&q= into the address with replaceState, keeping m, sort, dir and the hash.
+function wireEvidenceFilter(){
+  const bar=document.getElementById("ev-filter"),list=document.getElementById("ev-list");
+  if(!bar||!list||typeof bar.addEventListener!=="function")return;
+  const items=evItems(b);
+  let urlTimer=0;
+  const syncUrl=()=>{
+    if(typeof history==="undefined"||!history.replaceState||typeof location==="undefined")return;
+    try{history.replaceState(history.state,"",`${location.pathname||""}${evSearch(location.search,evf)}${location.hash||""}`)}catch{}
+  };
+  const apply=(urlDelay=0)=>{
+    list.innerHTML=evidence(b,evf);
+    const c=evCounts(items,evf);
+    const countEl=document.getElementById("ev-count");
+    if(countEl)countEl.innerHTML=evCountHtml(c);
+    const clearEl=document.getElementById("ev-clear");
+    if(clearEl)clearEl.hidden=!evActive(evf);
+    if(bar.querySelectorAll)bar.querySelectorAll("[data-ev-key]").forEach(btn=>{
+      const key=btn.dataset.evKey,val=btn.dataset.evVal,on=evf[key]===val,n=c[key][val];
+      btn.setAttribute("aria-pressed",String(on));
+      btn.disabled=!on&&!n;
+      const small=btn.querySelector("small");
+      if(small)small.textContent=String(n);
+    });
+    clearTimeout(urlTimer);
+    if(urlDelay)urlTimer=setTimeout(syncUrl,urlDelay);else syncUrl();
+  };
+  const clear=()=>{
+    evf=evNoFilter();
+    const q=document.getElementById("ev-q");
+    if(q)q.value="";
+    apply();
+  };
+  bar.addEventListener("click",e=>{
+    const btn=e.target&&e.target.closest?e.target.closest("[data-ev-key]"):null;
+    if(btn&&!btn.disabled){
+      const key=btn.dataset.evKey,val=btn.dataset.evVal;
+      evf={...evf,[key]:evf[key]===val?"":val};
+      apply();
+    }else if(e.target&&e.target.closest&&e.target.closest("[data-ev-clear]"))clear();
+  });
+  bar.addEventListener("input",e=>{
+    if(!e.target||e.target.id!=="ev-q")return;
+    evf={...evf,q:String(e.target.value||"").slice(0,EV_Q_MAX)};
+    apply(300);
+  });
+  // The empty state's own Clear filters button sits in the list.
+  list.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest("[data-ev-clear]"))clear()});
+  // A header pill to a group the filter hides (self-reported, incidents) clears the filter first, so the jump lands.
+  if(jumpsEl&&typeof jumpsEl.addEventListener==="function")jumpsEl.addEventListener("click",e=>{
+    const a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+    const target=a?document.getElementById(a.getAttribute("href").slice(1)):null;
+    if(target&&target.hidden&&evActive(evf))clear();
+  });
+}
 })();

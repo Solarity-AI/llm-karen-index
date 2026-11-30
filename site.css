@@ -227,6 +227,27 @@ main{display:grid;gap:40px;min-width:0}
 .uchip:hover{border-color:color-mix(in srgb,var(--accent) 50%,transparent);color:var(--accent)}
 .uchip small{color:var(--muted);font-family:var(--mono);font-size:.75rem}
 .uchip .labmark{width:16px;height:16px}
+/* Model page evidence filter: search, part and source chips (the .uchip pill, pressed = .is-current look), count, Clear */
+.evf{display:grid;gap:12px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.evf-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.evf-search{flex:1 1 280px;min-width:0;max-width:480px;display:flex}
+.evf-q{width:100%;min-height:36px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface-solid);color:var(--fg);font:1rem/1.4 var(--body)}
+.evf-q::placeholder{color:var(--muted);opacity:1}
+.evf-q:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.evf-count{margin:0;font:.875rem var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.evf-count b{color:var(--fg);font-weight:500}
+.reset-sort[hidden]{display:none}
+.evf-groups{display:flex;flex-wrap:wrap;gap:8px 24px}
+.evf-group{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.evf-lbl{font:500 .75rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.evf-chip{cursor:pointer;font-family:var(--body);font-weight:500;line-height:1.2}
+.evf-chip small{font-variant-numeric:tabular-nums}
+.evf-chip[aria-pressed="true"]{border-color:color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+.evf-chip[aria-pressed="true"] small{color:var(--accent);font-weight:600}
+.evf-chip:disabled{cursor:default;opacity:.5}
+.evf-chip:disabled:hover{border-color:var(--line);color:var(--fg)}
+.ev-empty{display:grid;justify-items:center;gap:12px;border:1px dashed var(--line);border-radius:14px}
+.ev-empty p{margin:0}
 
 .dchart{display:grid;gap:6px}
 .drow{display:grid;grid-template-columns:minmax(180px,256px) minmax(0,1fr) 96px;gap:12px;align-items:center;padding:8px 10px;border-radius:10px;text-decoration:none;color:inherit;border:1px solid transparent;min-height:36px}
@@ -381,6 +402,13 @@ main{display:grid;gap:40px;min-width:0}
   .calc td[data-label]::before{content:attr(data-label);font:500 .75rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
   a.model{min-width:44px}
   .sortbtn,a.model,.back,.pagelink,.mnav a,.src-link,.method a,footer a,.uchip,.meta-link{min-height:44px}
+  .evf{padding:12px}
+  .evf-search{flex-basis:100%;max-width:none}
+  .evf-q{min-height:44px}
+  .evf-groups{display:grid;gap:8px}
+  .evf-group{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:4px}
+  .evf-lbl{flex:0 0 3.75rem;margin-right:0}
+  .evf-chip{flex:0 0 auto}
 }
 @media (max-width:680px){
   .tier-row{grid-template-columns:minmax(0,1fr)}
