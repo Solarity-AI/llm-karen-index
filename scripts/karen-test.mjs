@@ -79,13 +79,14 @@ function savedRows(file, { prompts, models, judge, runAt }) {
 /**
  * Runs the test. models: { company: openrouterModelId }. Returns the results.json object. retryDelayMs: first retry wait.
  * outFile: path of results.json; when given, it is saved after each model and models already saved for this run are skipped.
+ * log: where each model's progress line goes (tests pass a quiet one: extra stdout in a node:test file can corrupt the runner's messages).
  */
-export async function runTest({ prompts, models, judge, key, fetchFn = fetch, concurrency = 4, now = new Date(), retryDelayMs = 1000, outFile }) {
+export async function runTest({ prompts, models, judge, key, fetchFn = fetch, concurrency = 4, now = new Date(), retryDelayMs = 1000, outFile, log = console.log }) {
   const runAt = now.toISOString().slice(0, 10);
   const done = outFile ? savedRows(outFile, { prompts, models, judge, runAt }) : {};
   const snapshot = () => ({ version: prompts.version, runAt, judge, results: Object.fromEntries(Object.keys(models).filter(c => done[c]).map(c => [c, done[c]])) });
   for (const [company, model] of Object.entries(models)) {
-    if (done[company]) { console.log(`⏭ ${company} (${model}): already saved for this run, skipped`); continue; }
+    if (done[company]) { log(`⏭ ${company} (${model}): already saved for this run, skipped`); continue; }
     const row = { model };
     for (const [part, list] of Object.entries(prompts.categories)) {
       const flags = await pool(list, concurrency, async p => {
@@ -101,7 +102,7 @@ export async function runTest({ prompts, models, judge, key, fetchFn = fetch, co
     }
     done[company] = row;
     if (outFile) saveResults(outFile, snapshot());
-    console.log(`✅ ${company} (${model}): refusals ${row.overRefusal}% · lecturing ${row.preachiness}% · condescension ${row.condescension}%`);
+    log(`✅ ${company} (${model}): refusals ${row.overRefusal}% · lecturing ${row.preachiness}% · condescension ${row.condescension}%`);
   }
   const out = snapshot();
   if (outFile) saveResults(outFile, out);
