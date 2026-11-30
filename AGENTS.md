@@ -29,7 +29,8 @@ measurement without the exact model version) → `data/models.json` → `scripts
 in `model.html?m=<slug>`; both use the shared `render.js` and `site.css`. A new site file must also be added to the
 copy step in `.github/workflows/site.yml` and the list in `tests/privacy.test.mjs`.
 `scripts/karen-test.mjs` runs the 60 fixed prompts in `data/karen-test/prompts.json` through OpenRouter and writes
-`data/karen-test/results.json`, which counts as 1 more benchmark per part.
+`data/karen-test/results.json`, which counts as 1 more benchmark per part. It saves that file after each model (temp file,
+then rename); a rerun on the same UTC day with the same prompts version and judge skips the models already saved.
 
 | Path | What it holds |
 | --- | --- |

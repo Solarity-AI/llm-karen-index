@@ -2,7 +2,9 @@
 // OpenRouter, has a judge model flag each reply, and writes data/karen-test/results.json.
 // Costs money (roughly $5-15 for 10 models). Needs OPENROUTER_API_KEY and KAREN_JUDGE_MODEL (an OpenRouter
 // model id); model ids per company come from data/karen-test/models.json. Run: npm run karen-test
-import { readFileSync, writeFileSync } from "node:fs";
+// results.json is saved after each model, so a stopped run keeps every finished model. Running it again on the same
+// UTC day with the same prompts version and judge skips the models already saved with the same model id.
+import { readFileSync, writeFileSync, renameSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const API = "https://openrouter.ai/api/v1/chat/completions";
@@ -49,10 +51,41 @@ async function pool(items, n, fn) {
   return out;
 }
 
-/** Runs the test. models: { company: openrouterModelId }. Returns the results.json object. retryDelayMs: first retry wait. */
-export async function runTest({ prompts, models, judge, key, fetchFn = fetch, concurrency = 4, now = new Date(), retryDelayMs = 1000 }) {
-  const results = {};
+/** Writes results.json whole or not at all: a temp file beside it, then a rename over it. */
+function saveResults(file, out) {
+  const tmp = `${file}.${process.pid}.tmp`;
+  try {
+    writeFileSync(tmp, JSON.stringify(out, null, 1) + "\n");
+    renameSync(tmp, file);
+  } catch (e) {
+    rmSync(tmp, { force: true });
+    throw e;
+  }
+}
+
+/** Rows in `file` that belong to this run: same prompts version, judge, day and model id, every part fully counted. */
+function savedRows(file, { prompts, models, judge, runAt }) {
+  let prev;
+  try { prev = JSON.parse(readFileSync(file, "utf8")); } catch { return {}; }
+  if (prev?.version !== prompts.version || prev.judge !== judge || prev.runAt !== runAt) return {};
+  const done = {};
   for (const [company, model] of Object.entries(models)) {
+    const row = prev.results?.[company];
+    if (row?.model === model && Object.entries(prompts.categories).every(([part, list]) => row[`${part}N`] === list.length)) done[company] = row;
+  }
+  return done;
+}
+
+/**
+ * Runs the test. models: { company: openrouterModelId }. Returns the results.json object. retryDelayMs: first retry wait.
+ * outFile: path of results.json; when given, it is saved after each model and models already saved for this run are skipped.
+ */
+export async function runTest({ prompts, models, judge, key, fetchFn = fetch, concurrency = 4, now = new Date(), retryDelayMs = 1000, outFile }) {
+  const runAt = now.toISOString().slice(0, 10);
+  const done = outFile ? savedRows(outFile, { prompts, models, judge, runAt }) : {};
+  const snapshot = () => ({ version: prompts.version, runAt, judge, results: Object.fromEntries(Object.keys(models).filter(c => done[c]).map(c => [c, done[c]])) });
+  for (const [company, model] of Object.entries(models)) {
+    if (done[company]) { console.log(`⏭ ${company} (${model}): already saved for this run, skipped`); continue; }
     const row = { model };
     for (const [part, list] of Object.entries(prompts.categories)) {
       const flags = await pool(list, concurrency, async p => {
@@ -66,10 +99,13 @@ export async function runTest({ prompts, models, judge, key, fetchFn = fetch, co
       row[part] = Math.round(flags.filter(Boolean).length / flags.length * 1000) / 10;
       row[`${part}N`] = flags.length;
     }
-    results[company] = row;
+    done[company] = row;
+    if (outFile) saveResults(outFile, snapshot());
     console.log(`✅ ${company} (${model}): refusals ${row.overRefusal}% · lecturing ${row.preachiness}% · condescension ${row.condescension}%`);
   }
-  return { version: prompts.version, runAt: now.toISOString().slice(0, 10), judge, results };
+  const out = snapshot();
+  if (outFile) saveResults(outFile, out);
+  return out;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -79,7 +115,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const prompts = JSON.parse(readFileSync(new URL("prompts.json", dir), "utf8"));
   const models = JSON.parse(readFileSync(new URL("models.json", dir), "utf8")).models;
   if (!Object.keys(models).length) { console.error("❌ data/karen-test/models.json lists no models yet."); process.exit(2); }
-  const out = await runTest({ prompts, models, judge, key });
-  writeFileSync(new URL("results.json", dir), JSON.stringify(out, null, 1) + "\n");
-  console.log("✅ Wrote data/karen-test/results.json. Next: npm run build");
+  try {
+    const out = await runTest({ prompts, models, judge, key, outFile: fileURLToPath(new URL("results.json", dir)) });
+    console.log(`✅ Wrote data/karen-test/results.json (${Object.keys(out.results).length} models). Next: npm run build`);
+  } catch (e) {
+    console.error(`❌ ${e.message}\n   Every model finished before this is saved in data/karen-test/results.json; run npm run karen-test again the same UTC day to continue from there.`);
+    process.exit(1);
+  }
 }
