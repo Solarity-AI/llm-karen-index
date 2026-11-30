@@ -45,6 +45,13 @@ dark "observatory readout" base, with a warm warning accent instead of gold so t
    field comparison (average split and profile), every measurement by part with its source, self-reported numbers,
    incidents, then links to the previous and next model. 1 column under 720 px. Its back links ("← All 10 models"
    and the footer) land on the model's row in the board (`./?sort…#row-<slug>`), highlighted by `:target`.
+10. Evidence filter (model page), between the Evidence heading and its list: a search box (benchmark, metric, test,
+   source; every word must match), Part chips (Refusals, Lecturing, Condescension; only measurements have a part) and
+   Source chips (Benchmark, Self-reported, Incident), each with the count picking it would show, then "<shown> of
+   <total> items" and Clear filters. No match shows an empty state with its own Clear filters. Chips are the `.uchip`
+   pill, pressed in the current-model accent; on phones each chip row scrolls inside itself. The filter lives in the
+   address (`&part=&type=&q=`, replaced, not pushed), so a shared link opens the same view; the back links and links to
+   other models ignore it. Unfiltered, the list is the same as before. A model with no evidence shows no filter.
 
 ## Voice
 

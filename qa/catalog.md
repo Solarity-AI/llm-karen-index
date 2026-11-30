@@ -102,6 +102,12 @@
 - QA-52 (S-23, feature): og-template.html colours every score by its label band (no 3-colour legend), shows all 5 bands, and index.html and model.html carry og:image:alt and twitter:image:alt
 - QA-53 (S-23, feature): an unranked model page's title reads "Not ranked yet" and its description counts n of MIN_BENCHMARKS, and the divergence note's numbers come from the data
 - QA-54 (S-23, feature): #v-chart renders the profile open, then a closed details.chart-fold holding scoreChart and divergenceChart, with nothing removed
+- S-24 (F-1, Common): Visitors on a model page narrow its evidence (up to 35 items) by part, source type and text, see how many items show, clear a dead end in 1 click, and share or return to the same filtered view by its link
+- T-25 (S-24): Add the evidence filter above the model page's evidence list: evItems/evMatch/evCounts/evParse/evSearch/evFilterBar in render.js, evidence(b,f) filtering with anchors kept, wiring and replaceState in model.js, .evf styles in site.css
+- QA-55 (S-24, feature): evItems turns every measurement, self-reported number and incident into 1 item; part, source type and multi-word, case-insensitive search narrow them; a part filter leaves out part-less items; each chip counts what picking it shows
+- QA-56 (S-24, feature): evSearch and evParse round-trip ?part=&type=&q= while keeping m, sort and dir, drop unknown values and defaults, cap the search at 100 characters; a shared link opens with its chip pressed and its search filled, and back links and other models' links ignore the filter
+- QA-57 (S-24, feature): the model page renders the filter bar between the Evidence heading and the list with 6 chips, "N of N items" and a hidden Clear filters; unfiltered the list equals evidence(b); a filter hides other groups but keeps #m-self/#m-inc; in-score tags stay on their rows; no match shows the empty state with Clear filters; no evidence, no bar
+- QA-58 (S-24, feature): clicking a chip, typing and Clear filters re-render the list, count and chips in place and replaceState the address (m, sort, dir and hash kept, blank search not written); a second click unpresses a chip; a header pill to a hidden group clears the filter
 
 ## Runs
 
@@ -180,3 +186,12 @@
 | QA-52 | fail (expected) | pass | T-24 |
 | QA-53 | fail (expected) | pass | T-24 |
 | QA-54 | fail (expected) | pass | T-24 |
+
+### Run 2026-11-30-evidence-filter
+
+| Case | Before | After | Work item |
+| --- | --- | --- | --- |
+| QA-55 | fail (expected) | pass | T-25 |
+| QA-56 | fail (expected) | pass | T-25 |
+| QA-57 | fail (expected) | pass | T-25 |
+| QA-58 | fail (expected) | pass | T-25 |
